@@ -1,10 +1,10 @@
 {
   "started_at": "2026-11-24 11:23:37",
-  "last_updated_at": "2026-11-30 10:07:40",
+  "last_updated_at": "2026-11-30 10:08:42",
   "days_running": 7,
-  "total_runs": 19,
+  "total_runs": 21,
   "spy_entry_spot": 714.95,
-  "spy_current_spot": 730.98,
+  "spy_current_spot": 731.45,
   "config": {
     "initial_capital": 10000.0,
     "max_open_positions": 6,
@@ -29,19 +29,19 @@
       "JPM"
     ]
   },
-  "total_equity": 10792.0,
-  "total_return_dollars": 792.0,
-  "total_return_pct": 7.92,
-  "spy_return_pct": 2.24,
-  "cash_available": 7792.0,
-  "collateral_locked": 3000.0,
-  "utilization_pct": 27.8,
-  "realized_pnl_cum": 723.96,
-  "unrealized_pnl": 68.04,
-  "win_count": 7,
+  "total_equity": 10218.52,
+  "total_return_dollars": 218.52,
+  "total_return_pct": 2.19,
+  "spy_return_pct": 2.31,
+  "cash_available": 7718.52,
+  "collateral_locked": 2500.0,
+  "utilization_pct": 24.5,
+  "realized_pnl_cum": 161.12,
+  "unrealized_pnl": 57.4,
+  "win_count": 4,
   "loss_count": 0,
   "win_rate_pct": 100.0,
-  "max_drawdown_pct": 2.74,
+  "max_drawdown_pct": 4.58,
   "open_positions": [
     {
       "pos_id": "SIM-11250323-GLD-295",
@@ -66,7 +66,7 @@
           "option_type": "PUT",
           "strike": 295.0,
           "entry_mid": 3.03,
-          "current_mark": 1.7,
+          "current_mark": 1.71,
           "iv_at_entry": 0.3353,
           "moomoo_code": "US.GLD261231P00295000"
         },
@@ -81,7 +81,7 @@
         }
       ],
       "spot_at_entry": 326.8,
-      "current_spot": 333.96,
+      "current_spot": 333.65,
       "breakeven_price": 294.4,
       "safety_score_at_entry": 82,
       "safety_grade_at_entry": "A",
@@ -91,10 +91,10 @@
       "entry_net_credit_dollars": 57.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 440.36,
-      "current_close_debit_dollars": 38.0,
+      "current_close_debit_dollars": 39.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 18.28,
-      "pnl_pct_of_credit": 31.7
+      "net_pnl_dollars": 17.28,
+      "pnl_pct_of_credit": 30.0
     },
     {
       "pos_id": "SIM-11271007-MSFT-435",
@@ -134,7 +134,7 @@
         }
       ],
       "spot_at_entry": 490.39,
-      "current_spot": 492.47,
+      "current_spot": 492.56,
       "breakeven_price": 434.14,
       "safety_score_at_entry": 77,
       "safety_grade_at_entry": "B+",
@@ -172,7 +172,7 @@
           "option_type": "PUT",
           "strike": 580.0,
           "entry_mid": 7.85,
-          "current_mark": 4.22,
+          "current_mark": 4.45,
           "iv_at_entry": 0.393,
           "moomoo_code": "US.QQQ261231P00580000"
         },
@@ -181,13 +181,13 @@
           "option_type": "PUT",
           "strike": 575.0,
           "entry_mid": 7.25,
-          "current_mark": 3.86,
+          "current_mark": 3.99,
           "iv_at_entry": 0.401,
           "moomoo_code": "US.QQQ261231P00575000"
         }
       ],
       "spot_at_entry": 644.63,
-      "current_spot": 655.57,
+      "current_spot": 655.85,
       "breakeven_price": 579.41,
       "safety_score_at_entry": 82,
       "safety_grade_at_entry": "A",
@@ -197,10 +197,10 @@
       "entry_net_credit_dollars": 56.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 441.36,
-      "current_close_debit_dollars": 36.0,
+      "current_close_debit_dollars": 46.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 19.28,
-      "pnl_pct_of_credit": 34.0
+      "net_pnl_dollars": 9.28,
+      "pnl_pct_of_credit": 16.4
     },
     {
       "pos_id": "SIM-11300937-AMZN-210",
@@ -234,13 +234,13 @@
           "option_type": "PUT",
           "strike": 205.0,
           "entry_mid": 1.45,
-          "current_mark": 1.05,
+          "current_mark": 1.02,
           "iv_at_entry": 0.5219,
           "moomoo_code": "US.AMZN270108P00205000"
         }
       ],
       "spot_at_entry": 257.85,
-      "current_spot": 257.11,
+      "current_spot": 257.0,
       "breakeven_price": 209.48,
       "safety_score_at_entry": 85,
       "safety_grade_at_entry": "A+",
@@ -250,10 +250,10 @@
       "entry_net_credit_dollars": 49.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 448.36,
-      "current_close_debit_dollars": 33.0,
+      "current_close_debit_dollars": 36.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 15.28,
-      "pnl_pct_of_credit": 30.8
+      "net_pnl_dollars": 12.28,
+      "pnl_pct_of_credit": 24.7
     },
     {
       "pos_id": "SIM-11300937-SPY-687",
@@ -278,7 +278,7 @@
           "option_type": "PUT",
           "strike": 687.0,
           "entry_mid": 5.81,
-          "current_mark": 5.47,
+          "current_mark": 5.41,
           "iv_at_entry": 0.2565,
           "moomoo_code": "US.SPY261231P00687000"
         },
@@ -287,13 +287,13 @@
           "option_type": "PUT",
           "strike": 682.0,
           "entry_mid": 5.19,
-          "current_mark": 4.83,
+          "current_mark": 4.77,
           "iv_at_entry": 0.263,
           "moomoo_code": "US.SPY261231P00682000"
         }
       ],
       "spot_at_entry": 732.59,
-      "current_spot": 730.98,
+      "current_spot": 731.45,
       "breakeven_price": 686.39,
       "safety_score_at_entry": 80,
       "safety_grade_at_entry": "A",
@@ -307,59 +307,6 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -6.72,
       "pnl_pct_of_credit": -11.5
-    },
-    {
-      "pos_id": "SIM-11301007-GOOGL-255",
-      "status": "OPEN",
-      "opened_at": "2026-11-30 10:07:40",
-      "closed_at": null,
-      "exit_reason": null,
-      "exit_reason_label": null,
-      "symbol": "GOOGL",
-      "name": "Alphabet 谷歌",
-      "strategy": "bull_put_spread",
-      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
-      "expiration": "2026-12-31",
-      "dte_at_entry": 31,
-      "current_dte": 31,
-      "contracts": 1,
-      "short_strike": 255.0,
-      "long_strike": 250.0,
-      "legs": [
-        {
-          "action": "SELL",
-          "option_type": "PUT",
-          "strike": 255.0,
-          "entry_mid": 3.33,
-          "current_mark": 3.33,
-          "iv_at_entry": 0.4035,
-          "moomoo_code": "US.GOOGL261231P00255000"
-        },
-        {
-          "action": "BUY",
-          "option_type": "PUT",
-          "strike": 250.0,
-          "entry_mid": 2.6,
-          "current_mark": 2.6,
-          "iv_at_entry": 0.4148,
-          "moomoo_code": "US.GOOGL261231P00250000"
-        }
-      ],
-      "spot_at_entry": 282.65,
-      "current_spot": 282.65,
-      "breakeven_price": 254.28,
-      "safety_score_at_entry": 77,
-      "safety_grade_at_entry": "B+",
-      "pop_at_entry": 80.8,
-      "gross_credit_dollars": 71.0,
-      "entry_fee_dollars": 1.36,
-      "entry_net_credit_dollars": 69.64,
-      "collateral_required": 500.0,
-      "max_loss_dollars": 428.36,
-      "current_close_debit_dollars": 71.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -3.36,
-      "pnl_pct_of_credit": -4.8
     }
   ],
   "closed_positions": [
@@ -367,9 +314,9 @@
       "pos_id": "SIM-11300937-AAPL-315",
       "status": "CLOSED",
       "opened_at": "2026-11-30 09:37:37",
-      "closed_at": "2026-11-30 10:07:40",
-      "exit_reason": "TAKE_PROFIT_50",
-      "exit_reason_label": "达到 76.3% 止盈目标 (≥50%)",
+      "closed_at": "2026-11-30 10:07:32",
+      "exit_reason": "DATA_QUALITY_VOID",
+      "exit_reason_label": "开仓盘口数据异常（权利金/倒挂不合理），作废本笔不计入胜负",
       "symbol": "AAPL",
       "name": "Apple 苹果",
       "strategy": "bull_put_spread",
@@ -401,7 +348,7 @@
         }
       ],
       "spot_at_entry": 358.11,
-      "current_spot": 356.68,
+      "current_spot": 356.57,
       "breakeven_price": 313.15,
       "safety_score_at_entry": 86,
       "safety_grade_at_entry": "A+",
@@ -411,10 +358,10 @@
       "entry_net_credit_dollars": 182.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 315.36,
-      "current_close_debit_dollars": 42.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 139.28,
-      "pnl_pct_of_credit": 76.3
+      "current_close_debit_dollars": 182.64,
+      "exit_fee_dollars": 0.0,
+      "net_pnl_dollars": 0.0,
+      "pnl_pct_of_credit": 0.0
     },
     {
       "pos_id": "SIM-11250323-IWM-243",
@@ -633,8 +580,8 @@
       "status": "CLOSED",
       "opened_at": "2026-11-27 09:37:37",
       "closed_at": "2026-11-27 10:07:39",
-      "exit_reason": "TAKE_PROFIT_50",
-      "exit_reason_label": "达到 78.5% 止盈目标 (≥50%)",
+      "exit_reason": "DATA_QUALITY_VOID",
+      "exit_reason_label": "历史脏盘口作废（Put 倒挂 / 权利金不合理），盈亏冲回 0",
       "symbol": "MSFT",
       "name": "Microsoft 微软",
       "strategy": "bull_put_spread",
@@ -676,18 +623,18 @@
       "entry_net_credit_dollars": 456.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 41.36,
-      "current_close_debit_dollars": 97.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 358.28,
-      "pnl_pct_of_credit": 78.5
+      "current_close_debit_dollars": 456.64,
+      "exit_fee_dollars": 0.0,
+      "net_pnl_dollars": 0.0,
+      "pnl_pct_of_credit": 0.0
     },
     {
       "pos_id": "SIM-11250323-MSFT-445",
       "status": "CLOSED",
       "opened_at": "2026-11-24 11:23:37",
       "closed_at": "2026-11-27 09:37:37",
-      "exit_reason": "TAKE_PROFIT_50",
-      "exit_reason_label": "达到 98.0% 止盈目标 (≥50%)",
+      "exit_reason": "DATA_QUALITY_VOID",
+      "exit_reason_label": "历史脏盘口作废（Put 倒挂 / 权利金不合理），盈亏冲回 0",
       "symbol": "MSFT",
       "name": "Microsoft 微软",
       "strategy": "bull_put_spread",
@@ -729,10 +676,10 @@
       "entry_net_credit_dollars": 66.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 431.36,
-      "current_close_debit_dollars": 0.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 65.28,
-      "pnl_pct_of_credit": 98.0
+      "current_close_debit_dollars": 66.64,
+      "exit_fee_dollars": 0.0,
+      "net_pnl_dollars": 0.0,
+      "pnl_pct_of_credit": 0.0
     }
   ],
   "equity_curve": [
@@ -787,42 +734,94 @@
     {
       "timestamp": "2026-11-30 09:37:37",
       "date": "2026-11-30",
-      "total_equity": 10615.44,
-      "cash_available": 7615.44,
+      "total_equity": 10191.88,
+      "cash_available": 7191.88,
       "collateral_locked": 3000.0,
-      "realized_pnl_cum": 584.68,
+      "realized_pnl_cum": 161.12,
       "unrealized_pnl": 30.76,
       "spy_benchmark_equity": 10246.73,
       "drawdown_pct": 0.0,
       "open_positions_count": 6
     },
     {
-      "timestamp": "2026-11-30 10:07:40",
+      "timestamp": "2026-11-30 10:06:42",
       "date": "2026-11-30",
-      "total_equity": 10792.0,
-      "cash_available": 7792.0,
-      "collateral_locked": 3000.0,
-      "realized_pnl_cum": 723.96,
-      "unrealized_pnl": 68.04,
-      "spy_benchmark_equity": 10224.21,
-      "drawdown_pct": 0.0,
-      "open_positions_count": 6
+      "total_equity": 10077.52,
+      "cash_available": 7577.52,
+      "collateral_locked": 2500.0,
+      "realized_pnl_cum": 161.12,
+      "unrealized_pnl": -83.6,
+      "spy_benchmark_equity": 10228.41,
+      "drawdown_pct": 3.25,
+      "open_positions_count": 5
+    },
+    {
+      "timestamp": "2026-11-30 10:07:33",
+      "date": "2026-11-30",
+      "total_equity": 10075.52,
+      "cash_available": 7575.52,
+      "collateral_locked": 2500.0,
+      "realized_pnl_cum": 161.12,
+      "unrealized_pnl": -85.6,
+      "spy_benchmark_equity": 10224.91,
+      "drawdown_pct": 4.58,
+      "open_positions_count": 5
+    },
+    {
+      "timestamp": "2026-11-30 10:08:42",
+      "date": "2026-11-30",
+      "total_equity": 10218.52,
+      "cash_available": 7718.52,
+      "collateral_locked": 2500.0,
+      "realized_pnl_cum": 161.12,
+      "unrealized_pnl": 57.4,
+      "spy_benchmark_equity": 10230.79,
+      "drawdown_pct": 3.23,
+      "open_positions_count": 5
     }
   ],
   "activity_log": [
     {
-      "timestamp": "2026-11-30 10:07:40",
-      "event_type": "CLOSE",
-      "symbol": "AAPL",
-      "summary": "自动平仓 牛市看跌价差 (Bull Put Spread) ($315/$310) · 达到 76.3% 止盈目标 (≥50%) · 净盈亏 $+139.28",
-      "pnl_dollars": 139.28
+      "timestamp": "2026-11-30 10:08:42",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘中 30 分钟实时盘口盯市：在途 5 笔，浮动盈亏 $+57.40，总净值 $10,218.52",
+      "pnl_dollars": null
     },
     {
-      "timestamp": "2026-11-30 10:07:40",
-      "event_type": "OPEN",
-      "symbol": "GOOGL",
-      "summary": "自动建仓 牛市看跌价差 (Bull Put Spread) (2026-12-31, 31DTE) · 行权 $255/$250P · 安全评级 B+(77分, POP 80.8%) · 净收权利金 +$69.64 (担保 $500)",
+      "timestamp": "2026-11-30 10:07:33",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘中 30 分钟实时盘口盯市：在途 5 笔，浮动盈亏 $-85.60，总净值 $10,075.52",
       "pnl_dollars": null
+    },
+    {
+      "timestamp": "2026-11-30 10:07:32",
+      "event_type": "CLOSE",
+      "symbol": "AAPL",
+      "summary": "作废在途仓 SIM-11300937-AAPL-315：开仓净收 $182.64 相对价差宽度不合理（脏盘口），盈亏记 $0 并释放仓位",
+      "pnl_dollars": 0.0
+    },
+    {
+      "timestamp": "2026-11-30 10:06:42",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $+55.68，总净值 $10,216.80",
+      "pnl_dollars": null
+    },
+    {
+      "timestamp": "2026-11-30 10:06:41",
+      "event_type": "CLOSE",
+      "symbol": "MSFT",
+      "summary": "账本冲正 SIM-11270937-MSFT-455：原记盈利 $+358.28 因脏报价作废，盈亏重置为 $0.00",
+      "pnl_dollars": 0.0
+    },
+    {
+      "timestamp": "2026-11-30 10:06:41",
+      "event_type": "CLOSE",
+      "symbol": "MSFT",
+      "summary": "账本冲正 SIM-11250323-MSFT-445：原记盈利 $+65.28 因脏报价作废，盈亏重置为 $0.00",
+      "pnl_dollars": 0.0
     },
     {
       "timestamp": "2026-11-30 09:37:37",

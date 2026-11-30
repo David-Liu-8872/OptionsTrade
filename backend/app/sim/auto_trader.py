@@ -212,6 +212,34 @@ def _fetch_live_chain_lookup(symbol: str, expiration: str) -> dict[tuple[str, fl
     return lookup
 
 
+def _price_leg_mark(
+    leg: SimPositionLeg,
+    spot_price: float,
+    t_years: float,
+    chain_lookup: dict[tuple[str, float], tuple[float, float, float]],
+    *,
+    force_bs: bool = False,
+) -> float:
+    if force_bs:
+        g = bs_price_and_greeks(spot_price, leg.strike, t_years, leg.iv_at_entry, leg.option_type)
+        return round(max(0.0, g.price), 2)
+
+    key = (leg.option_type, round(leg.strike, 2))
+    if key in chain_lookup:
+        bid, ask, last_p = chain_lookup[key]
+        if bid > 0.01 and ask >= bid and (bid + ask) > 0:
+            mid = 0.5 * (bid + ask)
+            # Always prefer live mid when both sides exist. Falling back to entry-IV BS
+            # on wide markets caused deep-OTM debit spikes (and false inverted force-BS).
+            width_frac = (ask - bid) / mid if mid > 0 else 1.0
+            slip = min(0.08 if width_frac > 0.45 else 0.05, 0.20 * (ask - bid))
+            mark = (mid + slip) if leg.action == "SELL" else max(0.01, mid - slip)
+            return round(max(0.0, mark), 2)
+        # Do NOT trust lone lastPrice for exit marks — fall through to BS
+    g = bs_price_and_greeks(spot_price, leg.strike, t_years, leg.iv_at_entry, leg.option_type)
+    return round(max(0.0, g.price), 2)
+
+
 def _mark_position_to_market(
     pos: SimPosition,
     spot_price: float,
@@ -225,36 +253,49 @@ def _mark_position_to_market(
     updated_legs: list[SimPositionLeg] = []
     close_debit_per_share = 0.0
 
+    raw_marks: list[float] = []
     for leg in pos.legs:
-        key = (leg.option_type, round(leg.strike, 2))
         if current_dte == 0:
             mark = (
                 max(0.0, spot_price - leg.strike)
                 if leg.option_type == "CALL"
                 else max(0.0, leg.strike - spot_price)
             )
-        elif key in chain_lookup:
-            bid, ask, last_p = chain_lookup[key]
-            if bid > 0 and ask >= bid:
-                mid = 0.5 * (bid + ask)
-                slip = min(0.05, 0.15 * (ask - bid))
-                mark = (mid + slip) if leg.action == "SELL" else max(0.01, mid - slip)
-            elif last_p > 0:
-                mark = last_p
-            else:
-                g = bs_price_and_greeks(spot_price, leg.strike, t_years, leg.iv_at_entry, leg.option_type)
-                mark = g.price
+            mark = round(mark, 2)
         else:
-            g = bs_price_and_greeks(spot_price, leg.strike, t_years, leg.iv_at_entry, leg.option_type)
-            mark = g.price
+            mark = _price_leg_mark(leg, spot_price, t_years, chain_lookup)
+        raw_marks.append(mark)
 
-        mark = round(max(0.0, mark), 2)
+    # Bull put / call credit spreads: enforce vertical monotonicity; if inverted, reprice both with BS
+    force_bs = False
+    if (
+        pos.strategy in ("bull_put_spread",)
+        and len(pos.legs) == 2
+        and all(l.option_type == "PUT" for l in pos.legs)
+        and current_dte > 0
+    ):
+        short_i = next(i for i, l in enumerate(pos.legs) if l.action == "SELL")
+        long_i = next(i for i, l in enumerate(pos.legs) if l.action == "BUY")
+        if raw_marks[long_i] >= raw_marks[short_i]:
+            force_bs = True
+
+    close_debit_per_share = 0.0
+    updated_legs = []
+    for leg, raw in zip(pos.legs, raw_marks):
+        mark = (
+            _price_leg_mark(leg, spot_price, t_years, chain_lookup, force_bs=True)
+            if force_bs and current_dte > 0
+            else raw
+        )
         updated_legs.append(leg.model_copy(update={"current_mark": mark}))
-
         if leg.action == "SELL":
             close_debit_per_share += mark
         else:
             close_debit_per_share -= mark
+
+    # Final safety: never allow negative intrinsic spread value from inverted legs
+    if close_debit_per_share < 0:
+        close_debit_per_share = 0.0
 
     stock_pnl_dollars = 0.0
     if pos.strategy == "covered_call":
@@ -286,10 +327,34 @@ def _mark_position_to_market(
     )
 
 
+def _entry_credit_looks_corrupt(pos: SimPosition) -> bool:
+    """Detect absurd entry credits that came from dirty quotes (e.g. 91% of spread width)."""
+    if pos.strategy != "bull_put_spread" or not pos.long_strike:
+        return False
+    width = abs(pos.short_strike - pos.long_strike)
+    if width <= 0:
+        return False
+    max_dollars = width * 100.0
+    # Align with entry guard (≤35% of width): anything richer is almost always quote garbage
+    if pos.entry_net_credit_dollars > max_dollars * 0.35:
+        return True
+    if pos.legs and len(pos.legs) >= 2:
+        short = next((l for l in pos.legs if l.action == "SELL"), None)
+        long = next((l for l in pos.legs if l.action == "BUY"), None)
+        if short and long and short.entry_mid <= long.entry_mid:
+            return True
+    return False
+
+
 def _check_exit_signal(pos: SimPosition, cfg: SimConfig) -> tuple[str | None, str | None]:
     if pos.current_dte <= 0:
         return "EXPIRED", "到期自动交割结案"
+    if _entry_credit_looks_corrupt(pos):
+        return "DATA_QUALITY_VOID", "开仓盘口数据异常（权利金/倒挂不合理），作废本笔不计入胜负"
     if pos.pnl_pct_of_credit >= cfg.take_profit_pct:
+        # Refuse take-profit on zero/near-zero debit with still-large credit (classic inverted-quote artifact)
+        if pos.current_close_debit_dollars <= max(2.0, pos.entry_net_credit_dollars * 0.02):
+            return None, None
         return "TAKE_PROFIT_50", f"达到 {pos.pnl_pct_of_credit:.1f}% 止盈目标 (≥{cfg.take_profit_pct:.0f}%)"
     if pos.current_close_debit_dollars >= pos.gross_credit_dollars * cfg.stop_loss_mult:
         return "STOP_LOSS_2X", f"触发 {cfg.stop_loss_mult:.1f}x 权利金风控止损线"
@@ -432,27 +497,49 @@ def run_auto_sim_cycle(
 
         marked = _mark_position_to_market(pos, spot_cache[pos.symbol], chain_cache[ck])
         if is_closing_only or (force_when_closed and not allow_new_entries):
-            reason_code, reason_label = (
-                ("EXPIRED", "到期自动交割结案") if marked.current_dte <= 0 else (None, None)
-            )
+            if _entry_credit_looks_corrupt(marked):
+                reason_code, reason_label = (
+                    "DATA_QUALITY_VOID",
+                    "开仓盘口数据异常（权利金/倒挂不合理），作废本笔不计入胜负",
+                )
+            elif marked.current_dte <= 0:
+                reason_code, reason_label = ("EXPIRED", "到期自动交割结案")
+            else:
+                reason_code, reason_label = (None, None)
         else:
             reason_code, reason_label = _check_exit_signal(marked, cfg)
 
         if reason_code:
-            closed_pos = marked.model_copy(
-                update={
-                    "status": "CLOSED",
-                    "closed_at": now_s,
-                    "exit_reason": reason_code,
-                    "exit_reason_label": reason_label,
-                }
-            )
-            state.closed_positions.insert(0, closed_pos)
-            state.realized_pnl_cum = round(state.realized_pnl_cum + closed_pos.net_pnl_dollars, 2)
-            if closed_pos.net_pnl_dollars >= 0:
-                state.win_count += 1
+            if reason_code == "DATA_QUALITY_VOID":
+                closed_pos = marked.model_copy(
+                    update={
+                        "status": "CLOSED",
+                        "closed_at": now_s,
+                        "exit_reason": reason_code,
+                        "exit_reason_label": reason_label,
+                        "current_close_debit_dollars": marked.entry_net_credit_dollars,
+                        "exit_fee_dollars": 0.0,
+                        "net_pnl_dollars": 0.0,
+                        "pnl_pct_of_credit": 0.0,
+                    }
+                )
+                state.closed_positions.insert(0, closed_pos)
+                # Voided trades do not affect realized PnL or win/loss counts
             else:
-                state.loss_count += 1
+                closed_pos = marked.model_copy(
+                    update={
+                        "status": "CLOSED",
+                        "closed_at": now_s,
+                        "exit_reason": reason_code,
+                        "exit_reason_label": reason_label,
+                    }
+                )
+                state.closed_positions.insert(0, closed_pos)
+                state.realized_pnl_cum = round(state.realized_pnl_cum + closed_pos.net_pnl_dollars, 2)
+                if closed_pos.net_pnl_dollars >= 0:
+                    state.win_count += 1
+                else:
+                    state.loss_count += 1
 
             cycle_events.append(
                 SimActivityEvent(

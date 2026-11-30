@@ -158,11 +158,25 @@ def _build_leg(
     option_type: str,
     row: dict[str, Any],
     spot: float,
-) -> OptionLeg:
+) -> OptionLeg | None:
     strike = float(row["strike"])
     bid = float(row.get("bid", 0.0) or 0.0)
     ask = float(row.get("ask", 0.0) or 0.0)
-    mid = round(0.5 * (bid + ask), 2) if (bid > 0 and ask > 0) else round(float(row.get("lastPrice", 0.0) or 0.0), 2)
+    last_p = float(row.get("lastPrice", 0.0) or 0.0)
+    if math.isnan(bid):
+        bid = 0.0
+    if math.isnan(ask):
+        ask = 0.0
+    if math.isnan(last_p):
+        last_p = 0.0
+
+    # Hard require live Bid/Ask — never fall back to stale lastPrice for strategy construction
+    if bid <= 0.01 or ask < bid:
+        return None
+    mid = round(0.5 * (bid + ask), 2)
+    if mid < 0.05:
+        return None
+
     iv = float(row.get("iv", 0.0) or 0.0)
     if iv <= 0.01:
         iv = 0.25
@@ -176,7 +190,11 @@ def _build_leg(
     theta = float(row.get("theta") if row.get("theta") is not None else greeks.theta)
     vega = float(row.get("vega") if row.get("vega") is not None else greeks.vega)
 
-    spread_pct = ((ask - bid) / mid * 100.0) if (mid > 0 and ask >= bid > 0) else 25.0
+    spread_pct = ((ask - bid) / mid * 100.0) if mid > 0 else 99.0
+    # Reject absurdly wide one-sided markets (common source of fake credits)
+    if spread_pct > 35.0:
+        return None
+
     moomoo_code, occ_sym = format_moomoo_us_option_code(symbol, expiration, option_type, strike)
     if row.get("moomoo_code"):
         moomoo_code = str(row["moomoo_code"])
@@ -261,7 +279,7 @@ def build_candidates_for_ticker(
             if float(p["strike"]) >= spot * 0.995:
                 continue
             leg = _build_leg(symbol, exp_str, dte, "SELL", "PUT", p, spot)
-            if leg.bid > 0.03 and leg.mid >= 0.08:
+            if leg is not None and leg.bid > 0.03 and leg.mid >= 0.08:
                 otm_puts.append(leg)
         otm_puts.sort(key=lambda x: x.strike, reverse=True)
 
@@ -300,9 +318,21 @@ def build_candidates_for_ticker(
                 width = round(short_leg.strike - long_leg.strike, 2)
                 if width <= 0:
                     continue
+                # Protective leg must also have usable liquidity
+                if long_leg.open_interest < 30 or long_leg.spread_pct > 28.0:
+                    continue
+                # Put curve must be monotone: higher strike Put >= lower strike Put
+                if short_leg.mid <= long_leg.mid:
+                    continue
 
                 gross_credit_share = round(short_leg.mid - long_leg.mid, 2)
                 if gross_credit_share <= 0.15:
+                    continue
+                # Reject absurdly rich credits (dirty lastPrice/wide markets). OTM put spreads
+                # rarely collect >35% of width; deep OTM (>8% cushion to short) rarely >25%.
+                otm_cushion = ((spot - short_leg.strike) / spot) * 100.0
+                max_credit_frac = 0.25 if otm_cushion >= 8.0 else 0.35
+                if gross_credit_share > width * max_credit_frac:
                     continue
 
                 gross_credit_dollars = round(gross_credit_share * 100.0, 2)
@@ -523,7 +553,7 @@ def build_candidates_for_ticker(
                 if float(c["strike"]) <= spot * 1.005:
                     continue
                 leg = _build_leg(symbol, exp_str, dte, "SELL", "CALL", c, spot)
-                if leg.bid > 0.03 and leg.mid >= 0.08:
+                if leg is not None and leg.bid > 0.03 and leg.mid >= 0.08:
                     otm_calls.append(leg)
 
             cc_candidates = [
