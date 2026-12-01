@@ -6,16 +6,18 @@ import {
   CalendarClock,
   CheckCircle2,
   Cloud,
+  FlaskConical,
   Play,
   RotateCcw,
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
-import type { SimPortfolioState } from '../types/options';
+import type { ShadowLabBoard, SimPortfolioState } from '../types/options';
 import { EChartBox } from './EChartBox';
 
 interface AutoSimLabViewProps {
   simState: SimPortfolioState | null;
+  shadowLab: ShadowLabBoard | null;
   isStaticMode: boolean;
   runningCycle: boolean;
   onRunCycle: (markOnly?: boolean) => void;
@@ -85,11 +87,77 @@ function formatEtToAustralia(etStr: string): {
 
 export function AutoSimLabView({
   simState,
+  shadowLab,
   isStaticMode,
   runningCycle,
   onRunCycle,
   onReset,
 }: AutoSimLabViewProps) {
+  const shadowChartOption = useMemo<echarts.EChartsCoreOption>(() => {
+    if (!shadowLab || shadowLab.variants.length === 0) return {};
+    const rows = [...shadowLab.variants].sort((a, b) => a.rank - b.rank);
+    const labels = rows.map((r) => (r.is_live_book ? 'V1' : r.variant_id));
+    const returns = rows.map((r) => r.return_pct);
+    const colors = rows.map((r) =>
+      r.is_live_book ? '#34d399' : r.return_pct >= 0 ? '#38bdf8' : '#fb7185'
+    );
+    return {
+      backgroundColor: 'transparent',
+      grid: { left: 48, right: 16, top: 28, bottom: 56 },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: 'rgba(15, 23, 42, 0.96)',
+        borderColor: '#334155',
+        textStyle: { color: '#f1f5f9', fontSize: 12 },
+        formatter: (params: unknown) => {
+          const items = Array.isArray(params) ? params : [];
+          if (items.length === 0) return '';
+          const idx = (items[0] as { dataIndex?: number }).dataIndex ?? 0;
+          const r = rows[idx];
+          if (!r) return '';
+          return [
+            `<b>${r.variant_label}</b>`,
+            `收益 ${r.return_pct >= 0 ? '+' : ''}${r.return_pct.toFixed(2)}%`,
+            `净值 $${r.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}`,
+            `战绩 ${r.wins}胜/${r.losses}负 · 在途 ${r.open}`,
+            `TP ${r.knobs.take_profit_pct}% · DTE≤${r.knobs.dte_exit_threshold} · SL ${r.knobs.stop_loss_mult}x`,
+          ].join('<br/>');
+        },
+      },
+      xAxis: {
+        type: 'category',
+        data: labels,
+        axisLabel: { color: '#94a3b8', fontSize: 10, rotate: 28 },
+        axisLine: { lineStyle: { color: '#334155' } },
+      },
+      yAxis: {
+        type: 'value',
+        name: '收益 %',
+        nameTextStyle: { color: '#64748b', fontSize: 10 },
+        axisLabel: { color: '#94a3b8', fontSize: 10, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: '#1e293b' } },
+      },
+      series: [
+        {
+          type: 'bar',
+          data: returns.map((v, i) => ({
+            value: v,
+            itemStyle: { color: colors[i], borderRadius: [4, 4, 0, 0] },
+          })),
+          barMaxWidth: 36,
+          label: {
+            show: true,
+            position: 'top',
+            color: '#cbd5e1',
+            fontSize: 10,
+            formatter: (p: { value?: number }) =>
+              `${(p.value ?? 0) >= 0 ? '+' : ''}${(p.value ?? 0).toFixed(1)}%`,
+          },
+        },
+      ],
+    };
+  }, [shadowLab]);
+
   const equityChartOption = useMemo<echarts.EChartsCoreOption>(() => {
     if (!simState || simState.equity_curve.length === 0) return {};
     const pts = simState.equity_curve;
@@ -397,6 +465,97 @@ export function AutoSimLabView({
             因为引擎按真实交易标准扣除了开仓滑点（$2/组）与双边 Moomoo 期权规费（约 $1.36/组）。随着接下来 10~20 天时间价值（Theta）衰减，期权买回成本下降，净值将逐步释放正收益。
           </div>
         </div>
+      </div>
+
+      {/* Shadow Lab Leaderboard */}
+      <div className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/5 via-slate-900/70 to-slate-900/70 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+          <div className="flex items-center gap-2">
+            <FlaskConical className="h-4 w-4 text-violet-300" />
+            <h3 className="text-sm font-semibold text-white">影子实验室排行榜</h3>
+            <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 text-[11px] text-violet-200">
+              与 V1 并行 · 不改实盘账本
+            </span>
+          </div>
+          <span className="text-[11px] text-slate-400">
+            {shadowLab?.generated_at_et
+              ? `更新 ${shadowLab.generated_at_et.slice(5, 16)} ET`
+              : '等待下一次云端巡检写入影子数据'}
+          </span>
+        </div>
+
+        {shadowLab && shadowLab.variants.length > 0 ? (
+          <div className="grid grid-cols-1 gap-0 xl:grid-cols-12">
+            <div className="border-b border-slate-800 p-4 xl:col-span-4 xl:border-b-0 xl:border-r">
+              <EChartBox option={shadowChartOption} height="260px" />
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                {shadowLab.note}
+              </p>
+            </div>
+            <div className="overflow-x-auto xl:col-span-8">
+              <table className="w-full text-left text-xs tabular-nums">
+                <thead className="bg-slate-950/80 text-[11px] text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th className="py-2.5 pl-4 pr-2">#</th>
+                    <th className="px-2 py-2.5">组别</th>
+                    <th className="px-2 py-2.5 text-right">净值</th>
+                    <th className="px-2 py-2.5 text-right">收益</th>
+                    <th className="px-2 py-2.5 text-right">胜/负</th>
+                    <th className="px-2 py-2.5 text-right">在途</th>
+                    <th className="px-2 py-2.5 text-right">回撤</th>
+                    <th className="px-2 py-2.5">参数摘要</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {shadowLab.variants.map((row) => (
+                    <tr
+                      key={row.variant_id}
+                      className={row.is_live_book ? 'bg-emerald-500/5' : 'hover:bg-slate-800/30'}
+                    >
+                      <td className="py-2.5 pl-4 pr-2 text-slate-400">{row.rank}</td>
+                      <td className="px-2 py-2.5">
+                        <div className="font-medium text-slate-100">
+                          {row.is_live_book ? 'V1 Baseline' : row.variant_label}
+                        </div>
+                        <div className="text-[10px] text-slate-500">{row.variant_id}</div>
+                      </td>
+                      <td className="px-2 py-2.5 text-right text-slate-200">
+                        ${row.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      </td>
+                      <td
+                        className={`px-2 py-2.5 text-right font-semibold ${
+                          row.return_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                        }`}
+                      >
+                        {row.return_pct >= 0 ? '+' : ''}
+                        {row.return_pct.toFixed(2)}%
+                      </td>
+                      <td className="px-2 py-2.5 text-right text-slate-300">
+                        {row.wins}/{row.losses}
+                        <span className="ml-1 text-[10px] text-slate-500">
+                          ({row.closed_real}笔)
+                        </span>
+                      </td>
+                      <td className="px-2 py-2.5 text-right text-slate-300">{row.open}</td>
+                      <td className="px-2 py-2.5 text-right text-rose-300/90">
+                        -{row.max_drawdown_pct.toFixed(2)}%
+                      </td>
+                      <td className="px-2 py-2.5 text-[10px] text-slate-400">
+                        TP{row.knobs.take_profit_pct}% · ≤{row.knobs.dte_exit_threshold}DTE · SL
+                        {row.knobs.stop_loss_mult}x · {row.knobs.risk_level}
+                        {row.knobs.only_uptrend ? ' · 仅上涨' : ''}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : (
+          <div className="px-4 py-8 text-center text-xs text-slate-500">
+            影子排行榜尚未生成。下次美股时段云端巡检会自动写入 6 组对照账本。
+          </div>
+        )}
       </div>
 
       {/* Open Positions Table */}

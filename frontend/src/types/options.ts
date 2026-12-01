@@ -219,6 +219,51 @@ export interface SimConfig {
   dte_exit_threshold: number;
   stop_loss_mult: number;
   watchlist: string[];
+  strategy_filter?: string;
+  risk_level?: string;
+  only_uptrend?: boolean;
+  variant_id?: string;
+  variant_label?: string;
+}
+
+export interface ShadowVariantKnobs {
+  take_profit_pct: number;
+  dte_exit_threshold: number;
+  stop_loss_mult: number;
+  min_safety_score: number;
+  risk_level: string;
+  only_uptrend: boolean;
+  strategy_filter: string;
+  watchlist_size: number;
+}
+
+export interface ShadowVariantRow {
+  variant_id: string;
+  variant_label: string;
+  equity: number;
+  return_pct: number;
+  realized_pnl: number;
+  unrealized_pnl: number;
+  wins: number;
+  losses: number;
+  win_rate_pct: number;
+  max_drawdown_pct: number;
+  open: number;
+  closed_real: number;
+  voids: number;
+  exit_counts: Record<string, number>;
+  days_running: number;
+  total_runs: number;
+  last_updated_at: string;
+  knobs: ShadowVariantKnobs;
+  is_live_book?: boolean;
+  rank: number;
+}
+
+export interface ShadowLabBoard {
+  generated_at_et: string | null;
+  note: string;
+  variants: ShadowVariantRow[];
 }
 
 export interface SimPositionLeg {

@@ -15,6 +15,7 @@ import type {
   PresetPool,
   ScreenerRequest,
   ScreenerResponse,
+  ShadowLabBoard,
   SimPortfolioState,
   StrategyCandidate,
 } from './types/options';
@@ -46,6 +47,7 @@ export function App() {
   const [journalRecords, setJournalRecords] = useState<PaperTradeRecord[]>([]);
 
   const [simState, setSimState] = useState<SimPortfolioState | null>(null);
+  const [shadowLab, setShadowLab] = useState<ShadowLabBoard | null>(null);
   const [isStaticMode, setIsStaticMode] = useState(false);
   const [runningSimCycle, setRunningSimCycle] = useState(false);
 
@@ -70,6 +72,12 @@ export function App() {
       setIsStaticMode(isStatic);
     } catch {
       // ignore
+    }
+    try {
+      const board = await apiClient.getShadowLab();
+      setShadowLab(board);
+    } catch {
+      // ignore until first shadow commit is available
     }
   }, []);
 
@@ -144,6 +152,11 @@ export function App() {
     try {
       const updated = await apiClient.runSimCycle(markOnly);
       setSimState(updated);
+      try {
+        setShadowLab(await apiClient.getShadowLab());
+      } catch {
+        // shadow board may lag one cycle on API-only hosts
+      }
     } catch (err) {
       setErrorMsg(`自动模拟巡检执行失败: ${String(err)}`);
     } finally {
@@ -202,6 +215,7 @@ export function App() {
         {activeView === 'autosim' ? (
           <AutoSimLabView
             simState={simState}
+            shadowLab={shadowLab}
             isStaticMode={isStaticMode}
             runningCycle={runningSimCycle}
             onRunCycle={handleRunSimCycle}
