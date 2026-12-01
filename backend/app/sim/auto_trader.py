@@ -20,7 +20,7 @@ from app.models import (
     SimPositionLeg,
 )
 from app.providers.market_data import fetch_batch_snapshots, fetch_ticker_snapshot
-from app.quant.bs_pricing import bs_price_and_greeks, estimate_moomoo_us_option_fee
+from app.quant.bs_pricing import estimate_moomoo_us_option_fee
 from app.quant.strategies import build_candidates_for_ticker
 
 
@@ -217,27 +217,32 @@ def _price_leg_mark(
     spot_price: float,
     t_years: float,
     chain_lookup: dict[tuple[str, float], tuple[float, float, float]],
-    *,
-    force_bs: bool = False,
-) -> float:
-    if force_bs:
-        g = bs_price_and_greeks(spot_price, leg.strike, t_years, leg.iv_at_entry, leg.option_type)
-        return round(max(0.0, g.price), 2)
-
+) -> tuple[float, str]:
+    """
+    Price one leg for MTM. Returns (mark, source) where source is:
+      live | last | stale | entry | intrinsic
+    Never uses entry-IV Black-Scholes for exits — that path caused false AMZN/MSFT P&L.
+    """
     key = (leg.option_type, round(leg.strike, 2))
     if key in chain_lookup:
         bid, ask, last_p = chain_lookup[key]
         if bid > 0.01 and ask >= bid and (bid + ask) > 0:
             mid = 0.5 * (bid + ask)
-            # Always prefer live mid when both sides exist. Falling back to entry-IV BS
-            # on wide markets caused deep-OTM debit spikes (and false inverted force-BS).
             width_frac = (ask - bid) / mid if mid > 0 else 1.0
             slip = min(0.08 if width_frac > 0.45 else 0.05, 0.20 * (ask - bid))
             mark = (mid + slip) if leg.action == "SELL" else max(0.01, mid - slip)
-            return round(max(0.0, mark), 2)
-        # Do NOT trust lone lastPrice for exit marks — fall through to BS
-    g = bs_price_and_greeks(spot_price, leg.strike, t_years, leg.iv_at_entry, leg.option_type)
-    return round(max(0.0, g.price), 2)
+            return round(max(0.0, mark), 2), "live"
+        # Soft lastPrice only when both bids missing — still not reliable for exits
+        if last_p > 0.01:
+            return round(max(0.0, last_p), 2), "last"
+    if leg.current_mark > 0.01:
+        return round(leg.current_mark, 2), "stale"
+    if leg.entry_mid > 0:
+        return round(max(0.0, leg.entry_mid), 2), "entry"
+    # Last resort intrinsic (usually ~0 for deep OTM puts)
+    if leg.option_type == "CALL":
+        return round(max(0.0, spot_price - leg.strike), 2), "intrinsic"
+    return round(max(0.0, leg.strike - spot_price), 2), "intrinsic"
 
 
 def _mark_position_to_market(
@@ -250,10 +255,8 @@ def _mark_position_to_market(
     current_dte = max(0, (exp_date - today_et).days)
     t_years = max(current_dte / 365.0, 1e-6)
 
-    updated_legs: list[SimPositionLeg] = []
-    close_debit_per_share = 0.0
-
     raw_marks: list[float] = []
+    sources: list[str] = []
     for leg in pos.legs:
         if current_dte == 0:
             mark = (
@@ -261,15 +264,16 @@ def _mark_position_to_market(
                 if leg.option_type == "CALL"
                 else max(0.0, leg.strike - spot_price)
             )
-            mark = round(mark, 2)
+            raw_marks.append(round(mark, 2))
+            sources.append("intrinsic")
         else:
-            mark = _price_leg_mark(leg, spot_price, t_years, chain_lookup)
-        raw_marks.append(mark)
+            mark, src = _price_leg_mark(leg, spot_price, t_years, chain_lookup)
+            raw_marks.append(mark)
+            sources.append(src)
 
-    # Bull put / call credit spreads: enforce vertical monotonicity; if inverted, reprice both with BS
-    force_bs = False
+    # Bull put: restore vertical monotonicity without entry-IV BS (cap long ≤ short - ε)
     if (
-        pos.strategy in ("bull_put_spread",)
+        pos.strategy == "bull_put_spread"
         and len(pos.legs) == 2
         and all(l.option_type == "PUT" for l in pos.legs)
         and current_dte > 0
@@ -277,28 +281,27 @@ def _mark_position_to_market(
         short_i = next(i for i, l in enumerate(pos.legs) if l.action == "SELL")
         long_i = next(i for i, l in enumerate(pos.legs) if l.action == "BUY")
         if raw_marks[long_i] >= raw_marks[short_i]:
-            force_bs = True
+            was_live_invert = sources[short_i] == "live" and sources[long_i] == "live"
+            raw_marks[long_i] = round(max(0.0, raw_marks[short_i] - 0.01), 2)
+            if was_live_invert:
+                sources[short_i] = "live|inverted"
+                sources[long_i] = "live|inverted"
+            else:
+                sources[long_i] = f"{sources[long_i]}|mono_cap"
 
     close_debit_per_share = 0.0
-    updated_legs = []
-    for leg, raw in zip(pos.legs, raw_marks):
-        mark = (
-            _price_leg_mark(leg, spot_price, t_years, chain_lookup, force_bs=True)
-            if force_bs and current_dte > 0
-            else raw
-        )
+    updated_legs: list[SimPositionLeg] = []
+    for leg, mark in zip(pos.legs, raw_marks):
         updated_legs.append(leg.model_copy(update={"current_mark": mark}))
         if leg.action == "SELL":
             close_debit_per_share += mark
         else:
             close_debit_per_share -= mark
 
-    # Final safety: never allow negative intrinsic spread value from inverted legs
     if close_debit_per_share < 0:
         close_debit_per_share = 0.0
 
-    # Deep-OTM bull puts: entry-IV BS / missing bids can invent huge debits (false 2x stops).
-    # If short strike still ≥3% OTM, clamp absurd spikes back to flat-ish (≤ entry gross credit).
+    # Deep-OTM bull puts: clamp absurd debit spikes (missing bids / lastPrint junk)
     if (
         pos.strategy == "bull_put_spread"
         and pos.long_strike
@@ -309,6 +312,11 @@ def _mark_position_to_market(
         if width > 0 and close_debit_per_share > width * 0.20:
             entry_credit_share = pos.gross_credit_dollars / max(100.0 * pos.contracts, 1.0)
             close_debit_per_share = min(close_debit_per_share, max(entry_credit_share, 0.0))
+
+    marks_reliable = current_dte == 0 or all(s == "live" for s in sources)
+    # Inverted or mono-capped live quotes are not reliable enough to exit on
+    if any("inverted" in s or "mono_cap" in s for s in sources):
+        marks_reliable = False
 
     stock_pnl_dollars = 0.0
     if pos.strategy == "covered_call":
@@ -336,6 +344,7 @@ def _mark_position_to_market(
             "exit_fee_dollars": exit_fee,
             "net_pnl_dollars": net_pnl,
             "pnl_pct_of_credit": pnl_pct,
+            "marks_reliable": marks_reliable,
         }
     )
 
@@ -351,6 +360,9 @@ def _entry_credit_looks_corrupt(pos: SimPosition) -> bool:
     # Align with entry guard (≤35% of width): anything richer is almost always quote garbage
     if pos.entry_net_credit_dollars > max_dollars * 0.35:
         return True
+    # Tiny credits (<6% of width) are hypersensitive to 2x stops / noise — treat as bad entry
+    if pos.entry_net_credit_dollars < max_dollars * 0.06:
+        return True
     if pos.legs and len(pos.legs) >= 2:
         short = next((l for l in pos.legs if l.action == "SELL"), None)
         long = next((l for l in pos.legs if l.action == "BUY"), None)
@@ -364,14 +376,25 @@ def _check_exit_signal(pos: SimPosition, cfg: SimConfig) -> tuple[str | None, st
         return "EXPIRED", "到期自动交割结案"
     if _entry_credit_looks_corrupt(pos):
         return "DATA_QUALITY_VOID", "开仓盘口数据异常（权利金/倒挂不合理），作废本笔不计入胜负"
+
+    # TP / SL require live Bid/Ask on every leg — never act on last/stale/BS marks
+    if not pos.marks_reliable:
+        if pos.current_dte <= cfg.dte_exit_threshold:
+            return "DTE_21_EXIT", f"剩余 {pos.current_dte} 天触及 {cfg.dte_exit_threshold}DTE 时间防线离场"
+        return None, None
+
     if pos.pnl_pct_of_credit >= cfg.take_profit_pct:
-        # Refuse take-profit on zero/near-zero debit with still-large credit (classic inverted-quote artifact)
+        # Refuse take-profit on zero/near-zero debit (inverted-quote artifact)
         if pos.current_close_debit_dollars <= max(2.0, pos.entry_net_credit_dollars * 0.02):
             return None, None
+        # Debit must actually have shrunk toward the 50% target (not a one-legged quote glitch)
+        target_debit = pos.gross_credit_dollars * (1.0 - cfg.take_profit_pct / 100.0)
+        if pos.current_close_debit_dollars > target_debit * 1.15:
+            return None, None
         return "TAKE_PROFIT_50", f"达到 {pos.pnl_pct_of_credit:.1f}% 止盈目标 (≥{cfg.take_profit_pct:.0f}%)"
+
     if pos.current_close_debit_dollars >= pos.gross_credit_dollars * cfg.stop_loss_mult:
-        # Bull put stop is on spread buyback cost — but refuse it while short put is still
-        # clearly OTM. Yahoo/BS noise must not stop a 210-put when spot is ~257.
+        # Bull put: only allow premium stop when short strike is tested (≤3% OTM / ITM)
         if (
             pos.strategy == "bull_put_spread"
             and pos.current_spot > 0
@@ -379,7 +402,17 @@ def _check_exit_signal(pos: SimPosition, cfg: SimConfig) -> tuple[str | None, st
             and pos.current_spot >= pos.short_strike * 1.03
         ):
             return None, None
+        # Debit > 40% of width while still OTM is mark garbage, not a real stop
+        if pos.strategy == "bull_put_spread" and pos.long_strike:
+            width_dollars = abs(pos.short_strike - pos.long_strike) * 100.0 * pos.contracts
+            if (
+                pos.current_spot > pos.short_strike
+                and width_dollars > 0
+                and pos.current_close_debit_dollars > width_dollars * 0.40
+            ):
+                return None, None
         return "STOP_LOSS_2X", f"触发 {cfg.stop_loss_mult:.1f}x 权利金风控止损线"
+
     if pos.current_dte <= cfg.dte_exit_threshold:
         return "DTE_21_EXIT", f"剩余 {pos.current_dte} 天触及 {cfg.dte_exit_threshold}DTE 时间防线离场"
     return None, None

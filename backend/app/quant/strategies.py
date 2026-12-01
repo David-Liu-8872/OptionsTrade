@@ -334,11 +334,14 @@ def build_candidates_for_ticker(
                 max_credit_frac = 0.25 if otm_cushion >= 8.0 else 0.35
                 if gross_credit_share > width * max_credit_frac:
                     continue
+                # Reject too-thin credits: 2x stops on <$0.30/$5-wide are mostly quote noise
+                if gross_credit_share < width * 0.08:
+                    continue
 
                 gross_credit_dollars = round(gross_credit_share * 100.0, 2)
                 moomoo_fee = estimate_moomoo_us_option_fee(num_legs=2, contracts_per_leg=1)
                 net_credit_dollars = round(gross_credit_dollars - moomoo_fee, 2)
-                if net_credit_dollars <= 12.0:
+                if net_credit_dollars <= 20.0:
                     continue
 
                 collateral = round(width * 100.0, 2)

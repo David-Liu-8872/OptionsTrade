@@ -299,6 +299,8 @@ class SimPosition(BaseModel):
     exit_fee_dollars: float
     net_pnl_dollars: float
     pnl_pct_of_credit: float
+    # False when marks came from stale/last/BS fallback — TP/SL must not fire on these
+    marks_reliable: bool = True
 
 
 class SimEquityPoint(BaseModel):
