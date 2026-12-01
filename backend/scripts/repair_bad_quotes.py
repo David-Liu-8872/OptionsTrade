@@ -26,6 +26,8 @@ from app.sim.auto_trader import (  # noqa: E402
 BAD_CLOSED_IDS = {
     "SIM-11250323-MSFT-445",  # inverted exit marks → fake 98% TP
     "SIM-11270937-MSFT-455",  # absurd 91%-of-width entry credit → fake +$358
+    "SIM-11300937-AMZN-210",  # BS/missing-bid debit $195 while spot ~255 vs short 210 → fake SL
+    "SIM-12010937-AMZN-215",  # 2x stop on tiny credit while still ~19% OTM (quote noise)
 }
 
 

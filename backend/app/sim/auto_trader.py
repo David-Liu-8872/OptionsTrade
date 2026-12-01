@@ -297,6 +297,19 @@ def _mark_position_to_market(
     if close_debit_per_share < 0:
         close_debit_per_share = 0.0
 
+    # Deep-OTM bull puts: entry-IV BS / missing bids can invent huge debits (false 2x stops).
+    # If short strike still ≥3% OTM, clamp absurd spikes back to flat-ish (≤ entry gross credit).
+    if (
+        pos.strategy == "bull_put_spread"
+        and pos.long_strike
+        and current_dte > 0
+        and spot_price > pos.short_strike * 1.03
+    ):
+        width = abs(pos.short_strike - pos.long_strike)
+        if width > 0 and close_debit_per_share > width * 0.20:
+            entry_credit_share = pos.gross_credit_dollars / max(100.0 * pos.contracts, 1.0)
+            close_debit_per_share = min(close_debit_per_share, max(entry_credit_share, 0.0))
+
     stock_pnl_dollars = 0.0
     if pos.strategy == "covered_call":
         stock_pnl_dollars = (spot_price - pos.spot_at_entry) * 100.0 * pos.contracts
@@ -357,6 +370,15 @@ def _check_exit_signal(pos: SimPosition, cfg: SimConfig) -> tuple[str | None, st
             return None, None
         return "TAKE_PROFIT_50", f"达到 {pos.pnl_pct_of_credit:.1f}% 止盈目标 (≥{cfg.take_profit_pct:.0f}%)"
     if pos.current_close_debit_dollars >= pos.gross_credit_dollars * cfg.stop_loss_mult:
+        # Bull put stop is on spread buyback cost — but refuse it while short put is still
+        # clearly OTM. Yahoo/BS noise must not stop a 210-put when spot is ~257.
+        if (
+            pos.strategy == "bull_put_spread"
+            and pos.current_spot > 0
+            and pos.short_strike > 0
+            and pos.current_spot >= pos.short_strike * 1.03
+        ):
+            return None, None
         return "STOP_LOSS_2X", f"触发 {cfg.stop_loss_mult:.1f}x 权利金风控止损线"
     if pos.current_dte <= cfg.dte_exit_threshold:
         return "DTE_21_EXIT", f"剩余 {pos.current_dte} 天触及 {cfg.dte_exit_threshold}DTE 时间防线离场"

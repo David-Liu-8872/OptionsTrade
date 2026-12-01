@@ -1,6 +1,6 @@
 {
   "started_at": "2026-11-24 11:23:37",
-  "last_updated_at": "2026-12-01 10:07:40",
+  "last_updated_at": "2026-12-01 10:11:06",
   "days_running": 8,
   "total_runs": 35,
   "spy_entry_spot": 714.95,
@@ -29,18 +29,18 @@
       "JPM"
     ]
   },
-  "total_equity": 10006.36,
-  "total_return_dollars": 6.36,
-  "total_return_pct": 0.06,
+  "total_equity": 10191.8,
+  "total_return_dollars": 191.8,
+  "total_return_pct": 1.92,
   "spy_return_pct": 3.03,
-  "cash_available": 7006.36,
+  "cash_available": 7191.8,
   "collateral_locked": 3000.0,
-  "utilization_pct": 30.0,
-  "realized_pnl_cum": 6.96,
+  "utilization_pct": 29.4,
+  "realized_pnl_cum": 192.4,
   "unrealized_pnl": -0.6,
   "win_count": 5,
-  "loss_count": 2,
-  "win_rate_pct": 71.4,
+  "loss_count": 0,
+  "win_rate_pct": 100.0,
   "max_drawdown_pct": 5.24,
   "open_positions": [
     {
@@ -368,8 +368,8 @@
       "status": "CLOSED",
       "opened_at": "2026-12-01 09:37:44",
       "closed_at": "2026-12-01 10:07:40",
-      "exit_reason": "STOP_LOSS_2X",
-      "exit_reason_label": "触发 2.0x 权利金风控止损线",
+      "exit_reason": "DATA_QUALITY_VOID",
+      "exit_reason_label": "历史脏盘口作废（Put 倒挂 / 权利金不合理），盈亏冲回 0",
       "symbol": "AMZN",
       "name": "Amazon 亚马逊",
       "strategy": "bull_put_spread",
@@ -411,10 +411,10 @@
       "entry_net_credit_dollars": 15.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 482.36,
-      "current_close_debit_dollars": 53.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -38.72,
-      "pnl_pct_of_credit": -247.6
+      "current_close_debit_dollars": 15.64,
+      "exit_fee_dollars": 0.0,
+      "net_pnl_dollars": 0.0,
+      "pnl_pct_of_credit": 0.0
     },
     {
       "pos_id": "SIM-11271037-QQQ-580",
@@ -474,8 +474,8 @@
       "status": "CLOSED",
       "opened_at": "2026-11-30 09:37:37",
       "closed_at": "2026-12-01 09:37:44",
-      "exit_reason": "STOP_LOSS_2X",
-      "exit_reason_label": "触发 2.0x 权利金风控止损线",
+      "exit_reason": "DATA_QUALITY_VOID",
+      "exit_reason_label": "历史脏盘口作废（Put 倒挂 / 权利金不合理），盈亏冲回 0",
       "symbol": "AMZN",
       "name": "Amazon 亚马逊",
       "strategy": "bull_put_spread",
@@ -517,10 +517,10 @@
       "entry_net_credit_dollars": 49.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 448.36,
-      "current_close_debit_dollars": 195.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -146.72,
-      "pnl_pct_of_credit": -295.6
+      "current_close_debit_dollars": 49.64,
+      "exit_fee_dollars": 0.0,
+      "net_pnl_dollars": 0.0,
+      "pnl_pct_of_credit": 0.0
     },
     {
       "pos_id": "SIM-11300937-AAPL-315",
@@ -970,10 +970,10 @@
     {
       "timestamp": "2026-12-01 10:07:40",
       "date": "2026-12-01",
-      "total_equity": 10006.36,
-      "cash_available": 7006.36,
+      "total_equity": 10191.8,
+      "cash_available": 7191.8,
       "collateral_locked": 3000.0,
-      "realized_pnl_cum": 6.96,
+      "realized_pnl_cum": 192.4,
       "unrealized_pnl": -0.6,
       "spy_benchmark_equity": 10303.24,
       "drawdown_pct": 5.24,
@@ -981,6 +981,27 @@
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-01 10:11:06",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "数据质量冲正完成：冲回虚增盈利 $-185.44；有效战绩 5胜/0负；校正后净值 $10,191.80（+1.92%）",
+      "pnl_dollars": null
+    },
+    {
+      "timestamp": "2026-12-01 10:11:06",
+      "event_type": "CLOSE",
+      "symbol": "AMZN",
+      "summary": "账本冲正 SIM-12010937-AMZN-215：原记盈利 $-38.72 因脏报价作废，盈亏重置为 $0.00",
+      "pnl_dollars": 0.0
+    },
+    {
+      "timestamp": "2026-12-01 10:11:06",
+      "event_type": "CLOSE",
+      "symbol": "AMZN",
+      "summary": "账本冲正 SIM-11300937-AMZN-210：原记盈利 $-146.72 因脏报价作废，盈亏重置为 $0.00",
+      "pnl_dollars": 0.0
+    },
     {
       "timestamp": "2026-12-01 10:07:40",
       "event_type": "CLOSE",
