@@ -18,5 +18,8 @@ cloud-scheduler/.dev.vars
 .DS_Store
 *.log
 
-# Keep data/sim_portfolio.json tracked for GitHub Actions 30-day state!
+# Keep paper + shadow lab state tracked for GitHub Actions
 !data/sim_portfolio.json
+!data/sim_shadow_lab.json
+!data/sim_shadows/
+!data/sim_shadows/*.json

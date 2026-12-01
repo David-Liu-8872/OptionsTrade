@@ -248,6 +248,19 @@ class SimConfig(BaseModel):
     take_profit_pct: float = 50.0
     dte_exit_threshold: int = 21
     stop_loss_mult: float = 2.0
+    # Entry knobs (V1 defaults; shadow variants override these)
+    strategy_filter: StrategyFilterType = "all"
+    allowed_strategies: list[StrategyType] = Field(
+        default_factory=lambda: ["bull_put_spread", "cash_secured_put"]
+    )
+    risk_level: RiskLevelType = "conservative"
+    spread_width: float = 5.0
+    entry_min_dte: int = 24
+    entry_max_dte: int = 45
+    only_uptrend: bool = False
+    exclude_earnings: bool = True
+    variant_id: str = "v1"
+    variant_label: str = "V1 Baseline"
     watchlist: list[str] = Field(
         default_factory=lambda: [
             "SPY", "QQQ", "IWM", "GLD", "TLT", "DIA",

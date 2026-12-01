@@ -118,12 +118,16 @@ def _get_spy_spot() -> float:
         return 595.0
 
 
-def load_or_init_sim_state(state_path: Path = SIM_STATE_PATH) -> SimPortfolioState:
+def load_or_init_sim_state(
+    state_path: Path = SIM_STATE_PATH,
+    *,
+    default_config: SimConfig | None = None,
+) -> SimPortfolioState:
     if state_path.exists():
         raw = json.loads(state_path.read_text(encoding="utf-8"))
         return SimPortfolioState(**raw)
 
-    cfg = SimConfig()
+    cfg = default_config or SimConfig()
     spy_spot = _get_spy_spot()
     now_s = _now_str()
     today_s = _today_str()
@@ -511,12 +515,18 @@ def run_auto_sim_cycle(
     allow_new_entries: bool = True,
     force_when_closed: bool = False,
     state_path: Path = SIM_STATE_PATH,
+    config_override: SimConfig | None = None,
+    send_alerts: bool = True,
+    pos_id_prefix: str = "SIM",
 ) -> tuple[SimPortfolioState, bool, str]:
     """
     Execute one autonomous paper-trading cycle in US Eastern Time.
     Returns (state, executed, status_message).
     """
-    state = load_or_init_sim_state(state_path)
+    state = load_or_init_sim_state(state_path, default_config=config_override)
+    if config_override is not None:
+        # Keep shadow/live knobs in sync with the variant definition each run
+        state.config = config_override
 
     is_closing_only = False
     if not force_when_closed:
@@ -618,25 +628,31 @@ def run_auto_sim_cycle(
 
     if allow_new_entries and len(state.open_positions) < cfg.max_open_positions:
         scan_syms = [s for s in cfg.watchlist if s not in open_symbols]
-        snapshots = fetch_batch_snapshots(scan_syms, min_dte=24, max_dte=45, prefer_moomoo=True)
+        snapshots = fetch_batch_snapshots(
+            scan_syms,
+            min_dte=cfg.entry_min_dte,
+            max_dte=cfg.entry_max_dte,
+            prefer_moomoo=True,
+        )
         for snap in snapshots:
             spot_cache[snap["symbol"]] = float(snap["spot_price"])
 
+        allowed = set(cfg.allowed_strategies)
         all_cands = []
         for snap in snapshots:
             cands = build_candidates_for_ticker(
                 snap,
-                strategy_filter="all",
+                strategy_filter=cfg.strategy_filter,
                 max_capital=cfg.max_collateral_per_trade,
-                min_dte=24,
-                max_dte=45,
-                risk_level="conservative",
-                spread_width=5.0,
-                exclude_earnings=True,
-                only_uptrend=False,
+                min_dte=cfg.entry_min_dte,
+                max_dte=cfg.entry_max_dte,
+                risk_level=cfg.risk_level,
+                spread_width=cfg.spread_width,
+                exclude_earnings=cfg.exclude_earnings,
+                only_uptrend=cfg.only_uptrend,
             )
             for c in cands:
-                if c.strategy in ("bull_put_spread", "cash_secured_put") and c.safety.score_total >= cfg.min_safety_score:
+                if c.strategy in allowed and c.safety.score_total >= cfg.min_safety_score:
                     all_cands.append(c)
 
         all_cands.sort(
@@ -672,7 +688,7 @@ def run_auto_sim_cycle(
             ]
             exit_fee_est = estimate_moomoo_us_option_fee(len(sim_legs), 1)
             new_pos = SimPosition(
-                pos_id=f"SIM-{now_et().strftime('%m%d%H%M')}-{cand.symbol}-{int(cand.short_strike)}",
+                pos_id=f"{pos_id_prefix}-{now_et().strftime('%m%d%H%M')}-{cand.symbol}-{int(cand.short_strike)}",
                 status="OPEN",
                 opened_at=now_s,
                 symbol=cand.symbol,
@@ -799,7 +815,8 @@ def run_auto_sim_cycle(
     state.max_drawdown_pct = max_dd
 
     save_sim_state(state, state_path)
-    _send_notifications_if_configured(state, cycle_events)
+    if send_alerts:
+        _send_notifications_if_configured(state, cycle_events)
     return state, True, "OK"
 
 
