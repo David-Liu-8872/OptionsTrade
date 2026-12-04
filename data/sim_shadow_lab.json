@@ -226,55 +226,5 @@
       "is_live_book": false,
       "rank": 7
     }
-  ],
-  "cycle_results": [
-    {
-      "variant_id": "tp40",
-      "executed": true,
-      "message": "OK",
-      "equity": 9876.68,
-      "return_pct": -1.23,
-      "open": 6
-    },
-    {
-      "variant_id": "tp60_dte14",
-      "executed": true,
-      "message": "OK",
-      "equity": 9876.68,
-      "return_pct": -1.23,
-      "open": 6
-    },
-    {
-      "variant_id": "balanced_delta",
-      "executed": true,
-      "message": "OK",
-      "equity": 9929.96,
-      "return_pct": -0.7,
-      "open": 6
-    },
-    {
-      "variant_id": "etf_bullput",
-      "executed": true,
-      "message": "OK",
-      "equity": 9953.68,
-      "return_pct": -0.46,
-      "open": 6
-    },
-    {
-      "variant_id": "strict_trend",
-      "executed": true,
-      "message": "OK",
-      "equity": 9900.68,
-      "return_pct": -0.99,
-      "open": 6
-    },
-    {
-      "variant_id": "wide_stop",
-      "executed": true,
-      "message": "OK",
-      "equity": 9876.68,
-      "return_pct": -1.23,
-      "open": 6
-    }
   ]
 }
