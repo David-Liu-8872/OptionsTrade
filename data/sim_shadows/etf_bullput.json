@@ -1,10 +1,10 @@
 {
   "started_at": "2026-12-01 10:26:30",
-  "last_updated_at": "2026-12-09 10:07:50",
+  "last_updated_at": "2026-12-09 10:37:50",
   "days_running": 9,
-  "total_runs": 83,
+  "total_runs": 84,
   "spy_entry_spot": 592.0,
-  "spy_current_spot": 726.89,
+  "spy_current_spot": 724.95,
   "config": {
     "initial_capital": 10000.0,
     "max_open_positions": 6,
@@ -35,18 +35,18 @@
       "DIA"
     ]
   },
-  "total_equity": 9955.68,
-  "total_return_dollars": -44.32,
-  "total_return_pct": -0.44,
-  "spy_return_pct": 22.79,
-  "cash_available": 7155.68,
+  "total_equity": 9979.32,
+  "total_return_dollars": -20.68,
+  "total_return_pct": -0.21,
+  "spy_return_pct": 22.46,
+  "cash_available": 7179.32,
   "collateral_locked": 2800.0,
   "utilization_pct": 28.1,
-  "realized_pnl_cum": 0.0,
-  "unrealized_pnl": -44.32,
-  "win_count": 0,
+  "realized_pnl_cum": 33.28,
+  "unrealized_pnl": -53.96,
+  "win_count": 1,
   "loss_count": 0,
-  "win_rate_pct": 0.0,
+  "win_rate_pct": 100.0,
   "max_drawdown_pct": 1.21,
   "open_positions": [
     {
@@ -72,7 +72,7 @@
           "option_type": "PUT",
           "strike": 690.0,
           "entry_mid": 5.41,
-          "current_mark": 6.4,
+          "current_mark": 6.57,
           "iv_at_entry": 0.2141,
           "moomoo_code": "US.SPY270115P00690000"
         },
@@ -81,13 +81,13 @@
           "option_type": "PUT",
           "strike": 685.0,
           "entry_mid": 4.88,
-          "current_mark": 5.68,
+          "current_mark": 5.98,
           "iv_at_entry": 0.2202,
           "moomoo_code": "US.SPY270115P00685000"
         }
       ],
       "spot_at_entry": 738.96,
-      "current_spot": 726.89,
+      "current_spot": 724.95,
       "breakeven_price": 689.48,
       "safety_score_at_entry": 86,
       "safety_grade_at_entry": "A+",
@@ -97,10 +97,10 @@
       "entry_net_credit_dollars": 49.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 448.36,
-      "current_close_debit_dollars": 72.0,
+      "current_close_debit_dollars": 59.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -23.72,
-      "pnl_pct_of_credit": -47.8,
+      "net_pnl_dollars": -10.72,
+      "pnl_pct_of_credit": -21.6,
       "marks_reliable": true
     },
     {
@@ -126,7 +126,7 @@
           "option_type": "PUT",
           "strike": 610.0,
           "entry_mid": 6.94,
-          "current_mark": 8.99,
+          "current_mark": 8.82,
           "iv_at_entry": 0.2922,
           "moomoo_code": "US.QQQ270115P00610000"
         },
@@ -135,13 +135,13 @@
           "option_type": "PUT",
           "strike": 605.0,
           "entry_mid": 6.33,
-          "current_mark": 8.08,
+          "current_mark": 8.03,
           "iv_at_entry": 0.2985,
           "moomoo_code": "US.QQQ270115P00605000"
         }
       ],
       "spot_at_entry": 667.79,
-      "current_spot": 654.58,
+      "current_spot": 652.33,
       "breakeven_price": 609.4,
       "safety_score_at_entry": 81,
       "safety_grade_at_entry": "A",
@@ -151,10 +151,10 @@
       "entry_net_credit_dollars": 57.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 440.36,
-      "current_close_debit_dollars": 91.0,
+      "current_close_debit_dollars": 79.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -34.72,
-      "pnl_pct_of_credit": -60.2,
+      "net_pnl_dollars": -22.72,
+      "pnl_pct_of_credit": -39.4,
       "marks_reliable": true
     },
     {
@@ -180,7 +180,7 @@
           "option_type": "PUT",
           "strike": 255.0,
           "entry_mid": 2.13,
-          "current_mark": 2.34,
+          "current_mark": 2.26,
           "iv_at_entry": 0.2355,
           "moomoo_code": "US.IWM270115P00255000"
         },
@@ -189,13 +189,13 @@
           "option_type": "PUT",
           "strike": 250.0,
           "entry_mid": 1.62,
-          "current_mark": 1.73,
+          "current_mark": 1.66,
           "iv_at_entry": 0.2503,
           "moomoo_code": "US.IWM270115P00250000"
         }
       ],
       "spot_at_entry": 275.33,
-      "current_spot": 272.81,
+      "current_spot": 272.64,
       "breakeven_price": 254.5,
       "safety_score_at_entry": 80,
       "safety_grade_at_entry": "A",
@@ -205,64 +205,10 @@
       "entry_net_credit_dollars": 47.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 450.36,
-      "current_close_debit_dollars": 61.0,
+      "current_close_debit_dollars": 60.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -14.72,
-      "pnl_pct_of_credit": -30.9,
-      "marks_reliable": true
-    },
-    {
-      "pos_id": "SH-ETF_BU-12011107-GLD-303",
-      "status": "OPEN",
-      "opened_at": "2026-12-01 11:07:55",
-      "closed_at": null,
-      "exit_reason": null,
-      "exit_reason_label": null,
-      "symbol": "GLD",
-      "name": "SPDR 黄金 ETF",
-      "strategy": "bull_put_spread",
-      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
-      "expiration": "2027-01-15",
-      "dte_at_entry": 45,
-      "current_dte": 37,
-      "contracts": 1,
-      "short_strike": 303.0,
-      "long_strike": 298.0,
-      "legs": [
-        {
-          "action": "SELL",
-          "option_type": "PUT",
-          "strike": 303.0,
-          "entry_mid": 3.25,
-          "current_mark": 1.34,
-          "iv_at_entry": 0.2766,
-          "moomoo_code": "US.GLD270115P00303000"
-        },
-        {
-          "action": "BUY",
-          "option_type": "PUT",
-          "strike": 298.0,
-          "entry_mid": 2.57,
-          "current_mark": 1.03,
-          "iv_at_entry": 0.2849,
-          "moomoo_code": "US.GLD270115P00298000"
-        }
-      ],
-      "spot_at_entry": 329.69,
-      "current_spot": 347.82,
-      "breakeven_price": 302.33,
-      "safety_score_at_entry": 76,
-      "safety_grade_at_entry": "B+",
-      "pop_at_entry": 81.5,
-      "gross_credit_dollars": 66.0,
-      "entry_fee_dollars": 1.36,
-      "entry_net_credit_dollars": 64.64,
-      "collateral_required": 500.0,
-      "max_loss_dollars": 433.36,
-      "current_close_debit_dollars": 31.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 32.28,
-      "pnl_pct_of_credit": 49.9,
+      "net_pnl_dollars": -13.72,
+      "pnl_pct_of_credit": -28.8,
       "marks_reliable": true
     },
     {
@@ -288,7 +234,7 @@
           "option_type": "PUT",
           "strike": 480.0,
           "entry_mid": 2.88,
-          "current_mark": 2.43,
+          "current_mark": 2.57,
           "iv_at_entry": 0.1804,
           "moomoo_code": "US.DIA270115P00480000"
         },
@@ -297,13 +243,13 @@
           "option_type": "PUT",
           "strike": 475.0,
           "entry_mid": 2.42,
-          "current_mark": 1.9,
+          "current_mark": 2.03,
           "iv_at_entry": 0.1936,
           "moomoo_code": "US.DIA270115P00475000"
         }
       ],
       "spot_at_entry": 509.2,
-      "current_spot": 508.96,
+      "current_spot": 507.72,
       "breakeven_price": 479.55,
       "safety_score_at_entry": 72,
       "safety_grade_at_entry": "B+",
@@ -313,10 +259,10 @@
       "entry_net_credit_dollars": 42.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 455.36,
-      "current_close_debit_dollars": 53.0,
+      "current_close_debit_dollars": 54.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -11.72,
-      "pnl_pct_of_credit": -27.5,
+      "net_pnl_dollars": -12.72,
+      "pnl_pct_of_credit": -29.8,
       "marks_reliable": true
     },
     {
@@ -342,7 +288,7 @@
           "option_type": "PUT",
           "strike": 77.0,
           "entry_mid": 0.33,
-          "current_mark": 0.15,
+          "current_mark": 0.14,
           "iv_at_entry": 0.1177,
           "moomoo_code": "US.TLT270115P00077000"
         },
@@ -357,7 +303,7 @@
         }
       ],
       "spot_at_entry": 79.95,
-      "current_spot": 80.86,
+      "current_spot": 80.92,
       "breakeven_price": 76.76,
       "safety_score_at_entry": 75,
       "safety_grade_at_entry": "B+",
@@ -367,14 +313,123 @@
       "entry_net_credit_dollars": 21.64,
       "collateral_required": 300.0,
       "max_loss_dollars": 276.36,
-      "current_close_debit_dollars": 12.0,
+      "current_close_debit_dollars": 11.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 8.28,
-      "pnl_pct_of_credit": 38.3,
+      "net_pnl_dollars": 9.28,
+      "pnl_pct_of_credit": 42.9,
+      "marks_reliable": true
+    },
+    {
+      "pos_id": "SH-ETF_BU-12091037-GLD-320",
+      "status": "OPEN",
+      "opened_at": "2026-12-09 10:37:50",
+      "closed_at": null,
+      "exit_reason": null,
+      "exit_reason_label": null,
+      "symbol": "GLD",
+      "name": "SPDR 黄金 ETF",
+      "strategy": "bull_put_spread",
+      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
+      "expiration": "2027-01-22",
+      "dte_at_entry": 44,
+      "current_dte": 44,
+      "contracts": 1,
+      "short_strike": 320.0,
+      "long_strike": 315.0,
+      "legs": [
+        {
+          "action": "SELL",
+          "option_type": "PUT",
+          "strike": 320.0,
+          "entry_mid": 3.28,
+          "current_mark": 3.28,
+          "iv_at_entry": 0.2698,
+          "moomoo_code": "US.GLD270122P00320000"
+        },
+        {
+          "action": "BUY",
+          "option_type": "PUT",
+          "strike": 315.0,
+          "entry_mid": 2.58,
+          "current_mark": 2.58,
+          "iv_at_entry": 0.2772,
+          "moomoo_code": "US.GLD270122P00315000"
+        }
+      ],
+      "spot_at_entry": 347.48,
+      "current_spot": 347.48,
+      "breakeven_price": 319.31,
+      "safety_score_at_entry": 75,
+      "safety_grade_at_entry": "B+",
+      "pop_at_entry": 81.9,
+      "gross_credit_dollars": 68.0,
+      "entry_fee_dollars": 1.36,
+      "entry_net_credit_dollars": 66.64,
+      "collateral_required": 500.0,
+      "max_loss_dollars": 431.36,
+      "current_close_debit_dollars": 68.0,
+      "exit_fee_dollars": 1.36,
+      "net_pnl_dollars": -3.36,
+      "pnl_pct_of_credit": -5.0,
       "marks_reliable": true
     }
   ],
-  "closed_positions": [],
+  "closed_positions": [
+    {
+      "pos_id": "SH-ETF_BU-12011107-GLD-303",
+      "status": "CLOSED",
+      "opened_at": "2026-12-01 11:07:55",
+      "closed_at": "2026-12-09 10:37:50",
+      "exit_reason": "TAKE_PROFIT_50",
+      "exit_reason_label": "达到 51.5% 止盈目标 (≥50%)",
+      "symbol": "GLD",
+      "name": "SPDR 黄金 ETF",
+      "strategy": "bull_put_spread",
+      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
+      "expiration": "2027-01-15",
+      "dte_at_entry": 45,
+      "current_dte": 37,
+      "contracts": 1,
+      "short_strike": 303.0,
+      "long_strike": 298.0,
+      "legs": [
+        {
+          "action": "SELL",
+          "option_type": "PUT",
+          "strike": 303.0,
+          "entry_mid": 3.25,
+          "current_mark": 1.27,
+          "iv_at_entry": 0.2766,
+          "moomoo_code": "US.GLD270115P00303000"
+        },
+        {
+          "action": "BUY",
+          "option_type": "PUT",
+          "strike": 298.0,
+          "entry_mid": 2.57,
+          "current_mark": 0.97,
+          "iv_at_entry": 0.2849,
+          "moomoo_code": "US.GLD270115P00298000"
+        }
+      ],
+      "spot_at_entry": 329.69,
+      "current_spot": 347.46,
+      "breakeven_price": 302.33,
+      "safety_score_at_entry": 76,
+      "safety_grade_at_entry": "B+",
+      "pop_at_entry": 81.5,
+      "gross_credit_dollars": 66.0,
+      "entry_fee_dollars": 1.36,
+      "entry_net_credit_dollars": 64.64,
+      "collateral_required": 500.0,
+      "max_loss_dollars": 433.36,
+      "current_close_debit_dollars": 30.0,
+      "exit_fee_dollars": 1.36,
+      "net_pnl_dollars": 33.28,
+      "pnl_pct_of_credit": 51.5,
+      "marks_reliable": true
+    }
+  ],
   "equity_curve": [
     {
       "timestamp": "2026-12-01 10:26:30",
@@ -483,9 +538,35 @@
       "spy_benchmark_equity": 12278.55,
       "drawdown_pct": 0.65,
       "open_positions_count": 6
+    },
+    {
+      "timestamp": "2026-12-09 10:37:50",
+      "date": "2026-12-09",
+      "total_equity": 9979.32,
+      "cash_available": 7179.32,
+      "collateral_locked": 2800.0,
+      "realized_pnl_cum": 33.28,
+      "unrealized_pnl": -53.96,
+      "spy_benchmark_equity": 12245.78,
+      "drawdown_pct": 0.41,
+      "open_positions_count": 6
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-09 10:37:50",
+      "event_type": "CLOSE",
+      "symbol": "GLD",
+      "summary": "自动平仓 牛市看跌价差 (Bull Put Spread) ($303/$298) · 达到 51.5% 止盈目标 (≥50%) · 净盈亏 $+33.28",
+      "pnl_dollars": 33.28
+    },
+    {
+      "timestamp": "2026-12-09 10:37:50",
+      "event_type": "OPEN",
+      "symbol": "GLD",
+      "summary": "自动建仓 牛市看跌价差 (Bull Put Spread) (2027-01-22, 44DTE) · 行权 $320/$315P · 安全评级 B+(75分, POP 81.9%) · 净收权利金 +$66.64 (担保 $500)",
+      "pnl_dollars": null
+    },
     {
       "timestamp": "2026-12-09 10:07:50",
       "event_type": "MARK",
