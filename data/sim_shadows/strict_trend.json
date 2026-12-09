@@ -1,10 +1,10 @@
 {
   "started_at": "2026-12-01 10:26:30",
-  "last_updated_at": "2026-12-09 10:37:53",
+  "last_updated_at": "2026-12-09 11:07:55",
   "days_running": 9,
-  "total_runs": 84,
+  "total_runs": 85,
   "spy_entry_spot": 592.0,
-  "spy_current_spot": 724.95,
+  "spy_current_spot": 725.22,
   "config": {
     "initial_capital": 10000.0,
     "max_open_positions": 6,
@@ -41,15 +41,15 @@
       "JPM"
     ]
   },
-  "total_equity": 9974.68,
-  "total_return_dollars": -25.32,
-  "total_return_pct": -0.25,
-  "spy_return_pct": 22.46,
-  "cash_available": 6974.68,
+  "total_equity": 9962.68,
+  "total_return_dollars": -37.32,
+  "total_return_pct": -0.37,
+  "spy_return_pct": 22.5,
+  "cash_available": 6962.68,
   "collateral_locked": 3000.0,
   "utilization_pct": 30.1,
   "realized_pnl_cum": 0.0,
-  "unrealized_pnl": -25.32,
+  "unrealized_pnl": -37.32,
   "win_count": 0,
   "loss_count": 0,
   "win_rate_pct": 0.0,
@@ -78,7 +78,7 @@
           "option_type": "PUT",
           "strike": 230.0,
           "entry_mid": 3.02,
-          "current_mark": 2.64,
+          "current_mark": 2.67,
           "iv_at_entry": 0.3519,
           "moomoo_code": "US.AMZN270115P00230000"
         },
@@ -87,13 +87,13 @@
           "option_type": "PUT",
           "strike": 225.0,
           "entry_mid": 2.36,
-          "current_mark": 1.93,
+          "current_mark": 2.02,
           "iv_at_entry": 0.3642,
           "moomoo_code": "US.AMZN270115P00225000"
         }
       ],
       "spot_at_entry": 257.36,
-      "current_spot": 258.45,
+      "current_spot": 259.73,
       "breakeven_price": 229.35,
       "safety_score_at_entry": 91,
       "safety_grade_at_entry": "A+",
@@ -103,10 +103,10 @@
       "entry_net_credit_dollars": 62.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 435.36,
-      "current_close_debit_dollars": 71.0,
+      "current_close_debit_dollars": 65.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -9.72,
-      "pnl_pct_of_credit": -15.5,
+      "net_pnl_dollars": -3.72,
+      "pnl_pct_of_credit": -5.9,
       "marks_reliable": true
     },
     {
@@ -132,7 +132,7 @@
           "option_type": "PUT",
           "strike": 430.0,
           "entry_mid": 5.75,
-          "current_mark": 8.25,
+          "current_mark": 8.48,
           "iv_at_entry": 0.3486,
           "moomoo_code": "US.MSFT270115P00430000"
         },
@@ -141,13 +141,13 @@
           "option_type": "PUT",
           "strike": 425.0,
           "entry_mid": 4.97,
-          "current_mark": 6.98,
+          "current_mark": 7.19,
           "iv_at_entry": 0.3553,
           "moomoo_code": "US.MSFT270115P00425000"
         }
       ],
       "spot_at_entry": 479.45,
-      "current_spot": 460.61,
+      "current_spot": 460.97,
       "breakeven_price": 429.23,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
@@ -186,7 +186,7 @@
           "option_type": "PUT",
           "strike": 325.0,
           "entry_mid": 3.08,
-          "current_mark": 2.67,
+          "current_mark": 2.73,
           "iv_at_entry": 0.2485,
           "moomoo_code": "US.AAPL270115P00325000"
         },
@@ -201,7 +201,7 @@
         }
       ],
       "spot_at_entry": 350.96,
-      "current_spot": 352.25,
+      "current_spot": 352.08,
       "breakeven_price": 324.39,
       "safety_score_at_entry": 86,
       "safety_grade_at_entry": "A+",
@@ -211,10 +211,10 @@
       "entry_net_credit_dollars": 58.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 439.36,
-      "current_close_debit_dollars": 52.0,
+      "current_close_debit_dollars": 58.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 5.28,
-      "pnl_pct_of_credit": 9.0,
+      "net_pnl_dollars": -0.72,
+      "pnl_pct_of_credit": -1.2,
       "marks_reliable": true
     },
     {
@@ -240,7 +240,7 @@
           "option_type": "PUT",
           "strike": 690.0,
           "entry_mid": 5.41,
-          "current_mark": 6.57,
+          "current_mark": 6.63,
           "iv_at_entry": 0.2141,
           "moomoo_code": "US.SPY270115P00690000"
         },
@@ -249,13 +249,13 @@
           "option_type": "PUT",
           "strike": 685.0,
           "entry_mid": 4.88,
-          "current_mark": 5.98,
+          "current_mark": 5.91,
           "iv_at_entry": 0.2202,
           "moomoo_code": "US.SPY270115P00685000"
         }
       ],
       "spot_at_entry": 738.96,
-      "current_spot": 724.95,
+      "current_spot": 725.22,
       "breakeven_price": 689.48,
       "safety_score_at_entry": 86,
       "safety_grade_at_entry": "A+",
@@ -265,10 +265,10 @@
       "entry_net_credit_dollars": 49.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 448.36,
-      "current_close_debit_dollars": 59.0,
+      "current_close_debit_dollars": 72.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -10.72,
-      "pnl_pct_of_credit": -21.6,
+      "net_pnl_dollars": -23.72,
+      "pnl_pct_of_credit": -47.8,
       "marks_reliable": true
     },
     {
@@ -294,7 +294,7 @@
           "option_type": "PUT",
           "strike": 90.0,
           "entry_mid": 0.81,
-          "current_mark": 0.49,
+          "current_mark": 0.48,
           "iv_at_entry": 0.1856,
           "moomoo_code": "US.KO270115P00090000"
         },
@@ -303,13 +303,13 @@
           "option_type": "PUT",
           "strike": 85.0,
           "entry_mid": 0.27,
-          "current_mark": 0.14,
+          "current_mark": 0.15,
           "iv_at_entry": 0.2217,
           "moomoo_code": "US.KO270115P00085000"
         }
       ],
       "spot_at_entry": 94.5,
-      "current_spot": 96.32,
+      "current_spot": 95.61,
       "breakeven_price": 89.47,
       "safety_score_at_entry": 82,
       "safety_grade_at_entry": "A",
@@ -319,10 +319,10 @@
       "entry_net_credit_dollars": 50.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 447.36,
-      "current_close_debit_dollars": 35.0,
+      "current_close_debit_dollars": 33.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": 14.28,
-      "pnl_pct_of_credit": 28.2,
+      "net_pnl_dollars": 16.28,
+      "pnl_pct_of_credit": 32.1,
       "marks_reliable": true
     },
     {
@@ -348,7 +348,7 @@
           "option_type": "PUT",
           "strike": 255.0,
           "entry_mid": 1.83,
-          "current_mark": 2.26,
+          "current_mark": 2.33,
           "iv_at_entry": 0.237,
           "moomoo_code": "US.IWM270115P00255000"
         },
@@ -357,13 +357,13 @@
           "option_type": "PUT",
           "strike": 250.0,
           "entry_mid": 1.4,
-          "current_mark": 1.66,
+          "current_mark": 1.72,
           "iv_at_entry": 0.2525,
           "moomoo_code": "US.IWM270115P00250000"
         }
       ],
       "spot_at_entry": 277.07,
-      "current_spot": 272.64,
+      "current_spot": 272.0,
       "breakeven_price": 254.58,
       "safety_score_at_entry": 86,
       "safety_grade_at_entry": "A+",
@@ -373,10 +373,10 @@
       "entry_net_credit_dollars": 39.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 458.36,
-      "current_close_debit_dollars": 60.0,
+      "current_close_debit_dollars": 61.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -21.72,
-      "pnl_pct_of_credit": -54.8,
+      "net_pnl_dollars": -22.72,
+      "pnl_pct_of_credit": -57.3,
       "marks_reliable": true
     }
   ],
@@ -501,9 +501,28 @@
       "spy_benchmark_equity": 12245.78,
       "drawdown_pct": 0.25,
       "open_positions_count": 6
+    },
+    {
+      "timestamp": "2026-12-09 11:07:55",
+      "date": "2026-12-09",
+      "total_equity": 9962.68,
+      "cash_available": 6962.68,
+      "collateral_locked": 3000.0,
+      "realized_pnl_cum": 0.0,
+      "unrealized_pnl": -37.32,
+      "spy_benchmark_equity": 12250.34,
+      "drawdown_pct": 0.37,
+      "open_positions_count": 6
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-09 11:07:55",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $-37.32，总净值 $9,962.68",
+      "pnl_dollars": null
+    },
     {
       "timestamp": "2026-12-09 10:37:53",
       "event_type": "MARK",
