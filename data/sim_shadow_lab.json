@@ -1,18 +1,18 @@
 {
-  "generated_at_et": "2026-12-11 11:37:38",
+  "generated_at_et": "2026-12-11 12:07:38",
   "note": "影子盘与 V1 共用行情时钟，互不影响；样本不足时勿据此改 V1。",
   "variants": [
     {
       "variant_id": "v1",
       "variant_label": "V1 Baseline（实盘纸交易）",
-      "equity": 10047.2,
-      "return_pct": 0.47,
+      "equity": 9964.2,
+      "return_pct": -0.36,
       "realized_pnl": 118.52,
-      "unrealized_pnl": -71.32,
+      "unrealized_pnl": -154.32,
       "wins": 7,
       "losses": 2,
       "win_rate_pct": 77.8,
-      "max_drawdown_pct": 5.54,
+      "max_drawdown_pct": 5.64,
       "open": 6,
       "closed_real": 9,
       "voids": 5,
@@ -23,8 +23,8 @@
         "DATA_QUALITY_VOID": 5
       },
       "days_running": 18,
-      "total_runs": 149,
-      "last_updated_at": "2026-12-11 11:37:38",
+      "total_runs": 150,
+      "last_updated_at": "2026-12-11 12:07:38",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -41,10 +41,10 @@
     {
       "variant_id": "etf_bullput",
       "variant_label": "仅ETF · 只做牛市Put价差",
-      "equity": 9836.52,
-      "return_pct": -1.63,
+      "equity": 9825.52,
+      "return_pct": -1.74,
       "realized_pnl": -100.88,
-      "unrealized_pnl": -62.6,
+      "unrealized_pnl": -73.6,
       "wins": 2,
       "losses": 2,
       "win_rate_pct": 50.0,
@@ -57,8 +57,8 @@
         "TAKE_PROFIT_50": 2
       },
       "days_running": 11,
-      "total_runs": 114,
-      "last_updated_at": "2026-12-11 11:37:45",
+      "total_runs": 115,
+      "last_updated_at": "2026-12-11 12:07:45",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -75,10 +75,10 @@
     {
       "variant_id": "strict_trend",
       "variant_label": "严格趋势 · 安全分≥80",
-      "equity": 9786.68,
-      "return_pct": -2.13,
+      "equity": 9733.68,
+      "return_pct": -2.66,
       "realized_pnl": -185.44,
-      "unrealized_pnl": -27.88,
+      "unrealized_pnl": -80.88,
       "wins": 0,
       "losses": 2,
       "win_rate_pct": 0.0,
@@ -90,8 +90,8 @@
         "STOP_LOSS_2X": 2
       },
       "days_running": 11,
-      "total_runs": 114,
-      "last_updated_at": "2026-12-11 11:37:47",
+      "total_runs": 115,
+      "last_updated_at": "2026-12-11 12:07:47",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -108,10 +108,10 @@
     {
       "variant_id": "balanced_delta",
       "variant_label": "平衡Delta · 止盈50%",
-      "equity": 9638.64,
-      "return_pct": -3.61,
+      "equity": 9635.64,
+      "return_pct": -3.64,
       "realized_pnl": -314.04,
-      "unrealized_pnl": -47.32,
+      "unrealized_pnl": -50.32,
       "wins": 2,
       "losses": 5,
       "win_rate_pct": 28.6,
@@ -124,8 +124,8 @@
         "TAKE_PROFIT_50": 2
       },
       "days_running": 11,
-      "total_runs": 114,
-      "last_updated_at": "2026-12-11 11:37:45",
+      "total_runs": 115,
+      "last_updated_at": "2026-12-11 12:07:44",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -142,10 +142,10 @@
     {
       "variant_id": "tp40",
       "variant_label": "止盈40% · 同V1其余",
-      "equity": 9605.52,
-      "return_pct": -3.94,
+      "equity": 9634.52,
+      "return_pct": -3.65,
       "realized_pnl": -294.16,
-      "unrealized_pnl": -100.32,
+      "unrealized_pnl": -71.32,
       "wins": 0,
       "losses": 3,
       "win_rate_pct": 0.0,
@@ -157,8 +157,8 @@
         "STOP_LOSS_2X": 3
       },
       "days_running": 11,
-      "total_runs": 114,
-      "last_updated_at": "2026-12-11 11:37:43",
+      "total_runs": 115,
+      "last_updated_at": "2026-12-11 12:07:42",
       "knobs": {
         "take_profit_pct": 40.0,
         "dte_exit_threshold": 21,
@@ -175,10 +175,10 @@
     {
       "variant_id": "tp60_dte14",
       "variant_label": "止盈60% · 14DTE离场",
-      "equity": 9602.52,
-      "return_pct": -3.97,
+      "equity": 9631.52,
+      "return_pct": -3.68,
       "realized_pnl": -297.16,
-      "unrealized_pnl": -100.32,
+      "unrealized_pnl": -71.32,
       "wins": 0,
       "losses": 3,
       "win_rate_pct": 0.0,
@@ -190,8 +190,8 @@
         "STOP_LOSS_2X": 3
       },
       "days_running": 11,
-      "total_runs": 114,
-      "last_updated_at": "2026-12-11 11:37:44",
+      "total_runs": 115,
+      "last_updated_at": "2026-12-11 12:07:44",
       "knobs": {
         "take_profit_pct": 60.0,
         "dte_exit_threshold": 14,
@@ -208,10 +208,10 @@
     {
       "variant_id": "wide_stop",
       "variant_label": "止损2.5x · 止盈50%",
-      "equity": 9575.52,
-      "return_pct": -4.24,
+      "equity": 9616.52,
+      "return_pct": -3.83,
       "realized_pnl": -356.16,
-      "unrealized_pnl": -68.32,
+      "unrealized_pnl": -27.32,
       "wins": 0,
       "losses": 3,
       "win_rate_pct": 0.0,
@@ -223,8 +223,8 @@
         "STOP_LOSS_2X": 3
       },
       "days_running": 11,
-      "total_runs": 114,
-      "last_updated_at": "2026-12-11 11:37:49",
+      "total_runs": 115,
+      "last_updated_at": "2026-12-11 12:07:49",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -244,48 +244,48 @@
       "variant_id": "tp40",
       "executed": true,
       "message": "OK",
-      "equity": 9605.52,
-      "return_pct": -3.94,
+      "equity": 9634.52,
+      "return_pct": -3.65,
       "open": 6
     },
     {
       "variant_id": "tp60_dte14",
       "executed": true,
       "message": "OK",
-      "equity": 9602.52,
-      "return_pct": -3.97,
+      "equity": 9631.52,
+      "return_pct": -3.68,
       "open": 6
     },
     {
       "variant_id": "balanced_delta",
       "executed": true,
       "message": "OK",
-      "equity": 9638.64,
-      "return_pct": -3.61,
+      "equity": 9635.64,
+      "return_pct": -3.64,
       "open": 6
     },
     {
       "variant_id": "etf_bullput",
       "executed": true,
       "message": "OK",
-      "equity": 9836.52,
-      "return_pct": -1.63,
+      "equity": 9825.52,
+      "return_pct": -1.74,
       "open": 5
     },
     {
       "variant_id": "strict_trend",
       "executed": true,
       "message": "OK",
-      "equity": 9786.68,
-      "return_pct": -2.13,
+      "equity": 9733.68,
+      "return_pct": -2.66,
       "open": 4
     },
     {
       "variant_id": "wide_stop",
       "executed": true,
       "message": "OK",
-      "equity": 9575.52,
-      "return_pct": -4.24,
+      "equity": 9616.52,
+      "return_pct": -3.83,
       "open": 6
     }
   ]
