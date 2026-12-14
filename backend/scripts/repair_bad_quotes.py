@@ -83,6 +83,8 @@ def _recompute(state: SimPortfolioState) -> SimPortfolioState:
 
 def main() -> None:
     state = load_or_init_sim_state(SIM_STATE_PATH)
+    if state.peak_equity is not None:
+        raise SystemExit("Legacy repair disabled on reconciled books")
     now_s = _now_str()
     events: list[SimActivityEvent] = []
     wiped = 0.0

@@ -42,19 +42,19 @@
       "JPM"
     ]
   },
-  "total_equity": 9980.48,
-  "total_return_dollars": -19.52,
-  "total_return_pct": -0.2,
+  "total_equity": 9856.48,
+  "total_return_dollars": -143.52,
+  "total_return_pct": -1.44,
   "spy_return_pct": -1.92,
-  "cash_available": 6980.48,
+  "cash_available": 6856.48,
   "collateral_locked": 3000.0,
-  "utilization_pct": 30.1,
+  "utilization_pct": 30.4,
   "realized_pnl_cum": 35.8,
-  "unrealized_pnl": -55.32,
+  "unrealized_pnl": -179.32,
   "win_count": 7,
   "loss_count": 3,
   "win_rate_pct": 70.0,
-  "max_drawdown_pct": 5.84,
+  "max_drawdown_pct": 4.95,
   "open_positions": [
     {
       "pos_id": "SIM-12011007-AMZN-230",
@@ -95,7 +95,7 @@
       ],
       "spot_at_entry": 257.63,
       "current_spot": 253.77,
-      "breakeven_price": 229.26,
+      "breakeven_price": 229.28,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
       "pop_at_entry": 80.8,
@@ -103,12 +103,13 @@
       "entry_fee_dollars": 1.36,
       "entry_net_credit_dollars": 71.64,
       "collateral_required": 500.0,
-      "max_loss_dollars": 426.36,
+      "max_loss_dollars": 428.36,
       "current_close_debit_dollars": 77.0,
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -6.72,
       "pnl_pct_of_credit": -9.4,
-      "marks_reliable": true
+      "marks_reliable": false,
+      "mark_issue": "历史双腿重算，待首轮有效盘口"
     },
     {
       "pos_id": "SIM-12011007-QQQ-605",
@@ -149,7 +150,7 @@
       ],
       "spot_at_entry": 663.69,
       "current_spot": 636.56,
-      "breakeven_price": 604.43,
+      "breakeven_price": 604.45,
       "safety_score_at_entry": 82,
       "safety_grade_at_entry": "A",
       "pop_at_entry": 81.9,
@@ -157,12 +158,13 @@
       "entry_fee_dollars": 1.36,
       "entry_net_credit_dollars": 54.64,
       "collateral_required": 500.0,
-      "max_loss_dollars": 443.36,
-      "current_close_debit_dollars": 56.0,
+      "max_loss_dollars": 445.36,
+      "current_close_debit_dollars": 101.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -2.72,
-      "pnl_pct_of_credit": -5.0,
-      "marks_reliable": true
+      "net_pnl_dollars": -47.72,
+      "pnl_pct_of_credit": -87.3,
+      "marks_reliable": false,
+      "mark_issue": "历史双腿重算，待首轮有效盘口"
     },
     {
       "pos_id": "SIM-12030937-GLD-316",
@@ -203,7 +205,7 @@
       ],
       "spot_at_entry": 344.53,
       "current_spot": 335.81,
-      "breakeven_price": 315.32,
+      "breakeven_price": 315.34,
       "safety_score_at_entry": 75,
       "safety_grade_at_entry": "B+",
       "pop_at_entry": 81.8,
@@ -211,12 +213,13 @@
       "entry_fee_dollars": 1.36,
       "entry_net_credit_dollars": 65.64,
       "collateral_required": 500.0,
-      "max_loss_dollars": 432.36,
+      "max_loss_dollars": 434.36,
       "current_close_debit_dollars": 96.0,
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -31.72,
       "pnl_pct_of_credit": -48.3,
-      "marks_reliable": true
+      "marks_reliable": false,
+      "mark_issue": "历史双腿重算，待首轮有效盘口"
     },
     {
       "pos_id": "SIM-12031137-AAPL-320",
@@ -257,7 +260,7 @@
       ],
       "spot_at_entry": 345.64,
       "current_spot": 332.14,
-      "breakeven_price": 319.42,
+      "breakeven_price": 319.44,
       "safety_score_at_entry": 89,
       "safety_grade_at_entry": "A+",
       "pop_at_entry": 82.4,
@@ -265,12 +268,13 @@
       "entry_fee_dollars": 1.36,
       "entry_net_credit_dollars": 55.64,
       "collateral_required": 500.0,
-      "max_loss_dollars": 442.36,
-      "current_close_debit_dollars": 57.0,
+      "max_loss_dollars": 444.36,
+      "current_close_debit_dollars": 119.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -2.72,
-      "pnl_pct_of_credit": -4.9,
-      "marks_reliable": true
+      "net_pnl_dollars": -64.72,
+      "pnl_pct_of_credit": -116.3,
+      "marks_reliable": false,
+      "mark_issue": "历史双腿重算，待首轮有效盘口"
     },
     {
       "pos_id": "SIM-12041537-MSFT-405",
@@ -311,7 +315,7 @@
       ],
       "spot_at_entry": 447.19,
       "current_spot": 429.57,
-      "breakeven_price": 404.09,
+      "breakeven_price": 404.11,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
       "pop_at_entry": 79.0,
@@ -319,12 +323,13 @@
       "entry_fee_dollars": 1.36,
       "entry_net_credit_dollars": 88.64,
       "collateral_required": 500.0,
-      "max_loss_dollars": 409.36,
-      "current_close_debit_dollars": 90.0,
+      "max_loss_dollars": 411.36,
+      "current_close_debit_dollars": 107.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -2.72,
-      "pnl_pct_of_credit": -3.1,
-      "marks_reliable": true
+      "net_pnl_dollars": -19.72,
+      "pnl_pct_of_credit": -22.2,
+      "marks_reliable": false,
+      "mark_issue": "历史双腿重算，待首轮有效盘口"
     },
     {
       "pos_id": "SIM-12141237-GOOGL-240",
@@ -365,7 +370,7 @@
       ],
       "spot_at_entry": 269.35,
       "current_spot": 268.05,
-      "breakeven_price": 239.28,
+      "breakeven_price": 239.3,
       "safety_score_at_entry": 78,
       "safety_grade_at_entry": "A",
       "pop_at_entry": 81.8,
@@ -373,12 +378,13 @@
       "entry_fee_dollars": 1.36,
       "entry_net_credit_dollars": 69.64,
       "collateral_required": 500.0,
-      "max_loss_dollars": 428.36,
+      "max_loss_dollars": 430.36,
       "current_close_debit_dollars": 77.0,
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -8.72,
       "pnl_pct_of_credit": -12.5,
-      "marks_reliable": true
+      "marks_reliable": false,
+      "mark_issue": "历史双腿重算，待首轮有效盘口"
     }
   ],
   "closed_positions": [
@@ -1209,50 +1215,54 @@
     {
       "timestamp": "2026-11-24 16:00:00",
       "date": "2026-11-24",
-      "total_equity": 10035.68,
-      "cash_available": 7035.68,
-      "collateral_locked": 3000.0,
-      "realized_pnl_cum": 0.0,
-      "unrealized_pnl": 35.68,
+      "total_equity": 10020.4,
+      "cash_available": 7520.4,
+      "collateral_locked": 2500.0,
+      "realized_pnl_cum": 0,
+      "unrealized_pnl": 20.4,
       "spy_benchmark_equity": 10053.57,
-      "drawdown_pct": 0.0,
-      "open_positions_count": 6
+      "drawdown_pct": 0.25,
+      "open_positions_count": 5,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-11-25 16:00:00",
       "date": "2026-11-25",
-      "total_equity": 9950.68,
-      "cash_available": 6950.68,
-      "collateral_locked": 3000.0,
-      "realized_pnl_cum": 0.0,
-      "unrealized_pnl": -49.32,
+      "total_equity": 9969.4,
+      "cash_available": 7469.4,
+      "collateral_locked": 2500.0,
+      "realized_pnl_cum": 0,
+      "unrealized_pnl": -30.6,
       "spy_benchmark_equity": 10024.48,
-      "drawdown_pct": 0.85,
-      "open_positions_count": 6
+      "drawdown_pct": 0.76,
+      "open_positions_count": 5,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-11-27 16:00:00",
       "date": "2026-11-27",
-      "total_equity": 10559.52,
-      "cash_available": 7559.52,
+      "total_equity": 10135.96,
+      "cash_available": 7135.96,
       "collateral_locked": 3000.0,
-      "realized_pnl_cum": 462.84,
+      "realized_pnl_cum": 39.28,
       "unrealized_pnl": 96.68,
       "spy_benchmark_equity": 10192.04,
       "drawdown_pct": 0.05,
-      "open_positions_count": 6
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-11-30 16:00:00",
       "date": "2026-11-30",
-      "total_equity": 10221.8,
-      "cash_available": 7221.8,
-      "collateral_locked": 3000.0,
+      "total_equity": 10227.52,
+      "cash_available": 7727.52,
+      "collateral_locked": 2500.0,
       "realized_pnl_cum": 161.12,
-      "unrealized_pnl": 60.68,
+      "unrealized_pnl": 66.4,
       "spy_benchmark_equity": 10233.86,
-      "drawdown_pct": 3.2,
-      "open_positions_count": 6
+      "drawdown_pct": 0.0,
+      "open_positions_count": 5,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-01 16:00:00",
@@ -1263,8 +1273,9 @@
       "realized_pnl_cum": 192.4,
       "unrealized_pnl": 30.68,
       "spy_benchmark_equity": 10335.69,
-      "drawdown_pct": 3.19,
-      "open_positions_count": 6
+      "drawdown_pct": 0.17,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-02 16:00:00",
@@ -1275,8 +1286,9 @@
       "realized_pnl_cum": 221.68,
       "unrealized_pnl": 41.68,
       "spy_benchmark_equity": 10333.87,
-      "drawdown_pct": 2.8,
-      "open_positions_count": 6
+      "drawdown_pct": 0.06,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-03 16:00:00",
@@ -1287,8 +1299,9 @@
       "realized_pnl_cum": 234.24,
       "unrealized_pnl": -34.32,
       "spy_benchmark_equity": 10340.16,
-      "drawdown_pct": 3.41,
-      "open_positions_count": 6
+      "drawdown_pct": 0.68,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-04 16:00:00",
@@ -1299,20 +1312,22 @@
       "realized_pnl_cum": 118.52,
       "unrealized_pnl": -74.32,
       "spy_benchmark_equity": 10183.65,
-      "drawdown_pct": 4.88,
-      "open_positions_count": 6
+      "drawdown_pct": 2.19,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-07 16:00:00",
       "date": "2026-12-07",
-      "total_equity": 10061.2,
-      "cash_available": 7061.2,
+      "total_equity": 10008.2,
+      "cash_available": 7008.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -57.32,
+      "unrealized_pnl": -110.32,
       "spy_benchmark_equity": 10087.28,
-      "drawdown_pct": 4.72,
-      "open_positions_count": 6
+      "drawdown_pct": 2.54,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-08 16:00:00",
@@ -1323,8 +1338,9 @@
       "realized_pnl_cum": 118.52,
       "unrealized_pnl": -15.32,
       "spy_benchmark_equity": 10131.76,
-      "drawdown_pct": 4.32,
-      "open_positions_count": 6
+      "drawdown_pct": 1.62,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-09 16:00:00",
@@ -1335,44 +1351,48 @@
       "realized_pnl_cum": 118.52,
       "unrealized_pnl": -44.32,
       "spy_benchmark_equity": 10136.23,
-      "drawdown_pct": 4.6,
-      "open_positions_count": 6
+      "drawdown_pct": 1.9,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-10 16:00:00",
       "date": "2026-12-10",
-      "total_equity": 10047.2,
-      "cash_available": 7047.2,
+      "total_equity": 9844.2,
+      "cash_available": 6844.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -71.32,
+      "unrealized_pnl": -274.32,
       "spy_benchmark_equity": 9842.93,
-      "drawdown_pct": 4.85,
-      "open_positions_count": 6
+      "drawdown_pct": 4.14,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-11 16:00:00",
       "date": "2026-12-11",
-      "total_equity": 10055.2,
-      "cash_available": 7055.2,
+      "total_equity": 9912.2,
+      "cash_available": 6912.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -63.32,
+      "unrealized_pnl": -206.32,
       "spy_benchmark_equity": 9865.86,
-      "drawdown_pct": 4.78,
-      "open_positions_count": 6
+      "drawdown_pct": 3.48,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 09:37:39",
       "date": "2026-12-14",
-      "total_equity": 10075.2,
-      "cash_available": 7075.2,
+      "total_equity": 9947.2,
+      "cash_available": 6947.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -43.32,
+      "unrealized_pnl": -171.32,
       "spy_benchmark_equity": 9925.59,
-      "drawdown_pct": 4.59,
-      "open_positions_count": 6
+      "drawdown_pct": 3.14,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 10:07:37",
@@ -1383,131 +1403,148 @@
       "realized_pnl_cum": 118.52,
       "unrealized_pnl": -144.32,
       "spy_benchmark_equity": 9933.28,
-      "drawdown_pct": 5.54,
-      "open_positions_count": 6
+      "drawdown_pct": 2.87,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 10:37:46",
       "date": "2026-12-14",
-      "total_equity": 9986.2,
-      "cash_available": 6986.2,
+      "total_equity": 9971.2,
+      "cash_available": 6971.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -132.32,
+      "unrealized_pnl": -147.32,
       "spy_benchmark_equity": 9922.09,
-      "drawdown_pct": 5.43,
-      "open_positions_count": 6
+      "drawdown_pct": 2.9,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 11:07:40",
       "date": "2026-12-14",
-      "total_equity": 10000.2,
-      "cash_available": 7000.2,
+      "total_equity": 9910.2,
+      "cash_available": 6910.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -118.32,
+      "unrealized_pnl": -208.32,
       "spy_benchmark_equity": 9912.86,
-      "drawdown_pct": 5.3,
-      "open_positions_count": 6
+      "drawdown_pct": 3.5,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 11:37:41",
       "date": "2026-12-14",
-      "total_equity": 9966.2,
-      "cash_available": 6966.2,
+      "total_equity": 9952.2,
+      "cash_available": 6952.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -152.32,
+      "unrealized_pnl": -166.32,
       "spy_benchmark_equity": 9879.29,
-      "drawdown_pct": 5.62,
-      "open_positions_count": 6
+      "drawdown_pct": 3.09,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 12:07:40",
       "date": "2026-12-14",
-      "total_equity": 10059.2,
-      "cash_available": 7059.2,
+      "total_equity": 9849.2,
+      "cash_available": 6849.2,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 118.52,
-      "unrealized_pnl": -59.32,
+      "unrealized_pnl": -269.32,
       "spy_benchmark_equity": 9844.32,
-      "drawdown_pct": 4.74,
-      "open_positions_count": 6
+      "drawdown_pct": 4.09,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 12:37:42",
       "date": "2026-12-14",
-      "total_equity": 9976.84,
-      "cash_available": 6976.84,
+      "total_equity": 9841.48,
+      "cash_available": 6841.48,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 35.8,
-      "unrealized_pnl": -58.96,
+      "unrealized_pnl": -194.32,
       "spy_benchmark_equity": 9799.99,
-      "drawdown_pct": 5.52,
-      "open_positions_count": 6
+      "drawdown_pct": 4.17,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 13:07:39",
       "date": "2026-12-14",
-      "total_equity": 10007.48,
-      "cash_available": 7007.48,
+      "total_equity": 9826.48,
+      "cash_available": 6826.48,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 35.8,
-      "unrealized_pnl": -28.32,
+      "unrealized_pnl": -209.32,
       "spy_benchmark_equity": 9808.24,
-      "drawdown_pct": 5.23,
-      "open_positions_count": 6
+      "drawdown_pct": 4.31,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 13:37:38",
       "date": "2026-12-14",
-      "total_equity": 9964.48,
-      "cash_available": 6964.48,
+      "total_equity": 9816.48,
+      "cash_available": 6816.48,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 35.8,
-      "unrealized_pnl": -71.32,
+      "unrealized_pnl": -219.32,
       "spy_benchmark_equity": 9836.07,
-      "drawdown_pct": 5.64,
-      "open_positions_count": 6
+      "drawdown_pct": 4.41,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 14:07:39",
       "date": "2026-12-14",
-      "total_equity": 9942.48,
-      "cash_available": 6942.48,
+      "total_equity": 9851.48,
+      "cash_available": 6851.48,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 35.8,
-      "unrealized_pnl": -93.32,
+      "unrealized_pnl": -184.32,
       "spy_benchmark_equity": 9823.48,
-      "drawdown_pct": 5.84,
-      "open_positions_count": 6
+      "drawdown_pct": 4.07,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 14:37:41",
       "date": "2026-12-14",
-      "total_equity": 9985.48,
-      "cash_available": 6985.48,
+      "total_equity": 9838.48,
+      "cash_available": 6838.48,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 35.8,
-      "unrealized_pnl": -50.32,
+      "unrealized_pnl": -197.32,
       "spy_benchmark_equity": 9821.11,
-      "drawdown_pct": 5.44,
-      "open_positions_count": 6
+      "drawdown_pct": 4.2,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     },
     {
       "timestamp": "2026-12-14 15:07:37",
       "date": "2026-12-14",
-      "total_equity": 9980.48,
-      "cash_available": 6980.48,
+      "total_equity": 9856.48,
+      "cash_available": 6856.48,
       "collateral_locked": 3000.0,
       "realized_pnl_cum": 35.8,
-      "unrealized_pnl": -55.32,
+      "unrealized_pnl": -179.32,
       "spy_benchmark_equity": 9807.54,
-      "drawdown_pct": 5.48,
-      "open_positions_count": 6
+      "drawdown_pct": 4.02,
+      "open_positions_count": 6,
+      "quality": "reconstructed"
     }
   ],
   "activity_log": [
+    {
+      "event_type": "MARK",
+      "symbol": "AUDIT",
+      "timestamp": "2026-12-14 15:07:37",
+      "summary": "历史估算重建 · 净值 $9,856.48 · 之前日志保留原口径，未改变成交记录"
+    },
     {
       "timestamp": "2026-12-14 15:07:37",
       "event_type": "MARK",
@@ -2348,5 +2385,6 @@
       "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $+37.68，总净值 $10,259.36",
       "pnl_dollars": null
     }
-  ]
+  ],
+  "peak_equity": 10269.36
 }

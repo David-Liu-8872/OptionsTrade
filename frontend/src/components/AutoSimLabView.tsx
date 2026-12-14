@@ -95,9 +95,9 @@ export function AutoSimLabView({
 }: AutoSimLabViewProps) {
   const shadowChartOption = useMemo<echarts.EChartsCoreOption>(() => {
     if (!shadowLab || shadowLab.variants.length === 0) return {};
-    const rows = [...shadowLab.variants].sort((a, b) => a.rank - b.rank);
+    const rows = [...shadowLab.variants].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
     const labels = rows.map((r) => (r.is_live_book ? 'V1' : r.variant_id));
-    const returns = rows.map((r) => r.return_pct);
+    const returns = rows.map((r) => r.rank == null ? null : r.return_pct);
     const colors = rows.map((r) =>
       r.is_live_book ? '#34d399' : r.return_pct >= 0 ? '#38bdf8' : '#fb7185'
     );
@@ -166,7 +166,7 @@ export function AutoSimLabView({
       const topEt = idx === 0 ? `${p.date.slice(5)} 起步 ET` : `${p.timestamp.slice(5, 16)} ET`;
       return `{et|${topEt}}\n{au|澳 ${auMeta[idx].shortAu}}`;
     });
-    const eqValues = pts.map((p) => p.total_equity);
+    const eqValues = pts.map((p) => ['unknown', 'stale'].includes(p.quality ?? '') ? null : p.total_equity);
     const spyValues = pts.map((p) => p.spy_benchmark_equity);
 
     return {
@@ -204,6 +204,7 @@ export function AutoSimLabView({
           return `<div style="font-variant-numeric:tabular-nums;">
             <div style="font-weight:700;color:#e2e8f0;">🇺🇸 美东：${pt.timestamp} ET</div>
             <div style="font-size:11px;color:#38bdf8;margin-bottom:6px;">🇦🇺 澳洲：${au.fullAu}</div>
+            ${pt.quality === 'reconstructed' ? '历史估算' : pt.quality === 'stale' ? '缺价，净值待核' : pt.quality === 'unknown' ? '缺少历史证据' : ''}
             ${rows}
           </div>`;
         },
@@ -285,10 +286,12 @@ export function AutoSimLabView({
             )}
           </div>
           <p className="text-xs text-slate-300">
-            每个美股交易日开盘时段（美东 09:40–15:40 ET / <span className="text-sky-300">澳洲本地约 01:40–07:40 AEDT</span>，<b>每 30 分钟自动巡查一次，共 13 次/日</b>）拉取真实期权 Bid/Ask 盘口盯市：达{' '}
-            <b className="text-emerald-300">{simState.config.take_profit_pct}% 净利自动止盈</b>、剩{' '}
-            <b className="text-sky-300">≤{simState.config.dte_exit_threshold} 天自动平仓</b>、亏损达{' '}
-            <b className="text-rose-300">{simState.config.stop_loss_mult}x 权利金自动止损</b>；非交易时段与美股节假日自动锁定不动仓。
+            美股盘中计划每 30 分钟巡检。Yahoo 报价可能延迟，成交价为模拟值。有效报价下，净利达 {simState.config.take_profit_pct}% 止盈，剩余 ≤{simState.config.dte_exit_threshold} 天离场。
+            买回成本达毛权利金 {simState.config.stop_loss_mult} 倍时检查止损，牛市看跌价差仍虚值 ≥3% 时仅提示风险。
+          </p>
+          <p className="mt-2 text-xs text-amber-300">
+            {simState.open_positions.filter(p => !p.marks_reliable).length > 0 && '存在待核持仓，净值沿用上次估值，暂停开仓。'}
+            {!!simState.missing_symbols?.length && ' 本轮缺行情 ' + simState.missing_symbols.join('、')}
           </p>
         </div>
 
@@ -367,7 +370,7 @@ export function AutoSimLabView({
         </div>
 
         <div className="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-3.5">
-          <div className="text-xs text-slate-400">已平仓实战胜率</div>
+          <div className="text-xs text-slate-400">有效模拟平仓胜率</div>
           <div className="mt-1 text-xl font-extrabold text-amber-300">
             {simState.win_count + simState.loss_count > 0
               ? `${simState.win_rate_pct}%`
@@ -453,16 +456,16 @@ export function AutoSimLabView({
                 <b>≤ {simState.config.max_total_utilization_pct}% (留足 40% 现金)</b>
               </li>
               <li className="flex justify-between">
-                <span className="text-slate-400">开/平仓真实摩擦扣减：</span>
+                <span className="text-slate-400">模拟开平仓成本：</span>
                 <b className="text-amber-300">$0.68/腿规费 + 盘口滑点惩罚</b>
               </li>
             </ul>
           </div>
 
           <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-[11px] text-slate-400 leading-relaxed">
-            <b className="text-slate-200">为什么刚开仓第 1 天净值会微跌约 0.2%？</b>
+            <b className="text-slate-200">持仓合约最大亏损合计（不含额外费用） ${simState.open_positions.reduce((sum,p) => sum+p.max_loss_dollars,0).toFixed(2)}</b>
             <br />
-            因为引擎按真实交易标准扣除了开仓滑点（$2/组）与双边 Moomoo 期权规费（约 $1.36/组）。随着接下来 10~20 天时间价值（Theta）衰减，期权买回成本下降，净值将逐步释放正收益。
+            历史曲线按留存的两腿估值重建。缺少完整盘口，无法核实过去的模拟成交。开平仓均估计手续费和滑点，时间流逝不保证盈利。
           </div>
         </div>
       </div>
@@ -474,7 +477,7 @@ export function AutoSimLabView({
             <FlaskConical className="h-4 w-4 text-violet-300" />
             <h3 className="text-sm font-semibold text-white">影子实验室排行榜</h3>
             <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 text-[11px] text-violet-200">
-              与 V1 并行 · 不改实盘账本
+              独立模拟 · 同期对照
             </span>
           </div>
           <span className="text-[11px] text-slate-400">
@@ -489,7 +492,7 @@ export function AutoSimLabView({
             <div className="border-b border-slate-800 p-4 xl:col-span-4 xl:border-b-0 xl:border-r">
               <EChartBox option={shadowChartOption} height="260px" />
               <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-                {shadowLab.note}
+                起始 {shadowLab.variants[0].started_at} ET · {shadowLab.note}
               </p>
             </div>
             <div className="overflow-x-auto xl:col-span-8">
@@ -512,12 +515,14 @@ export function AutoSimLabView({
                       key={row.variant_id}
                       className={row.is_live_book ? 'bg-emerald-500/5' : 'hover:bg-slate-800/30'}
                     >
-                      <td className="py-2.5 pl-4 pr-2 text-slate-400">{row.rank}</td>
+                      <td className="py-2.5 pl-4 pr-2 text-slate-400">{row.rank ?? '—'}</td>
                       <td className="px-2 py-2.5">
                         <div className="font-medium text-slate-100">
                           {row.is_live_book ? 'V1 Baseline' : row.variant_label}
                         </div>
-                        <div className="text-[10px] text-slate-500">{row.variant_id}</div>
+                        <div className="text-[10px] text-slate-500">{row.variant_id} · 风险占初始资金 {row.risk_pct}%</div>
+                        <div className="text-[10px] text-slate-400">占用 {row.utilization_pct}% · 模拟开仓 / 候选复核 {row.entries_accepted} / {row.entry_checks}</div>
+                        {!!row.stale && <span className="text-amber-300">待核 {row.stale} 笔</span>}
                       </td>
                       <td className="px-2 py-2.5 text-right text-slate-200">
                         ${row.equity.toLocaleString('en-US', { minimumFractionDigits: 2 })}
@@ -553,7 +558,7 @@ export function AutoSimLabView({
           </div>
         ) : (
           <div className="px-4 py-8 text-center text-xs text-slate-500">
-            影子排行榜尚未生成。下次美股时段云端巡检会自动写入 6 组对照账本。
+            影子排行榜尚未生成。下次美股时段云端巡检会自动写入 13 组对照账本。
           </div>
         )}
       </div>
@@ -568,7 +573,7 @@ export function AutoSimLabView({
             </h3>
           </div>
           <span className="text-xs text-slate-400">
-            实时读取期权链 Bid/Ask 计算平仓买回成本
+            按最近一次有效双边报价估算买回成本
           </span>
         </div>
 
@@ -601,8 +606,14 @@ export function AutoSimLabView({
                           {pos.safety_grade_at_entry}
                         </span>
                       </div>
+                      {(!pos.marks_reliable || pos.pending_exit) && (
+                        <div className="text-xs text-amber-300">
+                          {pos.mark_issue || (pos.pending_exit === 'OTM_STOP_REVIEW' ? '已越止损线，虚值保护中' : pos.pending_exit ? '等待离场' : '估值待核')}
+                          {!pos.marks_reliable && pos.last_valid_at && <div>上次有效 {pos.last_valid_at} ET</div>}
+                        </div>
+                      )}
                       <div className="text-[10px] text-slate-400">
-                        入场胜率 {pos.pop_at_entry}%
+                        理论到期胜率 {pos.pop_at_entry}%
                       </div>
                     </td>
                     <td className="px-2 py-3">
@@ -671,7 +682,7 @@ export function AutoSimLabView({
           <div className="mb-3 flex items-center gap-2">
             <Award className="h-4 w-4 text-amber-400" />
             <h3 className="text-sm font-semibold text-white">
-              历史自动平仓结案记录 ({simState.closed_positions.length})
+              历史记录（有效 {simState.closed_positions.filter(p => p.exit_reason !== 'DATA_QUALITY_VOID').length} · 作废 {simState.closed_positions.filter(p => p.exit_reason === 'DATA_QUALITY_VOID').length}）
             </h3>
           </div>
           {simState.closed_positions.length === 0 ? (
@@ -700,7 +711,7 @@ export function AutoSimLabView({
                       cp.net_pnl_dollars >= 0 ? 'text-emerald-400' : 'text-rose-400'
                     }`}
                   >
-                    {cp.net_pnl_dollars >= 0 ? '+' : ''}${cp.net_pnl_dollars.toFixed(2)}
+                    {cp.exit_reason === 'DATA_QUALITY_VOID' ? '作废 · 不计盈亏' : (cp.net_pnl_dollars >= 0 ? '+$' : '-$') + Math.abs(cp.net_pnl_dollars).toFixed(2)}
                   </div>
                 </div>
               ))}

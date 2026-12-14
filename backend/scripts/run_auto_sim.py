@@ -17,14 +17,14 @@ if str(BACKEND_DIR) not in sys.path:
 from app.main import run_screener  # noqa: E402
 from app.models import ScreenerRequest  # noqa: E402
 from app.providers.presets import PRESET_POOLS  # noqa: E402
-from app.sim.auto_trader import load_or_init_sim_state, run_auto_sim_cycle  # noqa: E402
+from app.sim.market import MarketRound
+from app.sim.auto_trader import load_or_init_sim_state, run_auto_sim_cycle, is_us_options_market_open  # noqa: E402
 from app.sim.shadow_lab import run_shadow_lab, write_shadow_leaderboard  # noqa: E402
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run 1 cycle of Moomoo US Options Auto-Simulation")
     parser.add_argument("--mark-only", action="store_true", help="Only mark open positions without opening new ones")
-    parser.add_argument("--force", action="store_true", help="Force execution even outside US market hours")
     parser.add_argument("--skip-sim", action="store_true", help="Skip trading cycle and only export static UI data")
     parser.add_argument("--export-static", action="store_true", help="Export static JSON snapshots for GitHub Pages")
     parser.add_argument("--skip-shadows", action="store_true", help="Skip parallel shadow-lab variant books")
@@ -35,12 +35,17 @@ def main() -> None:
     if args.skip_sim:
         state = load_or_init_sim_state()
         print("Skipped trading cycle (--skip-sim); loaded existing portfolio state.")
-        shadow_board = write_shadow_leaderboard(include_v1=True)
+        shadow_board = write_shadow_leaderboard()
     else:
         print("=== [1/3] Checking US Market Hours & Running Paper-Trading Cycle ===")
+        state = load_or_init_sim_state()
+        active, closing, _ = is_us_options_market_open()
+        market = MarketRound.capture(state.config) if active else None
+        if market and "SPY" not in market.snapshots:
+            raise RuntimeError("SPY 缺少当日有效快照，暂停整轮，保留上次账本")
         state, executed, msg = run_auto_sim_cycle(
             allow_new_entries=not args.mark_only,
-            force_when_closed=args.force,
+            market=market,
         )
         if not executed:
             print(f"⏭️ Skipped trading cycle: {msg}")
@@ -53,9 +58,10 @@ def main() -> None:
 
         if executed and not args.skip_shadows:
             print("=== [2/3] Running shadow-lab variant books (no alerts, separate ledgers) ===")
+            _, closing, _ = is_us_options_market_open(market.clock)
             shadow_board = run_shadow_lab(
-                allow_new_entries=not args.mark_only,
-                force_when_closed=args.force,
+                allow_new_entries=not args.mark_only and not closing,
+                market=market,
             )
             for row in shadow_board.get("variants", []):
                 tag = "V1" if row.get("is_live_book") else row["variant_id"]
@@ -64,8 +70,6 @@ def main() -> None:
                     f"${row['equity']:,.2f} ({row['return_pct']:+.2f}%) "
                     f"W/L {row['wins']}/{row['losses']} open={row['open']}"
                 )
-        elif not args.skip_shadows:
-            shadow_board = write_shadow_leaderboard(include_v1=True)
 
     if args.export_static:
         print("=== [3/3] Exporting Static JSON Snapshots for GitHub Pages ===")
@@ -77,7 +81,7 @@ def main() -> None:
             encoding="utf-8",
         )
         if shadow_board is None:
-            shadow_board = write_shadow_leaderboard(include_v1=True)
+            shadow_board = write_shadow_leaderboard()
         (public_data_dir / "sim_shadow_lab.json").write_text(
             json.dumps(shadow_board, ensure_ascii=False, indent=2),
             encoding="utf-8",

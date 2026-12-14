@@ -158,6 +158,7 @@ export const apiClient = {
 
   getShadowLab: async (): Promise<ShadowLabBoard> => {
     const liveUrls = [
+      '/api/sim/shadow',
       'https://api.github.com/repos/David-Liu-8872/OptionsTrade/contents/data/sim_shadow_lab.json?ref=main',
       `https://raw.githubusercontent.com/David-Liu-8872/OptionsTrade/main/data/sim_shadow_lab.json?t=${Date.now()}`,
       `./data/sim_shadow_lab.json?t=${Date.now()}`,
@@ -170,7 +171,7 @@ export const apiClient = {
         const res = await fetch(u, { headers, cache: 'no-store' });
         if (res.ok) {
           const data = (await res.json()) as ShadowLabBoard;
-          if (data && Array.isArray(data.variants)) {
+          if (data?.window === 'v2' && Array.isArray(data.variants)) {
             return data;
           }
         }

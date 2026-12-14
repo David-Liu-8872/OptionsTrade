@@ -19,7 +19,9 @@ from app.models import (
     SimPosition,
     SimPositionLeg,
 )
-from app.providers.market_data import fetch_batch_snapshots, fetch_ticker_snapshot
+from app.providers.market_data import fetch_ticker_snapshot
+from app.sim.market import MarketRound, session_end, valid_spot
+from app.sim.risk import risk_allows, utilization_limit
 from app.quant.bs_pricing import estimate_moomoo_us_option_fee
 from app.quant.strategies import build_candidates_for_ticker
 
@@ -50,87 +52,40 @@ def is_us_options_market_open(
     *,
     allow_closing_settlement: bool = True,
 ) -> tuple[bool, bool, str]:
-    """
-    Strict US Options trading & closing-settlement gate (America/New_York).
-    Returns (can_run, is_closing_settlement_only, message):
-      - Monday–Friday only (excluding NYSE holidays)
-      - Live trading window: 09:35 ET to 15:58 ET (early close 12:55 ET on Black Friday / Dec 24)
-      - Closing settlement grace window: up to 35 mins after market close (15:59–16:35 ET, or 12:56–13:30 ET)
-        so delayed GitHub Actions cron jobs still record the official closing-bell mark-to-market without opening new trades.
-    """
-    cur = dt_et or now_et()
-    d = cur.date()
-
-    if cur.weekday() >= 5:
-        return False, False, f"周末休市 (美东 {cur.strftime('%Y-%m-%d %A')})"
-
-    # Fixed / calendar NYSE holidays check
-    if (d.month, d.day) in {(1, 1), (6, 19), (7, 4), (12, 25)}:
-        return False, False, f"美股节假日休市 ({d.isoformat()})"
-
-    # Thanksgiving: 4th Thursday of November
-    if d.month == 11 and d.weekday() == 3 and 22 <= d.day <= 28:
-        return False, False, f"美股感恩节休市 ({d.isoformat()})"
-
-    minutes = cur.hour * 60 + cur.minute
-    open_min = 9 * 60 + 35  # 09:35 ET
-
-    # Early close days (13:00 ET): Day after Thanksgiving & Dec 24
-    is_black_friday = d.month == 11 and d.weekday() == 4 and 23 <= d.day <= 29
-    is_christmas_eve = (d.month, d.day) == (12, 24)
-    close_min = (12 * 60 + 58) if (is_black_friday or is_christmas_eve) else (15 * 60 + 58)
-    grace_close_min = close_min + 37  # up to 16:35 ET (or 13:35 ET on early-close days)
-
-    if open_min <= minutes <= close_min:
-        return True, False, f"美股盘中正常交易时段 (美东 {cur.strftime('%Y-%m-%d %H:%M')} ET)"
-
-    if allow_closing_settlement and close_min < minutes <= grace_close_min:
-        return True, True, f"美股收盘结算宽限窗口 (美东 {cur.strftime('%Y-%m-%d %H:%M')} ET，仅收盘盯市不开新仓)"
-
-    return (
-        False,
-        False,
-        f"当前非美股交易时段 (美东 {cur.strftime('%H:%M')}，仅在 09:35–{close_min // 60:02d}:{close_min % 60:02d} ET 盘中及收盘结算窗口执行)",
-    )
-
-
-def _verify_live_quotes_healthy() -> bool:
-    """Verify SPY option chain actually has non-zero live Bid/Ask quotes (catches unscheduled halts/holidays)."""
-    try:
-        tk = yf.Ticker("SPY")
-        exps = tk.options
-        if not exps:
-            return False
-        puts = tk.option_chain(exps[0]).puts
-        if puts is None or puts.empty:
-            return False
-        live_bids = puts[puts["bid"] > 0.05]
-        return len(live_bids) >= 5
-    except Exception:
-        return False
-
-
-def _get_spy_spot() -> float:
-    try:
-        snap = fetch_ticker_snapshot("SPY")
-        return float(snap["spot_price"])
-    except Exception:
-        return 595.0
+    cur = (dt_et or now_et()).astimezone(US_EASTERN)
+    end = session_end(cur.date())
+    if end is not None:
+        minutes = (cur - end).total_seconds() / 60
+        if cur.hour * 60 + cur.minute >= 575 and minutes < -1:
+            return True, False, "盘中"
+        if allow_closing_settlement and 0 <= minutes <= 35:
+            return True, True, "收盘估值"
+    return False, False, f"非交易窗口 {cur:%Y-%m-%d %H:%M} ET"
 
 
 def load_or_init_sim_state(
     state_path: Path = SIM_STATE_PATH,
     *,
     default_config: SimConfig | None = None,
+    initial_market: MarketRound | None = None,
 ) -> SimPortfolioState:
     if state_path.exists():
         raw = json.loads(state_path.read_text(encoding="utf-8"))
         return SimPortfolioState(**raw)
 
     cfg = default_config or SimConfig()
-    spy_spot = _get_spy_spot()
-    now_s = _now_str()
-    today_s = _today_str()
+    if initial_market:
+        spy_spot = initial_market.snapshots["SPY"]["spot_price"]
+        clock = initial_market.clock
+    else:
+        snap = fetch_ticker_snapshot("SPY", prefer_moomoo=False)
+        if snap["data_source"] != "yfinance_live":
+            raise ValueError("No SPY quote")
+        spy_spot, clock = snap["spot_price"], now_et()
+    if not valid_spot(spy_spot):
+        raise ValueError("No SPY quote")
+    now_s = clock.strftime("%Y-%m-%d %H:%M:%S")
+    today_s = now_s[:10]
     init_pt = SimEquityPoint(
         timestamp=now_s,
         date=today_s,
@@ -182,10 +137,12 @@ def load_or_init_sim_state(
 
 def save_sim_state(state: SimPortfolioState, state_path: Path = SIM_STATE_PATH) -> None:
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text(
+    temp = state_path.with_suffix(".tmp")
+    temp.write_text(
         json.dumps(state.model_dump(), ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    temp.replace(state_path)
 
 
 def _fetch_live_chain_lookup(symbol: str, expiration: str) -> dict[tuple[str, float], tuple[float, float, float]]:
@@ -216,141 +173,91 @@ def _fetch_live_chain_lookup(symbol: str, expiration: str) -> dict[tuple[str, fl
     return lookup
 
 
-def _price_leg_mark(
-    leg: SimPositionLeg,
-    spot_price: float,
-    t_years: float,
-    chain_lookup: dict[tuple[str, float], tuple[float, float, float]],
-) -> tuple[float, str]:
-    """
-    Price one leg for MTM. Returns (mark, source) where source is:
-      live | last | stale | entry | intrinsic
-    Never uses entry-IV Black-Scholes for exits — that path caused false AMZN/MSFT P&L.
-    """
-    key = (leg.option_type, round(leg.strike, 2))
-    if key in chain_lookup:
-        bid, ask, last_p = chain_lookup[key]
-        if bid > 0.01 and ask >= bid and (bid + ask) > 0:
-            mid = 0.5 * (bid + ask)
-            width_frac = (ask - bid) / mid if mid > 0 else 1.0
-            slip = min(0.08 if width_frac > 0.45 else 0.05, 0.20 * (ask - bid))
-            mark = (mid + slip) if leg.action == "SELL" else max(0.01, mid - slip)
-            return round(max(0.0, mark), 2), "live"
-        # Soft lastPrice only when both bids missing — still not reliable for exits
-        if last_p > 0.01:
-            return round(max(0.0, last_p), 2), "last"
-    if leg.current_mark > 0.01:
-        return round(leg.current_mark, 2), "stale"
-    if leg.entry_mid > 0:
-        return round(max(0.0, leg.entry_mid), 2), "entry"
-    # Last resort intrinsic (usually ~0 for deep OTM puts)
-    if leg.option_type == "CALL":
-        return round(max(0.0, spot_price - leg.strike), 2), "intrinsic"
-    return round(max(0.0, leg.strike - spot_price), 2), "intrinsic"
-
-
 def _mark_position_to_market(
     pos: SimPosition,
     spot_price: float,
     chain_lookup: dict[tuple[str, float], tuple[float, float, float]],
+    *,
+    clock: datetime | None = None,
+    received_at: str | None = None,
+    natural_fill: bool = False,
+    settlement: float | None = None,
 ) -> SimPosition:
-    today_et = _today_et()
-    exp_date = datetime.strptime(pos.expiration, "%Y-%m-%d").date()
-    current_dte = max(0, (exp_date - today_et).days)
-    t_years = max(current_dte / 365.0, 1e-6)
+    clock = clock or now_et()
+    expiry = date.fromisoformat(pos.expiration)
+    dte = max(0, (expiry - clock.date()).days)
+    end = session_end(expiry) if not dte else None
+    expired = not dte and (clock.date() > expiry or (end is not None and clock >= end))
+    stamp = clock.strftime("%Y-%m-%d %H:%M:%S")
+    legs = [leg.model_copy(update={"bid": None, "ask": None}) for leg in pos.legs]
+    result = pos.model_copy(update={
+        "legs": legs, "current_dte": dte, "received_at": received_at,
+        "quote_source": "expiry_close" if expired else "yfinance_live",
+        "marks_reliable": False, "natural_debit": None,
+    })
 
-    raw_marks: list[float] = []
-    sources: list[str] = []
-    for leg in pos.legs:
-        if current_dte == 0:
-            mark = (
-                max(0.0, spot_price - leg.strike)
-                if leg.option_type == "CALL"
-                else max(0.0, leg.strike - spot_price)
-            )
-            raw_marks.append(round(mark, 2))
-            sources.append("intrinsic")
-        else:
-            mark, src = _price_leg_mark(leg, spot_price, t_years, chain_lookup)
-            raw_marks.append(mark)
-            sources.append(src)
+    def unavailable(reason):
+        # Keep the entire previous pair, never blend a new leg with an old one.
+        result.mark_issue = reason
+        return result
 
-    # Bull put: restore vertical monotonicity without entry-IV BS (cap long ≤ short - ε)
-    if (
-        pos.strategy == "bull_put_spread"
-        and len(pos.legs) == 2
-        and all(l.option_type == "PUT" for l in pos.legs)
-        and current_dte > 0
-    ):
-        short_i = next(i for i, l in enumerate(pos.legs) if l.action == "SELL")
-        long_i = next(i for i, l in enumerate(pos.legs) if l.action == "BUY")
-        if raw_marks[long_i] >= raw_marks[short_i]:
-            was_live_invert = sources[short_i] == "live" and sources[long_i] == "live"
-            raw_marks[long_i] = round(max(0.0, raw_marks[short_i] - 0.01), 2)
-            if was_live_invert:
-                sources[short_i] = "live|inverted"
-                sources[long_i] = "live|inverted"
-            else:
-                sources[long_i] = f"{sources[long_i]}|mono_cap"
-
-    close_debit_per_share = 0.0
-    updated_legs: list[SimPositionLeg] = []
-    for leg, mark in zip(pos.legs, raw_marks):
-        updated_legs.append(leg.model_copy(update={"current_mark": mark}))
-        if leg.action == "SELL":
-            close_debit_per_share += mark
-        else:
-            close_debit_per_share -= mark
-
-    if close_debit_per_share < 0:
-        close_debit_per_share = 0.0
-
-    # Deep-OTM bull puts: clamp absurd debit spikes (missing bids / lastPrint junk)
-    if (
-        pos.strategy == "bull_put_spread"
-        and pos.long_strike
-        and current_dte > 0
-        and spot_price > pos.short_strike * 1.03
-    ):
-        width = abs(pos.short_strike - pos.long_strike)
-        if width > 0 and close_debit_per_share > width * 0.20:
-            entry_credit_share = pos.gross_credit_dollars / max(100.0 * pos.contracts, 1.0)
-            close_debit_per_share = min(close_debit_per_share, max(entry_credit_share, 0.0))
-
-    marks_reliable = current_dte == 0 or all(s == "live" for s in sources)
-    # Inverted or mono-capped live quotes are not reliable enough to exit on
-    if any("inverted" in s or "mono_cap" in s for s in sources):
-        marks_reliable = False
-
-    stock_pnl_dollars = 0.0
-    if pos.strategy == "covered_call":
-        stock_pnl_dollars = (spot_price - pos.spot_at_entry) * 100.0 * pos.contracts
-
-    close_debit_dollars = round(max(0.0, close_debit_per_share) * 100.0 * pos.contracts, 2)
-    exit_fee = (
-        0.0
-        if current_dte == 0 and close_debit_dollars == 0.0
-        else estimate_moomoo_us_option_fee(len(pos.legs), pos.contracts)
-    )
-    net_pnl = round(
-        pos.entry_net_credit_dollars - close_debit_dollars - exit_fee + stock_pnl_dollars,
-        2,
-    )
-    net_pnl = max(-pos.max_loss_dollars, net_pnl)
-    pnl_pct = round((net_pnl / max(pos.entry_net_credit_dollars, 1.0)) * 100.0, 1)
-
-    return pos.model_copy(
-        update={
-            "current_dte": current_dte,
-            "current_spot": round(spot_price, 2),
-            "legs": updated_legs,
-            "current_close_debit_dollars": close_debit_dollars,
-            "exit_fee_dollars": exit_fee,
-            "net_pnl_dollars": net_pnl,
-            "pnl_pct_of_credit": pnl_pct,
-            "marks_reliable": marks_reliable,
-        }
-    )
+    if expired:
+        if not valid_spot(settlement):
+            result.pending_exit = "EXPIRED"
+            return unavailable("等待到期日收盘价")
+        spot_price = settlement
+    if not valid_spot(spot_price):
+        return unavailable("缺少当日标的行情")
+    result.current_spot = round(spot_price, 2)
+    prices, mids, natural = [], [], []
+    issue = None
+    for leg in legs:
+        sign = 1 if leg.action == "SELL" else -1
+        if expired:
+            mark = max(0, leg.strike - spot_price) if leg.option_type == "PUT" else max(0, spot_price - leg.strike)
+            prices.append(mark)
+            mids.append(sign * mark)
+            natural.append(sign * mark)
+            continue
+        bid, ask, _ = chain_lookup.get((leg.option_type, round(leg.strike, 2)), (0, 0, 0))
+        if not (math.isfinite(bid) and math.isfinite(ask)):
+            issue = "无效价格"
+            continue
+        leg.bid, leg.ask = bid, ask
+        if bid <= 0 or ask < bid:
+            issue = "缺少有效双边报价"
+            continue
+        mid = (bid + ask) / 2
+        if (ask - bid) / mid > 0.35:
+            issue = "单腿点差超过35%"
+        mids.append(sign * mid)
+        natural.append(ask if sign == 1 else -bid)
+        prices.append((ask if sign == 1 else bid) if natural_fill else mid + sign * min(.05, .20 * (ask - bid)))
+    if issue:
+        return unavailable(issue)
+    units = 100 * pos.contracts
+    if pos.strategy == "bull_put_spread":
+        width = pos.short_strike - pos.long_strike
+        if not expired and not (0 < sum(mids) < width):
+            return unavailable("组合倒挂或超过价差宽度")
+        if not expired and sum(natural) > width + 1e-8:
+            return unavailable("组合对手价超过价差宽度")
+    for leg, price in zip(legs, prices):
+        leg.current_mark = round(price, 2)
+    debit = round(sum((1 if l.action == "SELL" else -1) * l.current_mark for l in legs) * units, 2)
+    if debit < 0 or (not expired and debit == 0 and pos.strategy == "bull_put_spread"):
+        for l, old in zip(legs, pos.legs):
+            l.current_mark = old.current_mark
+        return unavailable("组合价格不可确认")
+    fee = 0.0 if expired else estimate_moomoo_us_option_fee(len(legs), pos.contracts)
+    stock = (spot_price - pos.spot_at_entry) * units if pos.strategy == "covered_call" else 0.0
+    pnl = round(pos.entry_net_credit_dollars - debit - fee + stock, 2)
+    return result.model_copy(update={
+        "current_close_debit_dollars": debit, "exit_fee_dollars": fee,
+        "natural_debit": round(sum(natural) * units, 2),
+        "net_pnl_dollars": pnl, "pnl_pct_of_credit": round(100 * pnl / max(pos.entry_net_credit_dollars, .01), 1),
+        "marks_reliable": True, "mark_issue": None, "last_valid_at": stamp,
+    })
 
 
 def _entry_credit_looks_corrupt(pos: SimPosition) -> bool:
@@ -376,49 +283,20 @@ def _entry_credit_looks_corrupt(pos: SimPosition) -> bool:
 
 
 def _check_exit_signal(pos: SimPosition, cfg: SimConfig) -> tuple[str | None, str | None]:
-    if pos.current_dte <= 0:
-        return "EXPIRED", "到期自动交割结案"
-    if _entry_credit_looks_corrupt(pos):
-        return "DATA_QUALITY_VOID", "开仓盘口数据异常（权利金/倒挂不合理），作废本笔不计入胜负"
-
-    # TP / SL require live Bid/Ask on every leg — never act on last/stale/BS marks
     if not pos.marks_reliable:
-        if pos.current_dte <= cfg.dte_exit_threshold:
-            return "DTE_21_EXIT", f"剩余 {pos.current_dte} 天触及 {cfg.dte_exit_threshold}DTE 时间防线离场"
         return None, None
-
-    if pos.pnl_pct_of_credit >= cfg.take_profit_pct:
-        # Refuse take-profit on zero/near-zero debit (inverted-quote artifact)
-        if pos.current_close_debit_dollars <= max(2.0, pos.entry_net_credit_dollars * 0.02):
-            return None, None
-        # Debit must actually have shrunk toward the 50% target (not a one-legged quote glitch)
-        target_debit = pos.gross_credit_dollars * (1.0 - cfg.take_profit_pct / 100.0)
-        if pos.current_close_debit_dollars > target_debit * 1.15:
-            return None, None
-        return "TAKE_PROFIT_50", f"达到 {pos.pnl_pct_of_credit:.1f}% 止盈目标 (≥{cfg.take_profit_pct:.0f}%)"
-
-    if pos.current_close_debit_dollars >= pos.gross_credit_dollars * cfg.stop_loss_mult:
-        # Bull put: only allow premium stop when short strike is tested (≤3% OTM / ITM)
-        if (
-            pos.strategy == "bull_put_spread"
-            and pos.current_spot > 0
-            and pos.short_strike > 0
-            and pos.current_spot >= pos.short_strike * 1.03
-        ):
-            return None, None
-        # Debit > 40% of width while still OTM is mark garbage, not a real stop
-        if pos.strategy == "bull_put_spread" and pos.long_strike:
-            width_dollars = abs(pos.short_strike - pos.long_strike) * 100.0 * pos.contracts
-            if (
-                pos.current_spot > pos.short_strike
-                and width_dollars > 0
-                and pos.current_close_debit_dollars > width_dollars * 0.40
-            ):
-                return None, None
-        return "STOP_LOSS_2X", f"触发 {cfg.stop_loss_mult:.1f}x 权利金风控止损线"
-
+    if pos.quote_source == "expiry_close":
+        return "EXPIRED", "到期日收盘价模拟结算"
+    # An invalid entry is a review item, never erase an existing position or its P&L.
     if pos.current_dte <= cfg.dte_exit_threshold:
-        return "DTE_21_EXIT", f"剩余 {pos.current_dte} 天触及 {cfg.dte_exit_threshold}DTE 时间防线离场"
+        return f"DTE_{cfg.dte_exit_threshold}_EXIT", f"剩余 {pos.current_dte} 天，时间离场"
+    if pos.current_close_debit_dollars >= pos.gross_credit_dollars * cfg.stop_loss_mult:
+        if pos.strategy == "bull_put_spread" and pos.current_spot >= pos.short_strike * 1.03:
+            return None, None
+        return f"STOP_LOSS_{cfg.stop_loss_mult:g}X", f"买回成本达到 {cfg.stop_loss_mult:g} 倍权利金"
+    if (pos.pnl_pct_of_credit >= cfg.take_profit_pct
+            and pos.current_close_debit_dollars > max(2.0, pos.entry_net_credit_dollars * .02)):
+        return f"TAKE_PROFIT_{cfg.take_profit_pct:g}", f"达到 {cfg.take_profit_pct:g}% 止盈目标"
     return None, None
 
 
@@ -462,7 +340,7 @@ def _send_notifications_if_configured(state: SimPortfolioState, new_events: list
 
     trade_events = [e for e in new_events if e.event_type in ("OPEN", "CLOSE")]
     only_trades = os.environ.get("NOTIFY_ONLY_TRADES", "false").lower() == "true"
-    if only_trades and not trade_events:
+    if only_trades and not trade_events and not any(e.summary.startswith("风险提示") for e in new_events):
         return
 
     title = f"期权模拟净值 ${state.total_equity:,.2f} ({state.total_return_pct:+.2f}%)"
@@ -513,133 +391,110 @@ def _send_notifications_if_configured(state: SimPortfolioState, new_events: list
 def run_auto_sim_cycle(
     *,
     allow_new_entries: bool = True,
-    force_when_closed: bool = False,
     state_path: Path = SIM_STATE_PATH,
     config_override: SimConfig | None = None,
     send_alerts: bool = True,
     pos_id_prefix: str = "SIM",
+    market: MarketRound | None = None,
 ) -> tuple[SimPortfolioState, bool, str]:
     """
     Execute one autonomous paper-trading cycle in US Eastern Time.
     Returns (state, executed, status_message).
     """
-    state = load_or_init_sim_state(state_path, default_config=config_override)
-    if config_override is not None:
-        # Keep shadow/live knobs in sync with the variant definition each run
-        state.config = config_override
-
-    is_closing_only = False
-    if not force_when_closed:
-        is_open, is_closing_only, msg = is_us_options_market_open(allow_closing_settlement=True)
-        if not is_open:
-            return state, False, msg
-        if is_closing_only:
-            allow_new_entries = False
-            # Avoid duplicate closing settlement marks if already updated after 15:58 ET today
-            today_prefix = _today_str()
-            if state.last_updated_at.startswith(today_prefix) and state.last_updated_at[11:16] >= "15:59":
-                return state, False, f"今日收盘结算净值已记录 ({state.last_updated_at} ET)，自动跳过重复结算"
-        if not _verify_live_quotes_healthy():
-            return state, False, "检测到美股期权盘口未激活（买一价为 0 / 节假日休市），自动跳过本轮"
-
-    cfg = state.config
-    now_s = _now_str()
-    today_s = _today_str()
+    cfg = config_override or (load_or_init_sim_state(state_path).config if state_path.exists() else SimConfig())
+    opened, closing, msg = is_us_options_market_open(market.clock if market else None)
+    if not opened:
+        # Even a manual request cannot trade or manufacture a closing print off-session.
+        return load_or_init_sim_state(state_path, default_config=cfg), False, msg
+    market = market or MarketRound.capture(cfg)
+    clock = market.clock
+    opened, closing, msg = is_us_options_market_open(clock)
+    spy = market.snapshots.get("SPY")
+    if not opened or not spy:
+        if not state_path.exists():
+            raise RuntimeError("Missing current SPY benchmark")
+        return load_or_init_sim_state(state_path), False, msg if not opened else "SPY 当日行情不可用"
+    state = load_or_init_sim_state(state_path, default_config=cfg, initial_market=market)
+    if config_override is not None and state.config != config_override:
+        raise ValueError("Shadow configuration changed. Start a new experiment window.")
+    now_s = clock.strftime("%Y-%m-%d %H:%M:%S")
+    today_s = now_s[:10]
+    if closing and state.last_close_date == today_s:
+        return state, False, "收盘估值已记录"
+    if state.total_runs and state.last_updated_at >= now_s:
+        return state, False, "重复或过时的快照"
+    state.snapshot_id = clock.isoformat()
+    state.missing_symbols = sorted(set(cfg.watchlist) - market.snapshots.keys())
+    if closing:
+        state.last_close_date = today_s
+    allow_new_entries = allow_new_entries and not closing
     cycle_events: list[SimActivityEvent] = []
-
-    # 1. Mark all open positions against live US option chain Bid/Ask
     still_open: list[SimPosition] = []
-    chain_cache: dict[tuple[str, str], dict[tuple[str, float], tuple[float, float, float]]] = {}
-    spot_cache: dict[str, float] = {}
-
     for pos in state.open_positions:
-        if pos.symbol not in spot_cache:
-            snap = fetch_ticker_snapshot(pos.symbol)
-            spot_cache[pos.symbol] = float(snap["spot_price"])
-        ck = (pos.symbol, pos.expiration)
-        if ck not in chain_cache:
-            chain_cache[ck] = _fetch_live_chain_lookup(pos.symbol, pos.expiration)
-
-        marked = _mark_position_to_market(pos, spot_cache[pos.symbol], chain_cache[ck])
-        if is_closing_only or (force_when_closed and not allow_new_entries):
-            if _entry_credit_looks_corrupt(marked):
-                reason_code, reason_label = (
-                    "DATA_QUALITY_VOID",
-                    "开仓盘口数据异常（权利金/倒挂不合理），作废本笔不计入胜负",
-                )
-            elif marked.current_dte <= 0:
-                reason_code, reason_label = ("EXPIRED", "到期自动交割结案")
+        snap = market.snapshots.get(pos.symbol)
+        expiry = date.fromisoformat(pos.expiration)
+        expired = expiry < clock.date() or (expiry == clock.date() and closing)
+        lookup, received = ({}, None) if expired or not snap else market.book(
+            pos.symbol, pos.expiration, _fetch_live_chain_lookup)
+        settlement = market.settlement(pos.symbol, pos.expiration) if expired else None
+        marked = _mark_position_to_market(
+            pos, snap["spot_price"] if snap else 0, lookup, clock=clock, received_at=received,
+            natural_fill=cfg.natural_fill, settlement=settlement,
+        )
+        reason_code, reason_label = _check_exit_signal(marked, cfg)
+        if closing and reason_code != "EXPIRED":
+            reason_code = None
+        if not reason_code:
+            if marked.current_dte <= cfg.dte_exit_threshold:
+                marked.pending_exit = "EXPIRED" if expired else "DTE"
+            elif not marked.marks_reliable:
+                marked.pending_exit = "REVIEW"
+            elif marked.current_close_debit_dollars >= marked.gross_credit_dollars * cfg.stop_loss_mult:
+                marked.pending_exit = "OTM_STOP_REVIEW"
             else:
-                reason_code, reason_label = (None, None)
-        else:
-            reason_code, reason_label = _check_exit_signal(marked, cfg)
-
-        if reason_code:
-            if reason_code == "DATA_QUALITY_VOID":
-                closed_pos = marked.model_copy(
-                    update={
-                        "status": "CLOSED",
-                        "closed_at": now_s,
-                        "exit_reason": reason_code,
-                        "exit_reason_label": reason_label,
-                        "current_close_debit_dollars": marked.entry_net_credit_dollars,
-                        "exit_fee_dollars": 0.0,
-                        "net_pnl_dollars": 0.0,
-                        "pnl_pct_of_credit": 0.0,
-                    }
-                )
-                state.closed_positions.insert(0, closed_pos)
-                # Voided trades do not affect realized PnL or win/loss counts
-            else:
-                closed_pos = marked.model_copy(
-                    update={
-                        "status": "CLOSED",
-                        "closed_at": now_s,
-                        "exit_reason": reason_code,
-                        "exit_reason_label": reason_label,
-                    }
-                )
-                state.closed_positions.insert(0, closed_pos)
-                state.realized_pnl_cum = round(state.realized_pnl_cum + closed_pos.net_pnl_dollars, 2)
-                if closed_pos.net_pnl_dollars >= 0:
-                    state.win_count += 1
-                else:
-                    state.loss_count += 1
-
-            cycle_events.append(
-                SimActivityEvent(
-                    timestamp=now_s,
-                    event_type="CLOSE",
-                    symbol=closed_pos.symbol,
-                    summary=f"自动平仓 {closed_pos.strategy_label} (${closed_pos.short_strike:g}{f'/${closed_pos.long_strike:g}' if closed_pos.long_strike else ''}) · {reason_label} · 净盈亏 ${closed_pos.net_pnl_dollars:+.2f}",
-                    pnl_dollars=closed_pos.net_pnl_dollars,
-                )
-            )
-        else:
+                marked.pending_exit = None
+            if marked.pending_exit or marked.mark_issue:
+                issue = marked.mark_issue or ("待下一交易时段退出" if closing else "买回成本越线，仍处于虚值保护区")
+                cycle_events.append(SimActivityEvent(timestamp=now_s, event_type="MARK",
+                    symbol=pos.symbol, summary=f"风险提示 · {issue} · {marked.pending_exit}"))
             still_open.append(marked)
+            continue
+        marked.status = "CLOSED"
+        marked.pending_exit = None
+        marked.closed_at = now_s
+        marked.exit_reason, marked.exit_reason_label = reason_code, reason_label
+        state.closed_positions.insert(0, marked)
+        cycle_events.append(SimActivityEvent(
+            timestamp=now_s, event_type="CLOSE", symbol=marked.symbol,
+            summary=f"模拟平仓 {marked.strategy_label} · {reason_label} · 净盈亏 ${marked.net_pnl_dollars:+.2f}",
+            pnl_dollars=marked.net_pnl_dollars,
+        ))
 
+    valid = [p for p in state.closed_positions if p.exit_reason != "DATA_QUALITY_VOID"]
+    state.win_count = sum(p.net_pnl_dollars > 0 for p in valid)
+    state.loss_count = sum(p.net_pnl_dollars < 0 for p in valid)
+    state.realized_pnl_cum = round(sum(p.net_pnl_dollars for p in valid), 2)
     state.open_positions = still_open
 
     # 2. Scan & open new non-overlapping top candidates
     open_symbols = {p.symbol for p in state.open_positions}
     current_collateral = sum(p.collateral_required for p in state.open_positions)
     prelim_equity = cfg.initial_capital + state.realized_pnl_cum + sum(p.net_pnl_dollars for p in state.open_positions)
-    max_allowed_collateral = prelim_equity * (cfg.max_total_utilization_pct / 100.0)
+    max_allowed_collateral = prelim_equity * utilization_limit(cfg, spy) / 100
 
-    if allow_new_entries and len(state.open_positions) < cfg.max_open_positions:
-        scan_syms = [s for s in cfg.watchlist if s not in open_symbols]
-        snapshots = fetch_batch_snapshots(
-            scan_syms,
-            min_dte=cfg.entry_min_dte,
-            max_dte=cfg.entry_max_dte,
-            prefer_moomoo=True,
-        )
-        for snap in snapshots:
-            spot_cache[snap["symbol"]] = float(snap["spot_price"])
-
+    if (allow_new_entries and len(state.open_positions) < cfg.max_open_positions
+            and all(p.marks_reliable for p in still_open)):
+        closed_now = {e.symbol for e in cycle_events if e.event_type == "CLOSE"}
+        snapshots = [market.snapshots[sym] for sym in cfg.watchlist if sym in market.snapshots
+                     and sym not in open_symbols and sym not in closed_now]
         allowed = set(cfg.allowed_strategies)
         all_cands = []
         for snap in snapshots:
+            if not snap.get("sector") or not snap.get("chains"):
+                continue
+            if (cfg.exclude_earnings and "ETF" not in snap["sector"]
+                    and (snap.get("days_to_earnings") is None or snap["days_to_earnings"] < 0)):
+                continue
             cands = build_candidates_for_ticker(
                 snap,
                 strategy_filter=cfg.strategy_filter,
@@ -668,10 +523,19 @@ def run_auto_sim_cycle(
             if current_collateral + cand.collateral_required > max_allowed_collateral:
                 continue
 
-            slip_dollars = 2.0
-            realistic_gross = max(10.0, round(cand.gross_credit_dollars - slip_dollars, 2))
+            state.entry_checks += 1
+            key = (cand.symbol, cand.expiration)
+            quotes, received = market.quotes.get(key, ({}, None))
+            if not quotes or any((l.option_type, l.strike) not in quotes for l in cand.legs):
+                continue
+            natural_credit = round(100 * sum(l.bid if l.action == "SELL" else -l.ask for l in cand.legs), 2)
+            if natural_credit <= 0:
+                continue
+            realistic_gross = natural_credit if cfg.natural_fill else round(cand.gross_credit_dollars - 2, 2)
             realistic_net_credit = round(realistic_gross - cand.moomoo_fee_dollars, 2)
-            if realistic_net_credit <= 10.0:
+            risk = round(cand.collateral_required - realistic_net_credit, 2)
+            if realistic_net_credit <= 10 or risk <= 0 or not risk_allows(
+                    cfg, state.open_positions, cand, risk, prelim_equity):
                 continue
 
             sim_legs = [
@@ -679,7 +543,7 @@ def run_auto_sim_cycle(
                     action=l.action,
                     option_type=l.option_type,
                     strike=l.strike,
-                    entry_mid=l.mid,
+                    entry_mid=l.mid, entry_bid=l.bid, entry_ask=l.ask, entry_oi=l.open_interest,
                     current_mark=l.mid,
                     iv_at_entry=l.iv,
                     moomoo_code=l.moomoo_code,
@@ -688,7 +552,7 @@ def run_auto_sim_cycle(
             ]
             exit_fee_est = estimate_moomoo_us_option_fee(len(sim_legs), 1)
             new_pos = SimPosition(
-                pos_id=f"{pos_id_prefix}-{now_et().strftime('%m%d%H%M')}-{cand.symbol}-{int(cand.short_strike)}",
+                pos_id=f"{pos_id_prefix}-{clock.strftime('%y%m%d%H%M%S')}-{cand.symbol}-{cand.short_strike:g}",
                 status="OPEN",
                 opened_at=now_s,
                 symbol=cand.symbol,
@@ -704,7 +568,7 @@ def run_auto_sim_cycle(
                 legs=sim_legs,
                 spot_at_entry=cand.spot_price,
                 current_spot=cand.spot_price,
-                breakeven_price=cand.breakeven_price,
+                breakeven_price=round(cand.short_strike - realistic_net_credit / 100, 2),
                 safety_score_at_entry=cand.safety.score_total,
                 safety_grade_at_entry=cand.safety.grade,
                 pop_at_entry=cand.pop_pct,
@@ -712,13 +576,18 @@ def run_auto_sim_cycle(
                 entry_fee_dollars=cand.moomoo_fee_dollars,
                 entry_net_credit_dollars=realistic_net_credit,
                 collateral_required=cand.collateral_required,
-                max_loss_dollars=cand.max_loss_dollars,
+                max_loss_dollars=risk,
                 current_close_debit_dollars=realistic_gross,
                 exit_fee_dollars=exit_fee_est,
-                net_pnl_dollars=round(-cand.moomoo_fee_dollars - slip_dollars, 2),
-                pnl_pct_of_credit=round(((-cand.moomoo_fee_dollars - slip_dollars) / realistic_net_credit) * 100.0, 1),
+                net_pnl_dollars=0, pnl_pct_of_credit=0,
+                entry_received_at=received, entry_source=cand.data_source, natural_credit=natural_credit,
             )
+            new_pos = _mark_position_to_market(new_pos, cand.spot_price, quotes,
+                clock=clock, received_at=received, natural_fill=cfg.natural_fill)
+            if not new_pos.marks_reliable or _entry_credit_looks_corrupt(new_pos):
+                continue
 
+            state.entries_accepted += 1
             state.open_positions.append(new_pos)
             open_symbols.add(cand.symbol)
             current_collateral += cand.collateral_required
@@ -738,7 +607,7 @@ def run_auto_sim_cycle(
             )
 
     # 3. Recompute Portfolio Metrics & Equity Curve
-    spy_now = spot_cache.get("SPY") or _get_spy_spot()
+    spy_now = spy["spot_price"]
     state.spy_current_spot = round(spy_now, 2)
     spy_bench_eq = round(cfg.initial_capital * (spy_now / max(state.spy_entry_spot, 1.0)), 2)
 
@@ -750,18 +619,17 @@ def run_auto_sim_cycle(
     total_closed = state.win_count + state.loss_count
     win_rate = round((state.win_count / total_closed) * 100.0, 1) if total_closed > 0 else 0.0
 
-    prev_peaks = [pt.total_equity for pt in state.equity_curve] + [cfg.initial_capital, total_equity]
-    peak_eq = max(prev_peaks)
-    current_dd_pct = round(((peak_eq - total_equity) / max(peak_eq, 1.0)) * 100.0, 2)
-    max_dd = round(max([state.max_drawdown_pct, current_dd_pct]), 2)
-
-    cur_dt = now_et()
-    is_post_close_mark = is_closing_only or (
-        force_when_closed and cur_dt.weekday() < 5 and (cur_dt.hour * 60 + cur_dt.minute) > (15 * 60 + 58)
-    )
-    effective_ts = f"{today_s} 16:00:00" if is_post_close_mark else now_s
-
+    complete = all(p.marks_reliable for p in state.open_positions)
+    peak_eq = state.peak_equity or cfg.initial_capital
+    if complete:
+        peak_eq = max(peak_eq, total_equity)
+    state.peak_equity = peak_eq
+    current_dd_pct = round(max(0, peak_eq - total_equity) / peak_eq * 100, 2)
+    max_dd = max(state.max_drawdown_pct, current_dd_pct) if complete else state.max_drawdown_pct
+    effective_ts = now_s
     eq_point = SimEquityPoint(
+        quality="snapshot" if complete else "stale",
+        session_close_et=session_end(clock.date()).isoformat() if closing else None,
         timestamp=effective_ts,
         date=today_s,
         total_equity=total_equity,
@@ -778,9 +646,9 @@ def run_auto_sim_cycle(
 
     if not cycle_events:
         mark_label = (
-            "美股当日收盘盘口结算 (16:00 ET Close)"
-            if is_post_close_mark
-            else "盘中 30 分钟实时盘口盯市"
+            "盘后估值"
+            if closing
+            else "盘中报价快照"
         )
         mark_ev = SimActivityEvent(
             timestamp=effective_ts,
@@ -800,7 +668,7 @@ def run_auto_sim_cycle(
         state.activity_log = (cycle_events + state.activity_log)[:120]
 
     started_dt = datetime.strptime(state.started_at[:10], "%Y-%m-%d").date()
-    state.days_running = max(1, (_today_et() - started_dt).days + 1)
+    state.days_running = max(1, (clock.date() - started_dt).days + 1)
     state.last_updated_at = effective_ts
     state.total_runs += 1
     state.total_equity = total_equity
@@ -821,6 +689,8 @@ def run_auto_sim_cycle(
 
 
 def reset_sim_portfolio(state_path: Path = SIM_STATE_PATH) -> SimPortfolioState:
-    if state_path.exists():
-        state_path.unlink()
-    return load_or_init_sim_state(state_path)
+    replacement = state_path.with_suffix(".reset")
+    replacement.unlink(missing_ok=True)
+    state = load_or_init_sim_state(replacement)
+    replacement.replace(state_path)
+    return state

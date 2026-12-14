@@ -109,9 +109,9 @@ def run_screener(req: ScreenerRequest) -> ScreenerResponse:
     if "moomoo_opend" in sources_seen:
         active_source = "Moomoo OpenD 实时期权链"
     elif "yfinance_live" in sources_seen:
-        active_source = "美股实时行情 (Yahoo Finance)"
+        active_source = "Yahoo Finance 快照（可能延迟）"
     else:
-        active_source = "离线仿真行情"
+        active_source = "无可用行情"
 
     return ScreenerResponse(
         generated_at=datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M:%S ET"),
@@ -179,9 +179,20 @@ def get_sim_portfolio() -> SimPortfolioState:
     return load_or_init_sim_state()
 
 
+@app.get("/api/sim/shadow")
+def get_sim_shadow():
+    import json
+    from app.sim.shadow_lab import SHADOW_LAB_PATH
+    if not SHADOW_LAB_PATH.exists():
+        raise HTTPException(status_code=404, detail="暂无影子数据")
+    return json.loads(SHADOW_LAB_PATH.read_text(encoding="utf-8"))
+
+
 @app.post("/api/sim/run-cycle", response_model=SimPortfolioState)
-def trigger_sim_cycle(mark_only: bool = False, force: bool = True) -> SimPortfolioState:
-    state, _, _ = run_auto_sim_cycle(allow_new_entries=not mark_only, force_when_closed=force)
+def trigger_sim_cycle(mark_only: bool = False) -> SimPortfolioState:
+    state, executed, msg = run_auto_sim_cycle(allow_new_entries=not mark_only)
+    if not executed:
+        raise HTTPException(status_code=409, detail=msg)
     return state
 
 

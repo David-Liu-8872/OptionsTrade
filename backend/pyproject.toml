@@ -12,4 +12,5 @@ dependencies = [
     "scipy>=1.14.0",
     "yfinance>=0.2.50",
     "moomoo-api>=9.0.0",
+    "exchange-calendars>=4.13.4",
 ]

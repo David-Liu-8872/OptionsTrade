@@ -9,13 +9,14 @@ from pathlib import Path
 from typing import Any
 
 from app.models import SimConfig
+from app.sim.market import MarketRound
 from app.sim.auto_trader import (
     REPO_ROOT,
     load_or_init_sim_state,
     run_auto_sim_cycle,
 )
 
-SHADOW_DIR = REPO_ROOT / "data" / "sim_shadows"
+SHADOW_DIR = REPO_ROOT / "data" / "sim_shadows" / "v2"
 SHADOW_LAB_PATH = REPO_ROOT / "data" / "sim_shadow_lab.json"
 
 _ETF_WATCH = ["SPY", "QQQ", "IWM", "GLD", "TLT", "DIA"]
@@ -51,22 +52,28 @@ def _cfg(**overrides: Any) -> SimConfig:
 
 # Frozen V1 stays on sim_portfolio.json. These are experiment arms only.
 SHADOW_VARIANTS: list[SimConfig] = [
+    _cfg(variant_id="control", variant_label="同期 V1 对照"),
+    _cfg(variant_id="diversified", variant_label="分桶 · 到期周限额", diversify=True),
+    _cfg(variant_id="regime", variant_label="SPY 均线 · 动态仓位", regime_filter=True),
+    _cfg(variant_id="risk_cap", variant_label="单笔2% · 合计10%", spread_width=2,
+         max_trade_risk_pct=2, max_book_risk_pct=10),
+    _cfg(variant_id="natural", variant_label="对手价成交压力测试", natural_fill=True),
+    _cfg(variant_id="cash", variant_label="现金对照 · 不计息", max_open_positions=0),
+    _cfg(variant_id="dte14", variant_label="14DTE 离场", dte_exit_threshold=14),
     _cfg(
         variant_id="tp40",
         variant_label="止盈40% · 同V1其余",
         take_profit_pct=40.0,
     ),
     _cfg(
-        variant_id="tp60_dte14",
-        variant_label="止盈60% · 14DTE离场",
+        variant_id="tp60",
+        variant_label="止盈60%",
         take_profit_pct=60.0,
-        dte_exit_threshold=14,
     ),
     _cfg(
         variant_id="balanced_delta",
         variant_label="平衡Delta · 止盈50%",
         risk_level="balanced",
-        min_safety_score=70,
     ),
     _cfg(
         variant_id="etf_bullput",
@@ -77,11 +84,8 @@ SHADOW_VARIANTS: list[SimConfig] = [
     ),
     _cfg(
         variant_id="strict_trend",
-        variant_label="严格趋势 · 安全分≥80",
-        min_safety_score=80,
+        variant_label="仅上涨趋势",
         only_uptrend=True,
-        allowed_strategies=["bull_put_spread"],
-        strategy_filter="bull_put_spread",
     ),
     _cfg(
         variant_id="wide_stop",
@@ -107,6 +111,14 @@ def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, An
         "variant_id": vid,
         "variant_label": label,
         "equity": state.total_equity,
+        "started_at": state.started_at,
+        "snapshot_id": state.snapshot_id,
+        "stale": sum(not p.marks_reliable for p in state.open_positions),
+        "entry_checks": state.entry_checks,
+        "entries_accepted": state.entries_accepted,
+        "utilization_pct": state.utilization_pct,
+        "risk_pct": round(sum(p.max_loss_dollars for p in state.open_positions) / state.config.initial_capital * 100, 2),
+        "spy_return_pct": state.spy_return_pct,
         "return_pct": state.total_return_pct,
         "realized_pnl": state.realized_pnl_cum,
         "unrealized_pnl": state.unrealized_pnl,
@@ -134,17 +146,9 @@ def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, An
     }
 
 
-def write_shadow_leaderboard(*, include_v1: bool = True) -> dict[str, Any]:
-    from app.sim.auto_trader import SIM_STATE_PATH
-
+def write_shadow_leaderboard() -> dict[str, Any]:
+    # Legacy V1 is shown on its own dashboard, never ranked against fresh books.
     rows: list[dict[str, Any]] = []
-    if include_v1 and SIM_STATE_PATH.exists():
-        v1 = _summary_row(SIM_STATE_PATH)
-        v1["variant_id"] = "v1"
-        v1["variant_label"] = "V1 Baseline（实盘纸交易）"
-        v1["is_live_book"] = True
-        rows.append(v1)
-
     for cfg in SHADOW_VARIANTS:
         path = SHADOW_DIR / f"{cfg.variant_id}.json"
         if not path.exists():
@@ -153,13 +157,17 @@ def write_shadow_leaderboard(*, include_v1: bool = True) -> dict[str, Any]:
         row["is_live_book"] = False
         rows.append(row)
 
-    rows.sort(key=lambda r: r["return_pct"], reverse=True)
+    eligible = (len(rows) == len(SHADOW_VARIANTS)
+                and len({(r["started_at"], r["snapshot_id"], r["total_runs"]) for r in rows}) == 1)
+    rows.sort(key=lambda r: (not eligible or bool(r["stale"]), -r["return_pct"]))
     for i, r in enumerate(rows, start=1):
-        r["rank"] = i
+        r["rank"] = i if eligible and not r["stale"] else None
 
     payload = {
-        "generated_at_et": rows[0]["last_updated_at"] if rows else None,
-        "note": "影子盘与 V1 共用行情时钟，互不影响；样本不足时勿据此改 V1。",
+        "window": "v2",
+        "generated_at_et": max((r["last_updated_at"] for r in rows), default=None),
+        "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。"
+                if eligible else "等待同一轮完整对照数据，暂不排名。",
         "variants": rows,
     }
     SHADOW_LAB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -173,7 +181,7 @@ def write_shadow_leaderboard(*, include_v1: bool = True) -> dict[str, Any]:
 def run_shadow_lab(
     *,
     allow_new_entries: bool = True,
-    force_when_closed: bool = False,
+    market: MarketRound,
 ) -> dict[str, Any]:
     """Run one cycle for every shadow variant; rewrite leaderboard JSON."""
     SHADOW_DIR.mkdir(parents=True, exist_ok=True)
@@ -181,13 +189,15 @@ def run_shadow_lab(
 
     for cfg in SHADOW_VARIANTS:
         path = SHADOW_DIR / f"{cfg.variant_id}.json"
+        if not path.exists() and not allow_new_entries:
+            continue
         state, executed, msg = run_auto_sim_cycle(
             allow_new_entries=allow_new_entries,
-            force_when_closed=force_when_closed,
+            market=market,
             state_path=path,
             config_override=cfg,
             send_alerts=False,
-            pos_id_prefix=f"SH-{cfg.variant_id[:6].upper()}",
+            pos_id_prefix=f"SH-{cfg.variant_id.upper()}",
         )
         results.append(
             {
@@ -200,7 +210,7 @@ def run_shadow_lab(
             }
         )
 
-    board = write_shadow_leaderboard(include_v1=True)
+    board = write_shadow_leaderboard()
     board["cycle_results"] = results
     SHADOW_LAB_PATH.write_text(
         json.dumps(board, ensure_ascii=False, indent=2),

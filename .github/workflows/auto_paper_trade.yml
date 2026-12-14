@@ -23,13 +23,10 @@ on:
           - 'false'
           - 'true'
       force_when_closed:
-        description: '休市时段强制按最新收盘盘口刷新净值'
+        description: '仅兼容旧调度请求，休市强制刷新已停用'
         required: false
         default: 'false'
-        type: choice
-        options:
-          - 'false'
-          - 'true'
+        type: string
 
 permissions:
   contents: write
@@ -62,6 +59,10 @@ jobs:
         working-directory: backend
         run: uv sync --frozen || uv sync
 
+      - name: Test simulation invariants
+        if: github.event_name == 'push'
+        run: uv run --directory backend --with pytest python -m pytest -q
+
       - name: Run Autonomous US Options Paper-Trading Cycle (US Eastern Gate)
         env:
           SIM_WEBHOOK_URL: ${{ secrets.SIM_WEBHOOK_URL }}
@@ -76,9 +77,6 @@ jobs:
             EXTRA_ARGS=""
             if [ "${{ github.event.inputs.mark_only }}" = "true" ]; then
               EXTRA_ARGS="$EXTRA_ARGS --mark-only"
-            fi
-            if [ "${{ github.event.inputs.force_when_closed }}" = "true" ]; then
-              EXTRA_ARGS="$EXTRA_ARGS --force"
             fi
             uv run --directory backend python scripts/run_auto_sim.py $EXTRA_ARGS
           fi
@@ -102,7 +100,7 @@ jobs:
             echo "No portfolio state changes to commit."
           else
             git commit -m "chore(sim): update paper portfolio + shadow lab [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 

@@ -162,24 +162,15 @@ def _build_leg(
     strike = float(row["strike"])
     bid = float(row.get("bid", 0.0) or 0.0)
     ask = float(row.get("ask", 0.0) or 0.0)
-    last_p = float(row.get("lastPrice", 0.0) or 0.0)
-    if math.isnan(bid):
-        bid = 0.0
-    if math.isnan(ask):
-        ask = 0.0
-    if math.isnan(last_p):
-        last_p = 0.0
-
-    # Hard require live Bid/Ask — never fall back to stale lastPrice for strategy construction
-    if bid <= 0.01 or ask < bid:
+    if not all(map(math.isfinite, (bid, ask, strike, spot))) or bid <= 0.01 or ask < bid:
         return None
     mid = round(0.5 * (bid + ask), 2)
     if mid < 0.05:
         return None
 
     iv = float(row.get("iv", 0.0) or 0.0)
-    if iv <= 0.01:
-        iv = 0.25
+    if not math.isfinite(iv) or iv <= 0.01:
+        return None
 
     t_years = max(dte / 365.0, 1.0 / 365.0)
     greeks = bs_price_and_greeks(spot, strike, t_years, iv, option_type)
@@ -246,7 +237,9 @@ def build_candidates_for_ticker(
     days_to_earnings: int | None = snapshot.get("days_to_earnings")
     data_source: str = snapshot["data_source"]
 
-    if only_uptrend and trend_status == "downtrend":
+    if data_source not in {"yfinance_live", "moomoo_opend"}:
+        return []
+    if only_uptrend and trend_status not in {"uptrend", "strong_uptrend"}:
         return []
 
     iv_hv_ratio = round(atm_iv / max(hv_20, 5.0), 2)
@@ -298,9 +291,7 @@ def build_candidates_for_ticker(
             for short_leg in short_candidates[:2]:
                 # Find protective long put ~ spread_width below short_strike
                 desired_width = spread_width
-                if spot >= 350 and spread_width < 5:
-                    desired_width = 5.0
-                elif spot < 60 and spread_width > 2.5:
+                if spot < 60 and spread_width > 2.5:
                     desired_width = 2.5
 
                 long_matches = [

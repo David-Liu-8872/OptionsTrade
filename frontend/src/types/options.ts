@@ -257,10 +257,17 @@ export interface ShadowVariantRow {
   last_updated_at: string;
   knobs: ShadowVariantKnobs;
   is_live_book?: boolean;
-  rank: number;
+  rank: number | null;
+  stale: number;
+  started_at: string;
+  risk_pct: number;
+  entry_checks: number;
+  entries_accepted: number;
+  utilization_pct: number;
 }
 
 export interface ShadowLabBoard {
+  window?: string;
   generated_at_et: string | null;
   note: string;
   variants: ShadowVariantRow[];
@@ -277,6 +284,10 @@ export interface SimPositionLeg {
 }
 
 export interface SimPosition {
+  marks_reliable?: boolean;
+  mark_issue?: string | null;
+  pending_exit?: string | null;
+  last_valid_at?: string | null;
   pos_id: string;
   status: 'OPEN' | 'CLOSED';
   opened_at: string;
@@ -312,6 +323,7 @@ export interface SimPosition {
 }
 
 export interface SimEquityPoint {
+  quality?: string;
   timestamp: string;
   date: string;
   total_equity: number;
@@ -333,6 +345,7 @@ export interface SimActivityEvent {
 }
 
 export interface SimPortfolioState {
+  missing_symbols?: string[];
   started_at: string;
   last_updated_at: string;
   days_running: number;

@@ -248,6 +248,11 @@ class SimConfig(BaseModel):
     take_profit_pct: float = 50.0
     dte_exit_threshold: int = 21
     stop_loss_mult: float = 2.0
+    diversify: bool = False
+    regime_filter: bool = False
+    max_trade_risk_pct: float | None = None
+    max_book_risk_pct: float | None = None
+    natural_fill: bool = False
     # Entry knobs (V1 defaults; shadow variants override these)
     strategy_filter: StrategyFilterType = "all"
     allowed_strategies: list[StrategyType] = Field(
@@ -270,6 +275,11 @@ class SimConfig(BaseModel):
 
 
 class SimPositionLeg(BaseModel):
+    entry_bid: float | None = None
+    entry_ask: float | None = None
+    entry_oi: int | None = None
+    bid: float | None = None
+    ask: float | None = None
     action: Literal["SELL", "BUY"]
     option_type: Literal["PUT", "CALL"]
     strike: float
@@ -313,10 +323,21 @@ class SimPosition(BaseModel):
     net_pnl_dollars: float
     pnl_pct_of_credit: float
     # False when marks came from stale/last/BS fallback — TP/SL must not fire on these
-    marks_reliable: bool = True
+    marks_reliable: bool = False
+    entry_source: str = "legacy"
+    entry_received_at: str | None = None
+    quote_source: str = "legacy"
+    received_at: str | None = None
+    last_valid_at: str | None = None
+    mark_issue: str | None = None
+    pending_exit: str | None = None
+    natural_debit: float | None = None
+    natural_credit: float | None = None
 
 
 class SimEquityPoint(BaseModel):
+    quality: str = "legacy"
+    session_close_et: str | None = None
     timestamp: str
     date: str
     total_equity: float
@@ -338,6 +359,12 @@ class SimActivityEvent(BaseModel):
 
 
 class SimPortfolioState(BaseModel):
+    peak_equity: float | None = None
+    snapshot_id: str | None = None
+    entry_checks: int = 0
+    entries_accepted: int = 0
+    missing_symbols: list[str] = Field(default_factory=list)
+    last_close_date: str | None = None
     started_at: str
     last_updated_at: str
     days_running: int

@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import os
 import socket
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
@@ -124,7 +125,7 @@ class MoomooClient:
             valid_exps: list[tuple[str, int]] = []
             for _, row in df_exp.iterrows():
                 exp_str = str(row["strike_time"])[:10]
-                dte = int(row["option_expiry_date_distance"])
+                dte = (date.fromisoformat(exp_str) - datetime.now(ZoneInfo("America/New_York")).date()).days
                 if min_dte <= dte <= max_dte:
                     valid_exps.append((exp_str, dte))
 
