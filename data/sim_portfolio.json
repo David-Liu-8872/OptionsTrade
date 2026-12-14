@@ -1,10 +1,16 @@
 {
+  "peak_equity": 10269.36,
+  "snapshot_id": "2026-12-14T15:32:00.187461-05:00",
+  "entry_checks": 0,
+  "entries_accepted": 0,
+  "missing_symbols": [],
+  "last_close_date": null,
   "started_at": "2026-11-24 11:23:37",
-  "last_updated_at": "2026-12-14 15:07:37",
+  "last_updated_at": "2026-12-14 15:32:00",
   "days_running": 21,
-  "total_runs": 169,
+  "total_runs": 170,
   "spy_entry_spot": 714.95,
-  "spy_current_spot": 701.19,
+  "spy_current_spot": 700.62,
   "config": {
     "initial_capital": 10000.0,
     "max_open_positions": 6,
@@ -14,6 +20,11 @@
     "take_profit_pct": 50.0,
     "dte_exit_threshold": 21,
     "stop_loss_mult": 2.0,
+    "diversify": false,
+    "regime_filter": false,
+    "max_trade_risk_pct": null,
+    "max_book_risk_pct": null,
+    "natural_fill": false,
     "strategy_filter": "all",
     "allowed_strategies": [
       "bull_put_spread",
@@ -42,15 +53,15 @@
       "JPM"
     ]
   },
-  "total_equity": 9856.48,
-  "total_return_dollars": -143.52,
-  "total_return_pct": -1.44,
-  "spy_return_pct": -1.92,
-  "cash_available": 6856.48,
+  "total_equity": 9818.48,
+  "total_return_dollars": -181.52,
+  "total_return_pct": -1.82,
+  "spy_return_pct": -2.0,
+  "cash_available": 6818.48,
   "collateral_locked": 3000.0,
-  "utilization_pct": 30.4,
+  "utilization_pct": 30.6,
   "realized_pnl_cum": 35.8,
-  "unrealized_pnl": -179.32,
+  "unrealized_pnl": -217.32,
   "win_count": 7,
   "loss_count": 3,
   "win_rate_pct": 70.0,
@@ -75,26 +86,36 @@
       "long_strike": 225.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 2.92,
+          "ask": 3.1,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 230.0,
           "entry_mid": 3.38,
-          "current_mark": 2.95,
+          "current_mark": 3.05,
           "iv_at_entry": 0.371,
           "moomoo_code": "US.AMZN270115P00230000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 2.18,
+          "ask": 2.34,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 225.0,
           "entry_mid": 2.63,
-          "current_mark": 2.18,
+          "current_mark": 2.23,
           "iv_at_entry": 0.3804,
           "moomoo_code": "US.AMZN270115P00225000"
         }
       ],
       "spot_at_entry": 257.63,
-      "current_spot": 253.77,
+      "current_spot": 253.88,
       "breakeven_price": 229.28,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
@@ -104,12 +125,20 @@
       "entry_net_credit_dollars": 71.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 428.36,
-      "current_close_debit_dollars": 77.0,
+      "current_close_debit_dollars": 82.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -6.72,
-      "pnl_pct_of_credit": -9.4,
-      "marks_reliable": false,
-      "mark_issue": "历史双腿重算，待首轮有效盘口"
+      "net_pnl_dollars": -11.72,
+      "pnl_pct_of_credit": -16.4,
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "yfinance_live",
+      "received_at": "2026-12-14T15:31:59.793651-05:00",
+      "last_valid_at": "2026-12-14 15:32:00",
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": 92.0,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-12011007-QQQ-605",
@@ -130,26 +159,36 @@
       "long_strike": 600.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 10.28,
+          "ask": 10.36,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 605.0,
           "entry_mid": 6.66,
-          "current_mark": 9.84,
+          "current_mark": 10.34,
           "iv_at_entry": 0.2926,
           "moomoo_code": "US.QQQ270115P00605000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 9.21,
+          "ask": 9.27,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 600.0,
           "entry_mid": 6.08,
-          "current_mark": 8.83,
+          "current_mark": 9.23,
           "iv_at_entry": 0.299,
           "moomoo_code": "US.QQQ270115P00600000"
         }
       ],
       "spot_at_entry": 663.69,
-      "current_spot": 636.56,
+      "current_spot": 636.12,
       "breakeven_price": 604.45,
       "safety_score_at_entry": 82,
       "safety_grade_at_entry": "A",
@@ -159,12 +198,20 @@
       "entry_net_credit_dollars": 54.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 445.36,
-      "current_close_debit_dollars": 101.0,
+      "current_close_debit_dollars": 111.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -47.72,
-      "pnl_pct_of_credit": -87.3,
-      "marks_reliable": false,
-      "mark_issue": "历史双腿重算，待首轮有效盘口"
+      "net_pnl_dollars": -57.72,
+      "pnl_pct_of_credit": -105.6,
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "yfinance_live",
+      "received_at": "2026-12-14T15:31:59.170850-05:00",
+      "last_valid_at": "2026-12-14 15:32:00",
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": 115.0,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-12030937-GLD-316",
@@ -185,26 +232,36 @@
       "long_strike": 311.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 3.95,
+          "ask": 4.15,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 316.0,
           "entry_mid": 3.33,
-          "current_mark": 4.11,
+          "current_mark": 4.09,
           "iv_at_entry": 0.2855,
           "moomoo_code": "US.GLD270115P00316000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 3.05,
+          "ask": 3.2,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 311.0,
           "entry_mid": 2.64,
-          "current_mark": 3.15,
+          "current_mark": 3.09,
           "iv_at_entry": 0.294,
           "moomoo_code": "US.GLD270115P00311000"
         }
       ],
       "spot_at_entry": 344.53,
-      "current_spot": 335.81,
+      "current_spot": 335.83,
       "breakeven_price": 315.34,
       "safety_score_at_entry": 75,
       "safety_grade_at_entry": "B+",
@@ -214,12 +271,20 @@
       "entry_net_credit_dollars": 65.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 434.36,
-      "current_close_debit_dollars": 96.0,
+      "current_close_debit_dollars": 100.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -31.72,
-      "pnl_pct_of_credit": -48.3,
-      "marks_reliable": false,
-      "mark_issue": "历史双腿重算，待首轮有效盘口"
+      "net_pnl_dollars": -35.72,
+      "pnl_pct_of_credit": -54.4,
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "yfinance_live",
+      "received_at": "2026-12-14T15:31:59.132859-05:00",
+      "last_valid_at": "2026-12-14 15:32:00",
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": 110.0,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-12031137-AAPL-320",
@@ -240,26 +305,36 @@
       "long_strike": 315.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 5.55,
+          "ask": 5.7,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 320.0,
           "entry_mid": 2.97,
-          "current_mark": 5.33,
+          "current_mark": 5.66,
           "iv_at_entry": 0.2512,
           "moomoo_code": "US.AAPL270115P00320000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 4.35,
+          "ask": 4.5,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 315.0,
           "entry_mid": 2.38,
-          "current_mark": 4.14,
+          "current_mark": 4.39,
           "iv_at_entry": 0.2641,
           "moomoo_code": "US.AAPL270115P00315000"
         }
       ],
       "spot_at_entry": 345.64,
-      "current_spot": 332.14,
+      "current_spot": 331.74,
       "breakeven_price": 319.44,
       "safety_score_at_entry": 89,
       "safety_grade_at_entry": "A+",
@@ -269,12 +344,20 @@
       "entry_net_credit_dollars": 55.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 444.36,
-      "current_close_debit_dollars": 119.0,
+      "current_close_debit_dollars": 127.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -64.72,
-      "pnl_pct_of_credit": -116.3,
-      "marks_reliable": false,
-      "mark_issue": "历史双腿重算，待首轮有效盘口"
+      "net_pnl_dollars": -72.72,
+      "pnl_pct_of_credit": -130.7,
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "yfinance_live",
+      "received_at": "2026-12-14T15:31:59.677792-05:00",
+      "last_valid_at": "2026-12-14 15:32:00",
+      "mark_issue": null,
+      "pending_exit": "OTM_STOP_REVIEW",
+      "natural_debit": 135.0,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-12041537-MSFT-405",
@@ -295,26 +378,36 @@
       "long_strike": 400.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 8.65,
+          "ask": 9.2,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 405.0,
           "entry_mid": 6.22,
-          "current_mark": 8.3,
+          "current_mark": 8.98,
           "iv_at_entry": 0.3614,
           "moomoo_code": "US.MSFT270115P00405000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 7.75,
+          "ask": 7.85,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 400.0,
           "entry_mid": 5.3,
-          "current_mark": 7.23,
+          "current_mark": 7.78,
           "iv_at_entry": 0.3648,
           "moomoo_code": "US.MSFT270115P00400000"
         }
       ],
       "spot_at_entry": 447.19,
-      "current_spot": 429.57,
+      "current_spot": 429.49,
       "breakeven_price": 404.11,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
@@ -324,12 +417,20 @@
       "entry_net_credit_dollars": 88.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 411.36,
-      "current_close_debit_dollars": 107.0,
+      "current_close_debit_dollars": 120.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -19.72,
-      "pnl_pct_of_credit": -22.2,
-      "marks_reliable": false,
-      "mark_issue": "历史双腿重算，待首轮有效盘口"
+      "net_pnl_dollars": -32.72,
+      "pnl_pct_of_credit": -36.9,
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "yfinance_live",
+      "received_at": "2026-12-14T15:31:59.666314-05:00",
+      "last_valid_at": "2026-12-14 15:32:00",
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": 145.0,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-12141237-GOOGL-240",
@@ -350,26 +451,36 @@
       "long_strike": 235.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 3.15,
+          "ask": 3.45,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 240.0,
           "entry_mid": 3.12,
-          "current_mark": 3.29,
+          "current_mark": 3.35,
           "iv_at_entry": 0.4253,
           "moomoo_code": "US.GOOGL270115P00240000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": 2.57,
+          "ask": 2.66,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 235.0,
           "entry_mid": 2.39,
-          "current_mark": 2.52,
+          "current_mark": 2.6,
           "iv_at_entry": 0.4331,
           "moomoo_code": "US.GOOGL270115P00235000"
         }
       ],
       "spot_at_entry": 269.35,
-      "current_spot": 268.05,
+      "current_spot": 267.94,
       "breakeven_price": 239.3,
       "safety_score_at_entry": 78,
       "safety_grade_at_entry": "A",
@@ -379,12 +490,20 @@
       "entry_net_credit_dollars": 69.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 430.36,
-      "current_close_debit_dollars": 77.0,
+      "current_close_debit_dollars": 75.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -8.72,
-      "pnl_pct_of_credit": -12.5,
-      "marks_reliable": false,
-      "mark_issue": "历史双腿重算，待首轮有效盘口"
+      "net_pnl_dollars": -6.72,
+      "pnl_pct_of_credit": -9.6,
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "yfinance_live",
+      "received_at": "2026-12-14T15:31:59.690784-05:00",
+      "last_valid_at": "2026-12-14 15:32:00",
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": 88.0,
+      "natural_credit": null
     }
   ],
   "closed_positions": [
@@ -407,6 +526,11 @@
       "long_strike": 250.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 255.0,
@@ -416,6 +540,11 @@
           "moomoo_code": "US.IWM270115P00255000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 250.0,
@@ -440,7 +569,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -82.72,
       "pnl_pct_of_credit": -208.7,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11271007-MSFT-435",
@@ -461,6 +599,11 @@
       "long_strike": 430.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 435.0,
@@ -470,6 +613,11 @@
           "moomoo_code": "US.MSFT261231P00435000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 430.0,
@@ -494,7 +642,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -115.72,
       "pnl_pct_of_credit": -138.4,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11300937-SPY-687",
@@ -515,6 +672,11 @@
       "long_strike": 682.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 687.0,
@@ -524,6 +686,11 @@
           "moomoo_code": "US.SPY261231P00687000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 682.0,
@@ -548,7 +715,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 33.28,
       "pnl_pct_of_credit": 56.8,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11301037-AAPL-330",
@@ -569,6 +745,11 @@
       "long_strike": 325.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 330.0,
@@ -578,6 +759,11 @@
           "moomoo_code": "US.AAPL261224P00330000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 325.0,
@@ -602,7 +788,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -20.72,
       "pnl_pct_of_credit": -42.6,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11250323-GLD-295",
@@ -623,6 +818,11 @@
       "long_strike": 290.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 295.0,
@@ -632,6 +832,11 @@
           "moomoo_code": "US.GLD261231P00295000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 290.0,
@@ -656,7 +861,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 29.28,
       "pnl_pct_of_credit": 50.8,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-12010937-AMZN-215",
@@ -677,6 +891,11 @@
       "long_strike": 210.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 215.0,
@@ -686,6 +905,11 @@
           "moomoo_code": "US.AMZN270108P00215000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 210.0,
@@ -710,7 +934,16 @@
       "exit_fee_dollars": 0.0,
       "net_pnl_dollars": 0.0,
       "pnl_pct_of_credit": 0.0,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11271037-QQQ-580",
@@ -731,6 +964,11 @@
       "long_strike": 575.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 580.0,
@@ -740,6 +978,11 @@
           "moomoo_code": "US.QQQ261231P00580000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 575.0,
@@ -764,7 +1007,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 31.28,
       "pnl_pct_of_credit": 55.2,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11300937-AMZN-210",
@@ -785,6 +1037,11 @@
       "long_strike": 205.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 210.0,
@@ -794,6 +1051,11 @@
           "moomoo_code": "US.AMZN270108P00210000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 205.0,
@@ -818,7 +1080,16 @@
       "exit_fee_dollars": 0.0,
       "net_pnl_dollars": 0.0,
       "pnl_pct_of_credit": 0.0,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11300937-AAPL-315",
@@ -839,6 +1110,11 @@
       "long_strike": 310.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 315.0,
@@ -848,6 +1124,11 @@
           "moomoo_code": "US.AAPL270108P00315000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 310.0,
@@ -872,7 +1153,16 @@
       "exit_fee_dollars": 0.0,
       "net_pnl_dollars": 0.0,
       "pnl_pct_of_credit": 0.0,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11250323-IWM-243",
@@ -893,6 +1183,11 @@
       "long_strike": 238.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 243.0,
@@ -902,6 +1197,11 @@
           "moomoo_code": "US.IWM261231P00243000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 238.0,
@@ -926,7 +1226,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 30.28,
       "pnl_pct_of_credit": 52.5,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11250323-AAPL-325",
@@ -947,6 +1256,11 @@
       "long_strike": 320.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 325.0,
@@ -956,6 +1270,11 @@
           "moomoo_code": "US.AAPL261224P00325000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 320.0,
@@ -980,7 +1299,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 44.28,
       "pnl_pct_of_credit": 68.5,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11250323-AMZN-225",
@@ -1001,6 +1329,11 @@
       "long_strike": 220.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 225.0,
@@ -1010,6 +1343,11 @@
           "moomoo_code": "US.AMZN261224P00225000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 220.0,
@@ -1034,7 +1372,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 47.28,
       "pnl_pct_of_credit": 55.9,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11250323-QQQ-565",
@@ -1055,6 +1402,11 @@
       "long_strike": 560.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 565.0,
@@ -1064,6 +1416,11 @@
           "moomoo_code": "US.QQQ261231P00565000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 560.0,
@@ -1088,7 +1445,16 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": 39.28,
       "pnl_pct_of_credit": 51.3,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11270937-MSFT-455",
@@ -1109,6 +1475,11 @@
       "long_strike": 450.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 455.0,
@@ -1118,6 +1489,11 @@
           "moomoo_code": "US.MSFT261224P00455000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 450.0,
@@ -1142,7 +1518,16 @@
       "exit_fee_dollars": 0.0,
       "net_pnl_dollars": 0.0,
       "pnl_pct_of_credit": 0.0,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     },
     {
       "pos_id": "SIM-11250323-MSFT-445",
@@ -1163,6 +1548,11 @@
       "long_strike": 440.0,
       "legs": [
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "SELL",
           "option_type": "PUT",
           "strike": 445.0,
@@ -1172,6 +1562,11 @@
           "moomoo_code": "US.MSFT261224P00445000"
         },
         {
+          "entry_bid": null,
+          "entry_ask": null,
+          "entry_oi": null,
+          "bid": null,
+          "ask": null,
           "action": "BUY",
           "option_type": "PUT",
           "strike": 440.0,
@@ -1196,11 +1591,22 @@
       "exit_fee_dollars": 0.0,
       "net_pnl_dollars": 0.0,
       "pnl_pct_of_credit": 0.0,
-      "marks_reliable": true
+      "marks_reliable": true,
+      "entry_source": "legacy",
+      "entry_received_at": null,
+      "quote_source": "legacy",
+      "received_at": null,
+      "last_valid_at": null,
+      "mark_issue": null,
+      "pending_exit": null,
+      "natural_debit": null,
+      "natural_credit": null
     }
   ],
   "equity_curve": [
     {
+      "quality": "legacy",
+      "session_close_et": null,
       "timestamp": "2026-11-24 11:23:37",
       "date": "2026-11-24",
       "total_equity": 10000.0,
@@ -1213,32 +1619,36 @@
       "open_positions_count": 0
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-11-24 16:00:00",
       "date": "2026-11-24",
       "total_equity": 10020.4,
       "cash_available": 7520.4,
       "collateral_locked": 2500.0,
-      "realized_pnl_cum": 0,
+      "realized_pnl_cum": 0.0,
       "unrealized_pnl": 20.4,
       "spy_benchmark_equity": 10053.57,
       "drawdown_pct": 0.25,
-      "open_positions_count": 5,
-      "quality": "reconstructed"
+      "open_positions_count": 5
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-11-25 16:00:00",
       "date": "2026-11-25",
       "total_equity": 9969.4,
       "cash_available": 7469.4,
       "collateral_locked": 2500.0,
-      "realized_pnl_cum": 0,
+      "realized_pnl_cum": 0.0,
       "unrealized_pnl": -30.6,
       "spy_benchmark_equity": 10024.48,
       "drawdown_pct": 0.76,
-      "open_positions_count": 5,
-      "quality": "reconstructed"
+      "open_positions_count": 5
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-11-27 16:00:00",
       "date": "2026-11-27",
       "total_equity": 10135.96,
@@ -1248,10 +1658,11 @@
       "unrealized_pnl": 96.68,
       "spy_benchmark_equity": 10192.04,
       "drawdown_pct": 0.05,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-11-30 16:00:00",
       "date": "2026-11-30",
       "total_equity": 10227.52,
@@ -1261,10 +1672,11 @@
       "unrealized_pnl": 66.4,
       "spy_benchmark_equity": 10233.86,
       "drawdown_pct": 0.0,
-      "open_positions_count": 5,
-      "quality": "reconstructed"
+      "open_positions_count": 5
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-01 16:00:00",
       "date": "2026-12-01",
       "total_equity": 10223.08,
@@ -1274,10 +1686,11 @@
       "unrealized_pnl": 30.68,
       "spy_benchmark_equity": 10335.69,
       "drawdown_pct": 0.17,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-02 16:00:00",
       "date": "2026-12-02",
       "total_equity": 10263.36,
@@ -1287,10 +1700,11 @@
       "unrealized_pnl": 41.68,
       "spy_benchmark_equity": 10333.87,
       "drawdown_pct": 0.06,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-03 16:00:00",
       "date": "2026-12-03",
       "total_equity": 10199.92,
@@ -1300,10 +1714,11 @@
       "unrealized_pnl": -34.32,
       "spy_benchmark_equity": 10340.16,
       "drawdown_pct": 0.68,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-04 16:00:00",
       "date": "2026-12-04",
       "total_equity": 10044.2,
@@ -1313,10 +1728,11 @@
       "unrealized_pnl": -74.32,
       "spy_benchmark_equity": 10183.65,
       "drawdown_pct": 2.19,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-07 16:00:00",
       "date": "2026-12-07",
       "total_equity": 10008.2,
@@ -1326,10 +1742,11 @@
       "unrealized_pnl": -110.32,
       "spy_benchmark_equity": 10087.28,
       "drawdown_pct": 2.54,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-08 16:00:00",
       "date": "2026-12-08",
       "total_equity": 10103.2,
@@ -1339,10 +1756,11 @@
       "unrealized_pnl": -15.32,
       "spy_benchmark_equity": 10131.76,
       "drawdown_pct": 1.62,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-09 16:00:00",
       "date": "2026-12-09",
       "total_equity": 10074.2,
@@ -1352,10 +1770,11 @@
       "unrealized_pnl": -44.32,
       "spy_benchmark_equity": 10136.23,
       "drawdown_pct": 1.9,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-10 16:00:00",
       "date": "2026-12-10",
       "total_equity": 9844.2,
@@ -1365,10 +1784,11 @@
       "unrealized_pnl": -274.32,
       "spy_benchmark_equity": 9842.93,
       "drawdown_pct": 4.14,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-11 16:00:00",
       "date": "2026-12-11",
       "total_equity": 9912.2,
@@ -1378,10 +1798,11 @@
       "unrealized_pnl": -206.32,
       "spy_benchmark_equity": 9865.86,
       "drawdown_pct": 3.48,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 09:37:39",
       "date": "2026-12-14",
       "total_equity": 9947.2,
@@ -1391,10 +1812,11 @@
       "unrealized_pnl": -171.32,
       "spy_benchmark_equity": 9925.59,
       "drawdown_pct": 3.14,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 10:07:37",
       "date": "2026-12-14",
       "total_equity": 9974.2,
@@ -1404,10 +1826,11 @@
       "unrealized_pnl": -144.32,
       "spy_benchmark_equity": 9933.28,
       "drawdown_pct": 2.87,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 10:37:46",
       "date": "2026-12-14",
       "total_equity": 9971.2,
@@ -1417,10 +1840,11 @@
       "unrealized_pnl": -147.32,
       "spy_benchmark_equity": 9922.09,
       "drawdown_pct": 2.9,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 11:07:40",
       "date": "2026-12-14",
       "total_equity": 9910.2,
@@ -1430,10 +1854,11 @@
       "unrealized_pnl": -208.32,
       "spy_benchmark_equity": 9912.86,
       "drawdown_pct": 3.5,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 11:37:41",
       "date": "2026-12-14",
       "total_equity": 9952.2,
@@ -1443,10 +1868,11 @@
       "unrealized_pnl": -166.32,
       "spy_benchmark_equity": 9879.29,
       "drawdown_pct": 3.09,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 12:07:40",
       "date": "2026-12-14",
       "total_equity": 9849.2,
@@ -1456,10 +1882,11 @@
       "unrealized_pnl": -269.32,
       "spy_benchmark_equity": 9844.32,
       "drawdown_pct": 4.09,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 12:37:42",
       "date": "2026-12-14",
       "total_equity": 9841.48,
@@ -1469,10 +1896,11 @@
       "unrealized_pnl": -194.32,
       "spy_benchmark_equity": 9799.99,
       "drawdown_pct": 4.17,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 13:07:39",
       "date": "2026-12-14",
       "total_equity": 9826.48,
@@ -1482,10 +1910,11 @@
       "unrealized_pnl": -209.32,
       "spy_benchmark_equity": 9808.24,
       "drawdown_pct": 4.31,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 13:37:38",
       "date": "2026-12-14",
       "total_equity": 9816.48,
@@ -1495,10 +1924,11 @@
       "unrealized_pnl": -219.32,
       "spy_benchmark_equity": 9836.07,
       "drawdown_pct": 4.41,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 14:07:39",
       "date": "2026-12-14",
       "total_equity": 9851.48,
@@ -1508,10 +1938,11 @@
       "unrealized_pnl": -184.32,
       "spy_benchmark_equity": 9823.48,
       "drawdown_pct": 4.07,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 14:37:41",
       "date": "2026-12-14",
       "total_equity": 9838.48,
@@ -1521,10 +1952,11 @@
       "unrealized_pnl": -197.32,
       "spy_benchmark_equity": 9821.11,
       "drawdown_pct": 4.2,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
     },
     {
+      "quality": "reconstructed",
+      "session_close_et": null,
       "timestamp": "2026-12-14 15:07:37",
       "date": "2026-12-14",
       "total_equity": 9856.48,
@@ -1534,16 +1966,37 @@
       "unrealized_pnl": -179.32,
       "spy_benchmark_equity": 9807.54,
       "drawdown_pct": 4.02,
-      "open_positions_count": 6,
-      "quality": "reconstructed"
+      "open_positions_count": 6
+    },
+    {
+      "quality": "snapshot",
+      "session_close_et": null,
+      "timestamp": "2026-12-14 15:32:00",
+      "date": "2026-12-14",
+      "total_equity": 9818.48,
+      "cash_available": 6818.48,
+      "collateral_locked": 3000.0,
+      "realized_pnl_cum": 35.8,
+      "unrealized_pnl": -217.32,
+      "spy_benchmark_equity": 9799.57,
+      "drawdown_pct": 4.39,
+      "open_positions_count": 6
     }
   ],
   "activity_log": [
     {
+      "timestamp": "2026-12-14 15:32:00",
+      "event_type": "MARK",
+      "symbol": "AAPL",
+      "summary": "风险提示 · 买回成本越线，仍处于虚值保护区 · OTM_STOP_REVIEW",
+      "pnl_dollars": null
+    },
+    {
+      "timestamp": "2026-12-14 15:07:37",
       "event_type": "MARK",
       "symbol": "AUDIT",
-      "timestamp": "2026-12-14 15:07:37",
-      "summary": "历史估算重建 · 净值 $9,856.48 · 之前日志保留原口径，未改变成交记录"
+      "summary": "历史估算重建 · 净值 $9,856.48 · 之前日志保留原口径，未改变成交记录",
+      "pnl_dollars": null
     },
     {
       "timestamp": "2026-12-14 15:07:37",
@@ -2370,21 +2823,6 @@
       "symbol": "PORTFOLIO",
       "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $+40.68，总净值 $10,262.36",
       "pnl_dollars": null
-    },
-    {
-      "timestamp": "2026-12-02 13:37:44",
-      "event_type": "MARK",
-      "symbol": "PORTFOLIO",
-      "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $+22.68，总净值 $10,244.36",
-      "pnl_dollars": null
-    },
-    {
-      "timestamp": "2026-12-02 13:07:41",
-      "event_type": "MARK",
-      "symbol": "PORTFOLIO",
-      "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $+37.68，总净值 $10,259.36",
-      "pnl_dollars": null
     }
-  ],
-  "peak_equity": 10269.36
+  ]
 }
