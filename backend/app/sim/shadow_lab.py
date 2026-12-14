@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from app.models import SimConfig
+from app.sim.mixed import PUT, CALL, IRON
 from app.sim.market import MarketRound
 from app.sim.auto_trader import (
     REPO_ROOT,
@@ -95,6 +96,24 @@ SHADOW_VARIANTS: list[SimConfig] = [
 ]
 
 
+def _experiment(key, label, mode, strategies, natural=False):
+    return _cfg(variant_id=key, variant_label=label, experiment=mode, diversify=True,
+                spread_width=2, max_trade_risk_pct=2, max_book_risk_pct=10,
+                allowed_strategies=strategies, natural_fill=natural, min_safety_score=0)
+
+
+MIXED_VARIANTS = [
+    _experiment("put", "偏多 · Put 价差", "single", [PUT]),
+    _experiment("call", "偏空 · Call 价差", "single", [CALL]),
+    _experiment("iron", "中性 · 铁鹰", "single", [IRON]),
+    _experiment("blend", "三策略均衡", "blend", [PUT, CALL, IRON]),
+    _experiment("trend", "随标的趋势切换", "trend", [PUT, CALL, IRON]),
+    _experiment("blend_cost", "均衡 · 对手价", "blend", [PUT, CALL, IRON], True),
+    _experiment("trend_cost", "趋势 · 对手价", "trend", [PUT, CALL, IRON], True),
+    _experiment("reserve", "现金 · 不计息", "cash", []),
+]
+
+
 def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, Any]:
     state = load_or_init_sim_state(state_path, default_config=cfg)
     closed_real = [
@@ -127,6 +146,10 @@ def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, An
         "win_rate_pct": state.win_rate_pct,
         "max_drawdown_pct": state.max_drawdown_pct,
         "open": len(state.open_positions),
+        "holdings": [{"symbol": p.symbol, "strategy": p.strategy, "expiration": p.expiration}
+                     for p in state.open_positions],
+        "average_net": round(state.realized_pnl_cum / len(closed_real), 2) if closed_real else None,
+        "worst_trade": min((p.net_pnl_dollars for p in closed_real), default=None),
         "closed_real": len(closed_real),
         "voids": voids,
         "exit_counts": exit_counts,
@@ -146,30 +169,36 @@ def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, An
     }
 
 
-def write_shadow_leaderboard() -> dict[str, Any]:
+def _board(directory, variants, window) -> dict[str, Any]:
     # Legacy V1 is shown on its own dashboard, never ranked against fresh books.
     rows: list[dict[str, Any]] = []
-    for cfg in SHADOW_VARIANTS:
-        path = SHADOW_DIR / f"{cfg.variant_id}.json"
+    for cfg in variants:
+        path = directory / f"{cfg.variant_id}.json"
         if not path.exists():
             continue
         row = _summary_row(path, cfg)
         row["is_live_book"] = False
         rows.append(row)
 
-    eligible = (len(rows) == len(SHADOW_VARIANTS)
+    eligible = (len(rows) == len(variants)
                 and len({(r["started_at"], r["snapshot_id"], r["total_runs"]) for r in rows}) == 1)
     rows.sort(key=lambda r: (not eligible or bool(r["stale"]), -r["return_pct"]))
     for i, r in enumerate(rows, start=1):
         r["rank"] = i if eligible and not r["stale"] else None
 
     payload = {
-        "window": "v2",
+        "window": window,
         "generated_at_et": max((r["last_updated_at"] for r in rows), default=None),
         "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。"
                 if eligible else "等待同一轮完整对照数据，暂不排名。",
         "variants": rows,
     }
+    return payload
+
+
+def write_shadow_leaderboard() -> dict[str, Any]:
+    payload = _board(SHADOW_DIR, SHADOW_VARIANTS, "v2")
+    payload["mixed"] = _board(SHADOW_DIR / "mixed", MIXED_VARIANTS, "mixed")
     SHADOW_LAB_PATH.parent.mkdir(parents=True, exist_ok=True)
     SHADOW_LAB_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
@@ -187,8 +216,10 @@ def run_shadow_lab(
     SHADOW_DIR.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
 
-    for cfg in SHADOW_VARIANTS:
-        path = SHADOW_DIR / f"{cfg.variant_id}.json"
+    books = [(SHADOW_DIR, cfg) for cfg in SHADOW_VARIANTS]
+    books.extend((SHADOW_DIR / "mixed", cfg) for cfg in MIXED_VARIANTS)
+    for directory, cfg in books:
+        path = directory / f"{cfg.variant_id}.json"
         if not path.exists() and not allow_new_entries:
             continue
         state, executed, msg = run_auto_sim_cycle(

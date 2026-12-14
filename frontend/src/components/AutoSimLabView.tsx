@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type * as echarts from 'echarts';
 import {
   Activity,
@@ -87,16 +87,18 @@ function formatEtToAustralia(etStr: string): {
 
 export function AutoSimLabView({
   simState,
-  shadowLab,
+  shadowLab: originalBoard,
   isStaticMode,
   runningCycle,
   onRunCycle,
   onReset,
 }: AutoSimLabViewProps) {
+  const [mixed, setMixed] = useState(true);
+  const shadowLab = mixed ? originalBoard?.mixed : originalBoard;
   const shadowChartOption = useMemo<echarts.EChartsCoreOption>(() => {
     if (!shadowLab || shadowLab.variants.length === 0) return {};
     const rows = [...shadowLab.variants].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
-    const labels = rows.map((r) => (r.is_live_book ? 'V1' : r.variant_id));
+    const labels = rows.map((r) => shadowLab.window === 'mixed' ? r.variant_label.split(' · ')[0] + (r.variant_id.endsWith('_cost') ? ' / 对手价' : '') : (r.is_live_book ? 'V1' : r.variant_id));
     const returns = rows.map((r) => r.rank == null ? null : r.return_pct);
     const colors = rows.map((r) =>
       r.is_live_book ? '#34d399' : r.return_pct >= 0 ? '#38bdf8' : '#fb7185'
@@ -487,12 +489,29 @@ export function AutoSimLabView({
           </span>
         </div>
 
+        <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+          {[true, false].map((value) => (
+            <button key={String(value)} type="button" aria-pressed={mixed === value}
+              onClick={() => setMixed(value)}
+              className={`cursor-pointer rounded-lg px-3 py-2 text-xs font-medium ${mixed === value
+                ? 'bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/50'
+                : 'text-slate-400 hover:bg-slate-800'}`}>
+              {value ? '方向与组合 · 8 组' : '原策略与参数 · 13 组'}
+            </button>
+          ))}
+          <span className="text-[11px] text-slate-400">各面板按独立起点比较 · 同期 SPY {shadowLab?.variants[0]?.spy_return_pct?.toFixed(2) ?? '—'}%</span>
+        </div>
+        {mixed && <div className="px-4 pb-3 text-xs leading-6 text-slate-400">
+          <b className="text-slate-200">新仓风险上限</b> 单笔 2% · 合计 10% · 每个到期周最多 2 笔。均衡组优先补足较少的策略，每类最多 2 笔。
+          趋势组根据各标的 50 日和 200 日均线选方向，靠近 50 日均线时考虑铁鹰，信号不明确时空仓。
+          <br />对手价组按卖出取买价、买入取卖价独立模拟，可能选择不同合约。先观察 30 天，再比较每笔净收益、最大回撤和成交成本。
+        </div>}
         {shadowLab && shadowLab.variants.length > 0 ? (
           <div className="grid grid-cols-1 gap-0 xl:grid-cols-12">
             <div className="border-b border-slate-800 p-4 xl:col-span-4 xl:border-b-0 xl:border-r">
               <EChartBox option={shadowChartOption} height="260px" />
               <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-                起始 {shadowLab.variants[0].started_at} ET · {shadowLab.note}
+                起始 {shadowLab.variants[0].started_at} ET · 第 {shadowLab.variants[0].days_running} 天 · {shadowLab.note}
               </p>
             </div>
             <div className="overflow-x-auto xl:col-span-8">
@@ -522,6 +541,19 @@ export function AutoSimLabView({
                         </div>
                         <div className="text-[10px] text-slate-500">{row.variant_id} · 风险占初始资金 {row.risk_pct}%</div>
                         <div className="text-[10px] text-slate-400">占用 {row.utilization_pct}% · 模拟开仓 / 候选复核 {row.entries_accepted} / {row.entry_checks}</div>
+                        {mixed && <div className="mt-1 flex max-w-64 flex-wrap gap-1">
+                          {row.holdings?.map(h => (
+                            <span key={h.symbol} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                              {h.symbol} {h.strategy === 'iron_condor' ? '中性' : h.strategy === 'bear_call_spread' ? '偏空' : '偏多'} · {h.expiration.slice(5)}
+                            </span>
+                          ))}
+                        </div>}
+                        {mixed && row.variant_id !== 'reserve' && (
+                          <div className="mt-1 text-[10px] text-slate-400">
+                            已实现 ${row.realized_pnl.toFixed(2)} · 浮动 ${row.unrealized_pnl.toFixed(2)}
+                            {row.closed_real < 100 && ' · 样本积累中'}
+                          </div>
+                        )}
                         {!!row.stale && <span className="text-amber-300">待核 {row.stale} 笔</span>}
                       </td>
                       <td className="px-2 py-2.5 text-right text-slate-200">
@@ -547,7 +579,10 @@ export function AutoSimLabView({
                       </td>
                       <td className="px-2 py-2.5 text-[10px] text-slate-400">
                         TP{row.knobs.take_profit_pct}% · ≤{row.knobs.dte_exit_threshold}DTE · SL
-                        {row.knobs.stop_loss_mult}x · {row.knobs.risk_level}
+                        {row.knobs.stop_loss_mult}x · {mixed ? '价差 $2' : row.knobs.risk_level}
+                        {mixed && <div className="mt-1 text-slate-300">
+                          每笔净额 {row.average_net == null ? '—' : '$' + row.average_net.toFixed(2)} · 最差 {row.worst_trade == null ? '—' : '$' + row.worst_trade.toFixed(2)}
+                        </div>}
                         {row.knobs.only_uptrend ? ' · 仅上涨' : ''}
                       </td>
                     </tr>
@@ -558,7 +593,7 @@ export function AutoSimLabView({
           </div>
         ) : (
           <div className="px-4 py-8 text-center text-xs text-slate-500">
-            影子排行榜尚未生成。下次美股时段云端巡检会自动写入 13 组对照账本。
+            等待可开仓的美股盘中巡检，首次有效快照将启动 {mixed ? 8 : 13} 组同期模拟。
           </div>
         )}
       </div>

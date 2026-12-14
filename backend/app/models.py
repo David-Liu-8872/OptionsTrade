@@ -239,7 +239,11 @@ class PaperTradeRecord(BaseModel):
     notes: str = ""
 
 
+SimStrategy = Literal["bull_put_spread", "cash_secured_put", "covered_call", "bear_call_spread", "iron_condor"]
+
+
 class SimConfig(BaseModel):
+    experiment: Literal["legacy", "single", "blend", "trend", "cash"] = "legacy"
     initial_capital: float = 10000.0
     max_open_positions: int = 6
     max_collateral_per_trade: float = 2000.0
@@ -255,7 +259,7 @@ class SimConfig(BaseModel):
     natural_fill: bool = False
     # Entry knobs (V1 defaults; shadow variants override these)
     strategy_filter: StrategyFilterType = "all"
-    allowed_strategies: list[StrategyType] = Field(
+    allowed_strategies: list[SimStrategy] = Field(
         default_factory=lambda: ["bull_put_spread", "cash_secured_put"]
     )
     risk_level: RiskLevelType = "conservative"
@@ -298,7 +302,7 @@ class SimPosition(BaseModel):
     exit_reason_label: Optional[str] = None
     symbol: str
     name: str
-    strategy: StrategyType
+    strategy: SimStrategy
     strategy_label: str
     expiration: str
     dte_at_entry: int
@@ -310,9 +314,10 @@ class SimPosition(BaseModel):
     spot_at_entry: float
     current_spot: float
     breakeven_price: float
-    safety_score_at_entry: int
+    upper_breakeven_price: float | None = None
+    safety_score_at_entry: int | None
     safety_grade_at_entry: str
-    pop_at_entry: float
+    pop_at_entry: float | None
     gross_credit_dollars: float
     entry_fee_dollars: float
     entry_net_credit_dollars: float

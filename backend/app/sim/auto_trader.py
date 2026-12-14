@@ -21,6 +21,7 @@ from app.models import (
 )
 from app.providers.market_data import fetch_ticker_snapshot
 from app.sim.market import MarketRound, session_end, valid_spot
+from app.sim import mixed
 from app.sim.risk import risk_allows, utilization_limit
 from app.quant.bs_pricing import estimate_moomoo_us_option_fee
 from app.quant.strategies import build_candidates_for_ticker
@@ -236,8 +237,11 @@ def _mark_position_to_market(
     if issue:
         return unavailable(issue)
     units = 100 * pos.contracts
-    if pos.strategy == "bull_put_spread":
-        width = pos.short_strike - pos.long_strike
+    if pos.strategy in mixed.LABELS:
+        width = abs(pos.short_strike - pos.long_strike)
+        if pos.strategy == mixed.IRON and not expired:
+            if any(not 0 < sum(mids[i:i+2]) < width for i in (0, 2)):
+                return unavailable("铁鹰单侧价差倒挂或超宽")
         if not expired and not (0 < sum(mids) < width):
             return unavailable("组合倒挂或超过价差宽度")
         if not expired and sum(natural) > width + 1e-8:
@@ -245,7 +249,7 @@ def _mark_position_to_market(
     for leg, price in zip(legs, prices):
         leg.current_mark = round(price, 2)
     debit = round(sum((1 if l.action == "SELL" else -1) * l.current_mark for l in legs) * units, 2)
-    if debit < 0 or (not expired and debit == 0 and pos.strategy == "bull_put_spread"):
+    if debit < 0 or (not expired and debit == 0 and pos.strategy in mixed.LABELS):
         for l, old in zip(legs, pos.legs):
             l.current_mark = old.current_mark
         return unavailable("组合价格不可确认")
@@ -291,7 +295,7 @@ def _check_exit_signal(pos: SimPosition, cfg: SimConfig) -> tuple[str | None, st
     if pos.current_dte <= cfg.dte_exit_threshold:
         return f"DTE_{cfg.dte_exit_threshold}_EXIT", f"剩余 {pos.current_dte} 天，时间离场"
     if pos.current_close_debit_dollars >= pos.gross_credit_dollars * cfg.stop_loss_mult:
-        if pos.strategy == "bull_put_spread" and pos.current_spot >= pos.short_strike * 1.03:
+        if cfg.experiment == "legacy" and pos.strategy == "bull_put_spread" and pos.current_spot >= pos.short_strike * 1.03:
             return None, None
         return f"STOP_LOSS_{cfg.stop_loss_mult:g}X", f"买回成本达到 {cfg.stop_loss_mult:g} 倍权利金"
     if (pos.pnl_pct_of_credit >= cfg.take_profit_pct
@@ -495,6 +499,9 @@ def run_auto_sim_cycle(
             if (cfg.exclude_earnings and "ETF" not in snap["sector"]
                     and (snap.get("days_to_earnings") is None or snap["days_to_earnings"] < 0)):
                 continue
+            if cfg.experiment != "legacy":
+                all_cands.extend(mixed.candidates(snap, cfg))
+                continue
             cands = build_candidates_for_ticker(
                 snap,
                 strategy_filter=cfg.strategy_filter,
@@ -510,12 +517,14 @@ def run_auto_sim_cycle(
                 if c.strategy in allowed and c.safety.score_total >= cfg.min_safety_score:
                     all_cands.append(c)
 
-        all_cands.sort(
-            key=lambda c: (c.safety.score_total * 0.72 + min(c.return_on_risk_pct, 25.0) * 0.28),
-            reverse=True,
-        )
+        research = cfg.experiment != "legacy"
+        if research:
+            ranked = mixed.ordered(all_cands, state.open_positions, cfg.experiment)
+        else:
+            ranked = sorted(all_cands, key=lambda c: (
+                c.safety.score_total * .72 + min(c.return_on_risk_pct, 25.) * .28), reverse=True)
 
-        for cand in all_cands:
+        for cand in ranked:
             if len(state.open_positions) >= cfg.max_open_positions:
                 break
             if cand.symbol in open_symbols:
@@ -531,8 +540,14 @@ def run_auto_sim_cycle(
             natural_credit = round(100 * sum(l.bid if l.action == "SELL" else -l.ask for l in cand.legs), 2)
             if natural_credit <= 0:
                 continue
-            realistic_gross = natural_credit if cfg.natural_fill else round(cand.gross_credit_dollars - 2, 2)
+            realistic_gross = natural_credit if cfg.natural_fill else round(cand.gross_credit_dollars - (len(cand.legs) if research else 2), 2)
+            if research:
+                # A midpoint less the slippage allowance cannot be worse than crossing the book.
+                realistic_gross = max(realistic_gross, natural_credit)
             realistic_net_credit = round(realistic_gross - cand.moomoo_fee_dollars, 2)
+            if research and (cand.collateral_required > cfg.max_collateral_per_trade
+                             or realistic_net_credit < .06 * cand.collateral_required):
+                continue
             risk = round(cand.collateral_required - realistic_net_credit, 2)
             if realistic_net_credit <= 10 or risk <= 0 or not risk_allows(
                     cfg, state.open_positions, cand, risk, prelim_equity):
@@ -568,10 +583,13 @@ def run_auto_sim_cycle(
                 legs=sim_legs,
                 spot_at_entry=cand.spot_price,
                 current_spot=cand.spot_price,
-                breakeven_price=round(cand.short_strike - realistic_net_credit / 100, 2),
-                safety_score_at_entry=cand.safety.score_total,
-                safety_grade_at_entry=cand.safety.grade,
-                pop_at_entry=cand.pop_pct,
+                breakeven_price=round(cand.short_strike + (1 if cand.strategy == mixed.CALL else -1)
+                                      * realistic_net_credit / 100, 2),
+                upper_breakeven_price=(round(cand.legs[2].strike + realistic_net_credit / 100, 2)
+                                       if cand.strategy == mixed.IRON else None),
+                safety_score_at_entry=None if research else cand.safety.score_total,
+                safety_grade_at_entry="未评级" if research else cand.safety.grade,
+                pop_at_entry=None if research else cand.pop_pct,
                 gross_credit_dollars=realistic_gross,
                 entry_fee_dollars=cand.moomoo_fee_dollars,
                 entry_net_credit_dollars=realistic_net_credit,
@@ -587,11 +605,17 @@ def run_auto_sim_cycle(
             if not new_pos.marks_reliable or _entry_credit_looks_corrupt(new_pos):
                 continue
 
+            if research:
+                projected = prelim_equity + new_pos.net_pnl_dollars
+                if not risk_allows(cfg, state.open_positions, cand, risk, projected):
+                    continue
+                prelim_equity = projected
             state.entries_accepted += 1
             state.open_positions.append(new_pos)
             open_symbols.add(cand.symbol)
             current_collateral += cand.collateral_required
 
+            strikes = " / ".join(f"{l.action} {l.strike:g}{l.option_type[0]}" for l in cand.legs)
             cycle_events.append(
                 SimActivityEvent(
                     timestamp=now_s,
@@ -599,8 +623,7 @@ def run_auto_sim_cycle(
                     symbol=cand.symbol,
                     summary=(
                         f"自动建仓 {cand.strategy_label} ({cand.expiration}, {cand.dte}DTE) · "
-                        f"行权 ${cand.short_strike:g}{f'/${cand.long_strike:g}' if cand.long_strike else ''}P · "
-                        f"安全评级 {cand.safety.grade}({cand.safety.score_total}分, POP {cand.pop_pct}%) · "
+                        f"{strikes} · "
                         f"净收权利金 +${realistic_net_credit:.2f} (担保 ${cand.collateral_required:,.0f})"
                     ),
                 )

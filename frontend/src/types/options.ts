@@ -238,6 +238,10 @@ export interface ShadowVariantKnobs {
 }
 
 export interface ShadowVariantRow {
+  holdings?: {symbol: string; strategy: string; expiration: string}[];
+  average_net?: number | null;
+  worst_trade?: number | null;
+  spy_return_pct?: number;
   variant_id: string;
   variant_label: string;
   equity: number;
@@ -267,6 +271,7 @@ export interface ShadowVariantRow {
 }
 
 export interface ShadowLabBoard {
+  mixed?: ShadowLabBoard;
   window?: string;
   generated_at_et: string | null;
   note: string;
