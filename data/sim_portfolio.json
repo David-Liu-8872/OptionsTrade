@@ -1,10 +1,10 @@
 {
   "started_at": "2026-11-24 11:23:37",
-  "last_updated_at": "2026-12-14 12:07:40",
+  "last_updated_at": "2026-12-14 12:37:42",
   "days_running": 21,
-  "total_runs": 163,
+  "total_runs": 164,
   "spy_entry_spot": 714.95,
-  "spy_current_spot": 703.82,
+  "spy_current_spot": 700.65,
   "config": {
     "initial_capital": 10000.0,
     "max_open_positions": 6,
@@ -42,18 +42,18 @@
       "JPM"
     ]
   },
-  "total_equity": 10059.2,
-  "total_return_dollars": 59.2,
-  "total_return_pct": 0.59,
-  "spy_return_pct": -1.56,
-  "cash_available": 7059.2,
+  "total_equity": 9976.84,
+  "total_return_dollars": -23.16,
+  "total_return_pct": -0.23,
+  "spy_return_pct": -2.0,
+  "cash_available": 6976.84,
   "collateral_locked": 3000.0,
-  "utilization_pct": 29.8,
-  "realized_pnl_cum": 118.52,
-  "unrealized_pnl": -59.32,
+  "utilization_pct": 30.1,
+  "realized_pnl_cum": 35.8,
+  "unrealized_pnl": -58.96,
   "win_count": 7,
-  "loss_count": 2,
-  "win_rate_pct": 77.8,
+  "loss_count": 3,
+  "win_rate_pct": 70.0,
   "max_drawdown_pct": 5.77,
   "open_positions": [
     {
@@ -79,7 +79,7 @@
           "option_type": "PUT",
           "strike": 230.0,
           "entry_mid": 3.38,
-          "current_mark": 3.06,
+          "current_mark": 3.27,
           "iv_at_entry": 0.371,
           "moomoo_code": "US.AMZN270115P00230000"
         },
@@ -88,13 +88,13 @@
           "option_type": "PUT",
           "strike": 225.0,
           "entry_mid": 2.63,
-          "current_mark": 2.23,
+          "current_mark": 2.4,
           "iv_at_entry": 0.3804,
           "moomoo_code": "US.AMZN270115P00225000"
         }
       ],
       "spot_at_entry": 257.63,
-      "current_spot": 253.3,
+      "current_spot": 251.12,
       "breakeven_price": 229.26,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
@@ -104,10 +104,10 @@
       "entry_net_credit_dollars": 71.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 426.36,
-      "current_close_debit_dollars": 83.0,
+      "current_close_debit_dollars": 87.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -12.72,
-      "pnl_pct_of_credit": -17.8,
+      "net_pnl_dollars": -16.72,
+      "pnl_pct_of_credit": -23.3,
       "marks_reliable": true
     },
     {
@@ -133,7 +133,7 @@
           "option_type": "PUT",
           "strike": 605.0,
           "entry_mid": 6.66,
-          "current_mark": 10.1,
+          "current_mark": 10.64,
           "iv_at_entry": 0.2926,
           "moomoo_code": "US.QQQ270115P00605000"
         },
@@ -142,13 +142,13 @@
           "option_type": "PUT",
           "strike": 600.0,
           "entry_mid": 6.08,
-          "current_mark": 9.03,
+          "current_mark": 9.5,
           "iv_at_entry": 0.299,
           "moomoo_code": "US.QQQ270115P00600000"
         }
       ],
       "spot_at_entry": 663.69,
-      "current_spot": 639.78,
+      "current_spot": 636.42,
       "breakeven_price": 604.43,
       "safety_score_at_entry": 82,
       "safety_grade_at_entry": "A",
@@ -162,60 +162,6 @@
       "exit_fee_dollars": 1.36,
       "net_pnl_dollars": -2.72,
       "pnl_pct_of_credit": -5.0,
-      "marks_reliable": true
-    },
-    {
-      "pos_id": "SIM-12021008-IWM-255",
-      "status": "OPEN",
-      "opened_at": "2026-12-02 10:07:59",
-      "closed_at": null,
-      "exit_reason": null,
-      "exit_reason_label": null,
-      "symbol": "IWM",
-      "name": "iShares 罗素2000 ETF",
-      "strategy": "bull_put_spread",
-      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
-      "expiration": "2027-01-15",
-      "dte_at_entry": 44,
-      "current_dte": 32,
-      "contracts": 1,
-      "short_strike": 255.0,
-      "long_strike": 250.0,
-      "legs": [
-        {
-          "action": "SELL",
-          "option_type": "PUT",
-          "strike": 255.0,
-          "entry_mid": 1.83,
-          "current_mark": 4.08,
-          "iv_at_entry": 0.237,
-          "moomoo_code": "US.IWM270115P00255000"
-        },
-        {
-          "action": "BUY",
-          "option_type": "PUT",
-          "strike": 250.0,
-          "entry_mid": 1.4,
-          "current_mark": 2.91,
-          "iv_at_entry": 0.2525,
-          "moomoo_code": "US.IWM270115P00250000"
-        }
-      ],
-      "spot_at_entry": 277.07,
-      "current_spot": 262.66,
-      "breakeven_price": 254.58,
-      "safety_score_at_entry": 86,
-      "safety_grade_at_entry": "A+",
-      "pop_at_entry": 85.3,
-      "gross_credit_dollars": 41.0,
-      "entry_fee_dollars": 1.36,
-      "entry_net_credit_dollars": 39.64,
-      "collateral_required": 500.0,
-      "max_loss_dollars": 458.36,
-      "current_close_debit_dollars": 41.0,
-      "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -2.72,
-      "pnl_pct_of_credit": -6.9,
       "marks_reliable": true
     },
     {
@@ -241,7 +187,7 @@
           "option_type": "PUT",
           "strike": 316.0,
           "entry_mid": 3.33,
-          "current_mark": 4.09,
+          "current_mark": 4.21,
           "iv_at_entry": 0.2855,
           "moomoo_code": "US.GLD270115P00316000"
         },
@@ -250,13 +196,13 @@
           "option_type": "PUT",
           "strike": 311.0,
           "entry_mid": 2.64,
-          "current_mark": 3.09,
+          "current_mark": 3.26,
           "iv_at_entry": 0.294,
           "moomoo_code": "US.GLD270115P00311000"
         }
       ],
       "spot_at_entry": 344.53,
-      "current_spot": 335.57,
+      "current_spot": 335.58,
       "breakeven_price": 315.32,
       "safety_score_at_entry": 75,
       "safety_grade_at_entry": "B+",
@@ -266,10 +212,10 @@
       "entry_net_credit_dollars": 65.64,
       "collateral_required": 500.0,
       "max_loss_dollars": 432.36,
-      "current_close_debit_dollars": 100.0,
+      "current_close_debit_dollars": 95.0,
       "exit_fee_dollars": 1.36,
-      "net_pnl_dollars": -35.72,
-      "pnl_pct_of_credit": -54.4,
+      "net_pnl_dollars": -30.72,
+      "pnl_pct_of_credit": -46.8,
       "marks_reliable": true
     },
     {
@@ -295,7 +241,7 @@
           "option_type": "PUT",
           "strike": 320.0,
           "entry_mid": 2.97,
-          "current_mark": 5.06,
+          "current_mark": 5.04,
           "iv_at_entry": 0.2512,
           "moomoo_code": "US.AAPL270115P00320000"
         },
@@ -304,13 +250,13 @@
           "option_type": "PUT",
           "strike": 315.0,
           "entry_mid": 2.38,
-          "current_mark": 3.91,
+          "current_mark": 3.96,
           "iv_at_entry": 0.2641,
           "moomoo_code": "US.AAPL270115P00315000"
         }
       ],
       "spot_at_entry": 345.64,
-      "current_spot": 334.24,
+      "current_spot": 332.89,
       "breakeven_price": 319.42,
       "safety_score_at_entry": 89,
       "safety_grade_at_entry": "A+",
@@ -349,7 +295,7 @@
           "option_type": "PUT",
           "strike": 405.0,
           "entry_mid": 6.22,
-          "current_mark": 7.55,
+          "current_mark": 7.9,
           "iv_at_entry": 0.3614,
           "moomoo_code": "US.MSFT270115P00405000"
         },
@@ -358,13 +304,13 @@
           "option_type": "PUT",
           "strike": 400.0,
           "entry_mid": 5.3,
-          "current_mark": 6.4,
+          "current_mark": 6.75,
           "iv_at_entry": 0.3648,
           "moomoo_code": "US.MSFT270115P00400000"
         }
       ],
       "spot_at_entry": 447.19,
-      "current_spot": 436.11,
+      "current_spot": 432.71,
       "breakeven_price": 404.09,
       "safety_score_at_entry": 88,
       "safety_grade_at_entry": "A+",
@@ -379,9 +325,117 @@
       "net_pnl_dollars": -2.72,
       "pnl_pct_of_credit": -3.1,
       "marks_reliable": true
+    },
+    {
+      "pos_id": "SIM-12141237-GOOGL-240",
+      "status": "OPEN",
+      "opened_at": "2026-12-14 12:37:42",
+      "closed_at": null,
+      "exit_reason": null,
+      "exit_reason_label": null,
+      "symbol": "GOOGL",
+      "name": "Alphabet 谷歌",
+      "strategy": "bull_put_spread",
+      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
+      "expiration": "2027-01-15",
+      "dte_at_entry": 32,
+      "current_dte": 32,
+      "contracts": 1,
+      "short_strike": 240.0,
+      "long_strike": 235.0,
+      "legs": [
+        {
+          "action": "SELL",
+          "option_type": "PUT",
+          "strike": 240.0,
+          "entry_mid": 3.12,
+          "current_mark": 3.12,
+          "iv_at_entry": 0.4253,
+          "moomoo_code": "US.GOOGL270115P00240000"
+        },
+        {
+          "action": "BUY",
+          "option_type": "PUT",
+          "strike": 235.0,
+          "entry_mid": 2.39,
+          "current_mark": 2.39,
+          "iv_at_entry": 0.4331,
+          "moomoo_code": "US.GOOGL270115P00235000"
+        }
+      ],
+      "spot_at_entry": 269.35,
+      "current_spot": 269.35,
+      "breakeven_price": 239.28,
+      "safety_score_at_entry": 78,
+      "safety_grade_at_entry": "A",
+      "pop_at_entry": 81.8,
+      "gross_credit_dollars": 71.0,
+      "entry_fee_dollars": 1.36,
+      "entry_net_credit_dollars": 69.64,
+      "collateral_required": 500.0,
+      "max_loss_dollars": 428.36,
+      "current_close_debit_dollars": 71.0,
+      "exit_fee_dollars": 1.36,
+      "net_pnl_dollars": -3.36,
+      "pnl_pct_of_credit": -4.8,
+      "marks_reliable": true
     }
   ],
   "closed_positions": [
+    {
+      "pos_id": "SIM-12021008-IWM-255",
+      "status": "CLOSED",
+      "opened_at": "2026-12-02 10:07:59",
+      "closed_at": "2026-12-14 12:37:42",
+      "exit_reason": "STOP_LOSS_2X",
+      "exit_reason_label": "触发 2.0x 权利金风控止损线",
+      "symbol": "IWM",
+      "name": "iShares 罗素2000 ETF",
+      "strategy": "bull_put_spread",
+      "strategy_label": "牛市看跌价差 (Bull Put Spread)",
+      "expiration": "2027-01-15",
+      "dte_at_entry": 44,
+      "current_dte": 32,
+      "contracts": 1,
+      "short_strike": 255.0,
+      "long_strike": 250.0,
+      "legs": [
+        {
+          "action": "SELL",
+          "option_type": "PUT",
+          "strike": 255.0,
+          "entry_mid": 1.83,
+          "current_mark": 4.31,
+          "iv_at_entry": 0.237,
+          "moomoo_code": "US.IWM270115P00255000"
+        },
+        {
+          "action": "BUY",
+          "option_type": "PUT",
+          "strike": 250.0,
+          "entry_mid": 1.4,
+          "current_mark": 3.1,
+          "iv_at_entry": 0.2525,
+          "moomoo_code": "US.IWM270115P00250000"
+        }
+      ],
+      "spot_at_entry": 277.07,
+      "current_spot": 261.58,
+      "breakeven_price": 254.58,
+      "safety_score_at_entry": 86,
+      "safety_grade_at_entry": "A+",
+      "pop_at_entry": 85.3,
+      "gross_credit_dollars": 41.0,
+      "entry_fee_dollars": 1.36,
+      "entry_net_credit_dollars": 39.64,
+      "collateral_required": 500.0,
+      "max_loss_dollars": 458.36,
+      "current_close_debit_dollars": 121.0,
+      "exit_fee_dollars": 1.36,
+      "net_pnl_dollars": -82.72,
+      "pnl_pct_of_credit": -208.7,
+      "marks_reliable": true
+    },
     {
       "pos_id": "SIM-11271007-MSFT-435",
       "status": "CLOSED",
@@ -1379,9 +1433,35 @@
       "spy_benchmark_equity": 9844.32,
       "drawdown_pct": 4.74,
       "open_positions_count": 6
+    },
+    {
+      "timestamp": "2026-12-14 12:37:42",
+      "date": "2026-12-14",
+      "total_equity": 9976.84,
+      "cash_available": 6976.84,
+      "collateral_locked": 3000.0,
+      "realized_pnl_cum": 35.8,
+      "unrealized_pnl": -58.96,
+      "spy_benchmark_equity": 9799.99,
+      "drawdown_pct": 5.52,
+      "open_positions_count": 6
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-14 12:37:42",
+      "event_type": "CLOSE",
+      "symbol": "IWM",
+      "summary": "自动平仓 牛市看跌价差 (Bull Put Spread) ($255/$250) · 触发 2.0x 权利金风控止损线 · 净盈亏 $-82.72",
+      "pnl_dollars": -82.72
+    },
+    {
+      "timestamp": "2026-12-14 12:37:42",
+      "event_type": "OPEN",
+      "symbol": "GOOGL",
+      "summary": "自动建仓 牛市看跌价差 (Bull Put Spread) (2027-01-15, 32DTE) · 行权 $240/$235P · 安全评级 A(78分, POP 81.8%) · 净收权利金 +$69.64 (担保 $500)",
+      "pnl_dollars": null
+    },
     {
       "timestamp": "2026-12-14 12:07:40",
       "event_type": "MARK",
@@ -2206,20 +2286,6 @@
       "event_type": "MARK",
       "symbol": "PORTFOLIO",
       "summary": "盘中 30 分钟实时盘口盯市：在途 6 笔，浮动盈亏 $-11.32，总净值 $10,210.36",
-      "pnl_dollars": null
-    },
-    {
-      "timestamp": "2026-12-02 10:07:59",
-      "event_type": "CLOSE",
-      "symbol": "GLD",
-      "summary": "自动平仓 牛市看跌价差 (Bull Put Spread) ($295/$290) · 达到 50.8% 止盈目标 (≥50%) · 净盈亏 $+29.28",
-      "pnl_dollars": 29.28
-    },
-    {
-      "timestamp": "2026-12-02 10:07:59",
-      "event_type": "OPEN",
-      "symbol": "IWM",
-      "summary": "自动建仓 牛市看跌价差 (Bull Put Spread) (2027-01-15, 44DTE) · 行权 $255/$250P · 安全评级 A+(86分, POP 85.3%) · 净收权利金 +$39.64 (担保 $500)",
       "pnl_dollars": null
     }
   ]
