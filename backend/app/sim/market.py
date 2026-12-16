@@ -1,7 +1,9 @@
 """One shared set of observations per run. All timestamps refer to receipt, not exchange time."""
 from __future__ import annotations
 
+import logging
 import math
+import time
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from functools import lru_cache
@@ -10,7 +12,7 @@ from zoneinfo import ZoneInfo
 import exchange_calendars as xc
 import yfinance as yf
 
-from app.providers.market_data import fetch_batch_snapshots
+from app.providers.market_data import fetch_batch_snapshots, fetch_ticker_snapshot
 
 ET = ZoneInfo("America/New_York")
 MAX_AGE_SECONDS = 300
@@ -48,6 +50,20 @@ def chain_lookup(chain):
     }
 
 
+def snapshot_issue(snap, now):
+    if not snap:
+        return "missing response"
+    if snap.get("data_source") != "yfinance_live":
+        return "unexpected provider"
+    if snap.get("spot_date") != now.date().isoformat():
+        return "spot date differs from current ET date"
+    if not valid_spot(snap.get("spot_price")):
+        return "invalid spot price"
+    if not fresh(snap.get("received_at"), now):
+        return "invalid or stale receipt time"
+    return None
+
+
 @dataclass
 class MarketRound:
     clock: datetime
@@ -56,18 +72,31 @@ class MarketRound:
     closes: dict[tuple[str, str], float | None] = field(default_factory=dict)
 
     @classmethod
-    def capture(cls, cfg):
+    def capture(cls, cfg, *, spy_retry_delays=()):
         # Always use the same provider across all experiment arms. OpenD comparison is read-only.
         rows = fetch_batch_snapshots(list(dict.fromkeys(["SPY", *cfg.watchlist])),
                                      cfg.entry_min_dte, cfg.entry_max_dte, prefer_moomoo=False)
+        # Retry only the missing benchmark, before any ledger can be changed.
+        by_symbol = {row["symbol"]: row for row in rows}
+        for delay in spy_retry_delays:
+            issue = snapshot_issue(by_symbol.get("SPY"), datetime.now(ET))
+            if not issue:
+                break
+            logging.warning("SPY: %s. Retrying in %ss", issue, delay)
+            time.sleep(delay)
+            try:
+                by_symbol["SPY"] = fetch_ticker_snapshot(
+                    "SPY", cfg.entry_min_dte, cfg.entry_max_dte,
+                    prefer_moomoo=False, bypass_cache=True)
+            except Exception as exc:
+                logging.warning("SPY retry failed (%s)", type(exc).__name__)
+        # Recheck the whole batch against the post-retry clock.
         result = cls(datetime.now(ET))
-        for snap in rows:
-            if (snap.get("data_source") != "yfinance_live"
-                    or snap.get("spot_date") != result.clock.date().isoformat()
-                    or not valid_spot(snap.get("spot_price"))
-                    or not fresh(snap.get("received_at"), result.clock)):
+        for symbol, snap in by_symbol.items():
+            issue = snapshot_issue(snap, result.clock)
+            if issue:
+                logging.warning("Rejected %s snapshot (%s)", symbol, issue)
                 continue
-            symbol = snap["symbol"]
             result.snapshots[symbol] = snap
             for chain in snap["chains"]:
                 key = (symbol, chain["expiration"])

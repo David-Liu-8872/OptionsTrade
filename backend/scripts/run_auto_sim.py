@@ -40,7 +40,7 @@ def main() -> None:
         print("=== [1/3] Checking US Market Hours & Running Paper-Trading Cycle ===")
         state = load_or_init_sim_state()
         active, closing, _ = is_us_options_market_open()
-        market = MarketRound.capture(state.config) if active else None
+        market = MarketRound.capture(state.config, spy_retry_delays=(5, 15)) if active else None
         if market and "SPY" not in market.snapshots:
             raise RuntimeError("SPY 缺少当日有效快照，暂停整轮，保留上次账本")
         state, executed, msg = run_auto_sim_cycle(

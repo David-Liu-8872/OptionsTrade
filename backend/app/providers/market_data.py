@@ -3,6 +3,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
+import logging
 import math
 import time
 from typing import Any
@@ -56,12 +57,13 @@ def fetch_ticker_snapshot(
     min_dte: int = 20,
     max_dte: int = 48,
     prefer_moomoo: bool = True,
+    *, bypass_cache: bool = False,
 ) -> dict[str, Any]:
     """Fetch underlying technicals, HV, earnings date, and live option chains."""
     clean_sym = symbol.upper().replace("US.", "").strip()
     cache_key = f"{clean_sym}:{min_dte}:{max_dte}:{prefer_moomoo and moomoo_client.is_port_open()}"
     now = time.time()
-    if cache_key in _CACHE:
+    if not bypass_cache and cache_key in _CACHE:
         ts, cached_val = _CACHE[cache_key]
         if now - ts < CACHE_TTL_SECONDS:
             return cached_val
@@ -263,8 +265,8 @@ def fetch_batch_snapshots(
         for fut in as_completed(future_map):
             try:
                 snapshots.append(fut.result())
-            except Exception:
-                pass
+            except Exception as exc:
+                logging.warning("Snapshot fetch failed for %s (%s)", future_map[fut], type(exc).__name__)
     return snapshots
 
 

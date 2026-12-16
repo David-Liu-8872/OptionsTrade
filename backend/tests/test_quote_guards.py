@@ -247,3 +247,43 @@ def test_reject_old_synthetic_and_cross_day_snapshots(monkeypatch):
     for _ in range(3):
         m.book("SPY","2027-01-15",lambda *key: loads.append(key) or {})
     assert len(loads) == 1
+
+
+def test_spy_retry_bypasses_cache_and_keeps_other_quotes(monkeypatch):
+    from app.sim import market
+    now = market.datetime.now(market.ET)
+    good = dict(symbol="SPY", data_source="yfinance_live", spot_price=700, chains=[],
+                received_at=now.isoformat(), spot_date=str(now.date()))
+    batch = [dict(good, symbol="IWM"), dict(good, spot_date="2000-01-01")]
+    monkeypatch.setattr(market, "fetch_batch_snapshots", lambda *a, **kw: batch)
+    waits = []
+    monkeypatch.setattr(market.time, "sleep", waits.append)
+    calls = []
+    def fetch(symbol, *a, **kw):
+        calls.append((symbol, kw))
+        if len(calls) == 1:
+            raise TimeoutError()
+        return good
+    monkeypatch.setattr(market, "fetch_ticker_snapshot", fetch)
+    m = market.MarketRound.capture(SimConfig(), spy_retry_delays=(5,15,30))
+    assert waits == [5,15]
+    assert calls == [("SPY", {"prefer_moomoo": False, "bypass_cache": True})]*2
+    assert set(m.snapshots) == {"SPY","IWM"}
+
+
+def test_spy_outage_still_stops_cloud_cycle(monkeypatch):
+    from app.sim import market
+    from scripts import run_auto_sim as runner
+    import pytest
+    import sys
+    monkeypatch.setattr(sys, "argv", ["run_auto_sim.py"])
+    monkeypatch.setattr(runner, "is_us_options_market_open", lambda: (True,False,"open"))
+    monkeypatch.setattr(runner, "run_auto_sim_cycle", lambda **kw: pytest.fail("unexpected ledger write"))
+    monkeypatch.setattr(runner, "run_shadow_lab", lambda **kw: pytest.fail("unexpected shadow write"))
+    monkeypatch.setattr(market, "fetch_batch_snapshots", lambda *a, **kw: [])
+    monkeypatch.setattr(market, "fetch_ticker_snapshot", lambda *a, **kw: {"data_source":"demo"})
+    waits = []
+    monkeypatch.setattr(market.time, "sleep", waits.append)
+    with pytest.raises(RuntimeError, match="SPY"):
+        runner.main()
+    assert waits == [5,15]
