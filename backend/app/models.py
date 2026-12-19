@@ -244,6 +244,7 @@ SimStrategy = Literal["bull_put_spread", "cash_secured_put", "covered_call", "be
 
 class SimConfig(BaseModel):
     guard_entries: bool = False
+    max_friction_pct: float = Field(default=20, gt=0, le=100)
     experiment: Literal["legacy", "single", "blend", "trend", "cash"] = "legacy"
     initial_capital: float = 10000.0
     max_open_positions: int = 6

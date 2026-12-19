@@ -120,11 +120,22 @@ MIXED_VARIANTS = [
 GUARD_VARIANTS = [
     original.model_copy(update={
         "variant_id": original.variant_id + ("_safe" if enabled else "_base"),
-        "variant_label": original.variant_label + (" · 过滤" if enabled else " · 对照"),
+        "variant_label": original.variant_label + (" · 20%" if enabled else " · 对照"),
         "guard_entries": enabled,
     })
     for original in MIXED_VARIANTS if original.experiment in ("blend", "trend")
     for enabled in (False, True)
+]
+
+
+# Only vary the cost ceiling, keeping the other entry guards identical.
+GUARD_VARIANTS += [
+    cfg.model_copy(update={
+        "variant_id": cfg.variant_id.removesuffix("_safe") + "_cap30",
+        "variant_label": cfg.variant_label.removesuffix("20%") + "30%",
+        "max_friction_pct": 30.,
+    })
+    for cfg in GUARD_VARIANTS if cfg.guard_entries and cfg.natural_fill
 ]
 
 
@@ -152,6 +163,7 @@ def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, An
     return {
         "stats": _diagnostic(daily_stats, state.equity_curve),
         "guarded": state.config.guard_entries,
+        "max_friction_pct": state.config.max_friction_pct if state.config.guard_entries else None,
         "cooldown_until": state.cooldown_until,
         "blocked_entries": state.blocked_entries,
         "paused_today": state.paused_today,

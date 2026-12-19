@@ -250,6 +250,7 @@ export interface DailyStats {
 export interface ShadowVariantRow {
   stats?: DailyStats;
   guarded?: boolean;
+  max_friction_pct?: number | null;
   cooldown_until?: Record<string,string>;
   blocked_entries?: Record<string,number>;
   paused_today?: boolean;

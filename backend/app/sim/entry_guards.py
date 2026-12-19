@@ -12,7 +12,7 @@ def entry_issue(pos, cfg):
             or pos.current_close_debit_dollars >= round(pos.gross_credit_dollars * cfg.stop_loss_mult, 2)):
         return "instant_stop"
     # Marked immediately on the SAME snapshot, with both fees already deducted.
-    if -pos.net_pnl_dollars > pos.gross_credit_dollars * .20 + 1e-8:
+    if -pos.net_pnl_dollars > pos.gross_credit_dollars * cfg.max_friction_pct / 100 + 1e-8:
         return "friction"
     return None
 

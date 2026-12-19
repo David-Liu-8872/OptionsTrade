@@ -105,11 +105,11 @@ def test_guarded_pair_starts_together_without_preloading(tmp_path,monkeypatch):
     assert not shadow_lab.run_shadow_lab(market=m,allow_new_entries=False)["guards"]["variants"]
     b = shadow_lab.run_shadow_lab(market=m)
     rows = b["guards"]["variants"]
-    assert len(rows) == 8 and all(r["rank"] for r in rows)
+    assert len(rows) == 10 and all(r["rank"] for r in rows)
     assert {r["snapshot_id"] for r in rows} == {CLOCK.isoformat()}
     assert all(r["open"] == 1 for r in rows if not r["guarded"])
     assert all(r["open"] == 0 and r["blocked_entries"]["friction"] for r in rows if r["guarded"])
-    assert len(b["cycle_results"]) == 29
+    assert len(b["cycle_results"]) == 31
 
 
 def test_market_calendar_cooldown_and_loss_latch():
@@ -181,3 +181,47 @@ def test_diagnostics_exclude_stale_and_nonconsecutive_days(tmp_path):
     assert parts["spot"]==parts["time"]==parts["vol"]==0
     p.legs[0].entry_bid = None
     assert attribution(p) is None
+
+
+def test_cost_pilot_only_changes_threshold_and_handles_boundary():
+    from app.sim.entry_guards import entry_issue
+    for mode in ("blend","trend"):
+        configs = {c.variant_id:c for c in shadow_lab.GUARD_VARIANTS}
+        baseline = configs[mode+"_cost_safe"]
+        pilot = configs[mode+"_cost_cap30"]
+        excluded = {"variant_label","variant_id","max_friction_pct"}
+        assert baseline.model_dump(exclude=excluded) == pilot.model_dump(exclude=excluded)
+        assert baseline.max_friction_pct == 20 and pilot.max_friction_pct == 30
+        p = SimpleNamespace(natural_credit=30,natural_debit=36.28,gross_credit_dollars=30,
+                            current_close_debit_dollars=36.28,net_pnl_dollars=-9)
+        assert entry_issue(p, baseline) == "friction"
+        assert entry_issue(p, pilot) is None
+        p.net_pnl_dollars = -9.01
+        assert entry_issue(p, pilot) == "friction"
+        p.natural_debit = 60
+        assert entry_issue(p, pilot) == "instant_stop"
+
+
+def test_replay_uses_entry_mark_and_later_floating_pnl(tmp_path):
+    from scripts.replay_costs import replay
+    cfg = next(c for c in shadow_lab.GUARD_VARIANTS if c.variant_id == "blend_cost_base")
+    m = market()
+    chain = m.snapshots["SPY"]["chains"][0]
+    chain["calls"] = []
+    for leg in chain["puts"]:
+        leg["bid"] += .01
+        leg["ask"] -= .01
+    m.quotes["SPY",EXP] = (chain_lookup(chain),CLOCK.isoformat())
+    def run():
+        return run_auto_sim_cycle(market=m,state_path=tmp_path/"cost",send_alerts=False,config_override=cfg)[0]
+    first = run()
+    assert len(first.open_positions) == 1
+    m.clock = CLOCK.replace(minute=30)
+    m.quotes["SPY",EXP][0]["PUT",94] = (1.09,1.11,0)
+    second = run()
+    states = [first,second]
+    assert replay(states,20)["entries"] == 0
+    kept = replay(states,30)
+    assert kept["entries"] == 1 and kept["closed"] == 0
+    assert kept["floating"] == second.open_positions[0].net_pnl_dollars
+    assert kept["max_dd_pct"] == pytest.approx(round(-kept["floating"]/100,3))

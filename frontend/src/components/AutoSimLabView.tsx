@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { ShadowLabBoard, SimPortfolioState } from '../types/options';
+import { CostReplay } from './CostReplay';
 import { EChartBox } from './EChartBox';
 
 interface AutoSimLabViewProps {
@@ -100,7 +101,7 @@ export function AutoSimLabView({
     if (!shadowLab || shadowLab.variants.length === 0) return {};
     const rows = [...shadowLab.variants].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
     const labels = rows.map(r => shadowLab.window === 'guards'
-      ? (r.variant_id.startsWith('blend') ? '均' : '趋') + (r.variant_id.includes('_cost') ? '对手' : '常规') + (r.guarded ? '过滤' : '对照')
+      ? (r.variant_id.startsWith('blend') ? '均' : '趋') + (r.variant_id.includes('_cost') ? '对手' : '常规') + (r.guarded ? (r.max_friction_pct ?? 20) + '%' : '对照')
       : shadowLab.window === 'mixed' ? r.variant_label.split(' · ')[0] + (r.variant_id.endsWith('_cost') ? ' / 对手价' : '') : r.variant_id);
     const returns = rows.map((r) => r.rank == null ? null : r.return_pct);
     const colors = rows.map((r) =>
@@ -541,13 +542,13 @@ export function AutoSimLabView({
               className={`cursor-pointer rounded-lg px-3 py-2 text-xs font-medium ${panel === value
                 ? 'bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/50'
                 : 'text-slate-400 hover:bg-slate-800'}`}>
-              {value === 'guards' ? '开仓风控 · 4 对' : value === 'mixed' ? '方向与组合 · 8 组' : '原策略与参数 · 13 组'}
+              {value === 'guards' ? '开仓风控 · 10 组' : value === 'mixed' ? '方向与组合 · 8 组' : '原策略与参数 · 13 组'}
             </button>
           ))}
           <span className="text-[11px] text-slate-400">各面板按独立起点比较 · 同期 SPY {shadowLab?.variants[0]?.spy_return_pct?.toFixed(2) ?? '—'}%</span>
         </div>
         {panel === 'guards' && <div className="mx-4 mb-2 rounded-lg border border-violet-400/20 bg-violet-500/5 p-3 text-xs leading-5 text-violet-100">
-          每对共用起点和报价。过滤组排除按对手价立即触发止损或往返成本超过毛权利金 20% 的候选。止损后暂停该标的 2 个完整交易日，连续止损暂停 5 个。日亏 2% 暂停新仓。
+          各组共用起点和报价。过滤组排除按对手价立即触发止损或往返成本超限的候选，默认上限为毛权利金的 20%，对手价另测 30%。止损后暂停该标的 2 个完整交易日，连续止损暂停 5 个。日亏 2% 暂停新仓。
           拦截按候选检查次数累计，可能重复。空仓不代表盈利。
         </div>}
         {mixed && <div className="px-4 pb-3 text-xs leading-6 text-slate-400">
@@ -559,16 +560,19 @@ export function AutoSimLabView({
           {(['blend','blend_cost','trend','trend_cost'] as const).map(key => {
             const base = shadowLab?.variants.find(r => r.variant_id === key + '_base');
             const safe = shadowLab?.variants.find(r => r.variant_id === key + '_safe');
+            const alt = shadowLab?.variants.find(r => r.variant_id === key + '_cap30');
             const gap = safe?.rank && base?.rank ? safe.return_pct - base.return_pct : null;
             return <div key={key} className="rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-xs">
               <div className="text-slate-300">{key.startsWith('blend') ? '均衡' : '趋势'} · {key.endsWith('cost') ? '对手价' : '常规成交'}</div>
               <div className="my-1 text-sm font-semibold tabular-nums text-violet-200">
-                {gap == null ? '等待同步报价' : `过滤 − 对照 ${gap >= 0 ? '+' : ''}${gap.toFixed(2)} 个百分点`}
+                {gap == null ? '等待同步报价' : `20% − 对照 ${gap >= 0 ? '+' : ''}${gap.toFixed(2)} 个百分点`}
               </div>
-              <div className="text-slate-400">累计开仓 · 过滤 {safe?.entries_accepted ?? '—'} / 对照 {base?.entries_accepted ?? '—'}</div>
+              <div className="text-slate-400">累计开仓 · 20% {safe?.entries_accepted ?? '—'} / 对照 {base?.entries_accepted ?? '—'}</div>
+              {alt && <div className="mt-1 text-sky-300">30% · 开仓 {alt.entries_accepted} 笔 · {alt.rank && safe?.rank ? '较 20% 差值 ' + (alt.return_pct-safe.return_pct).toFixed(2) + ' 个百分点' : '待核'}</div>}
             </div>;
           })}
         </div>}
+        {panel === 'guards' && <CostReplay />}
         {shadowLab && shadowLab.variants.length > 0 ? (
           <div className="grid grid-cols-1 gap-0 xl:grid-cols-12">
             <div className="border-b border-slate-800 p-4 xl:col-span-4 xl:border-b-0 xl:border-r">
@@ -662,7 +666,7 @@ export function AutoSimLabView({
           </div>
         ) : (
           <div className="px-4 py-8 text-center text-xs text-slate-500">
-            等待可开仓的美股盘中巡检，首次有效快照将启动 {mixed ? 8 : 13} 组同期模拟。
+            等待可开仓的美股盘中巡检，首次有效快照将启动 {panel === 'guards' ? 10 : mixed ? 8 : 13} 组同期模拟。
           </div>
         )}
       </div>
