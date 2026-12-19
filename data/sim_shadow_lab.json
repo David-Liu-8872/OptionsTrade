@@ -4,6 +4,19 @@
   "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。",
   "variants": [
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.502,
+        "beta": 0.544,
+        "alpha": 0.0811,
+        "corr": 0.938,
+        "sharpe": 0.618
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "control",
       "variant_label": "同期 V1 对照",
       "equity": 10220.08,
@@ -79,6 +92,19 @@
       "rank": 1
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.502,
+        "beta": 0.544,
+        "alpha": 0.0811,
+        "corr": 0.938,
+        "sharpe": 0.618
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "dte14",
       "variant_label": "14DTE 离场",
       "equity": 10220.08,
@@ -154,6 +180,19 @@
       "rank": 2
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.502,
+        "beta": 0.544,
+        "alpha": 0.0811,
+        "corr": 0.938,
+        "sharpe": 0.618
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "wide_stop",
       "variant_label": "止损2.5x · 止盈50%",
       "equity": 10220.08,
@@ -229,6 +268,19 @@
       "rank": 3
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.907,
+        "beta": 0.618,
+        "alpha": 0.0642,
+        "corr": 0.933,
+        "sharpe": 0.592
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "balanced_delta",
       "variant_label": "平衡Delta · 止盈50%",
       "equity": 10214.8,
@@ -304,6 +356,19 @@
       "rank": 4
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.502,
+        "beta": 0.551,
+        "alpha": 0.0482,
+        "corr": 0.95,
+        "sharpe": 0.594
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "tp60",
       "variant_label": "止盈60%",
       "equity": 10209.8,
@@ -379,6 +444,19 @@
       "rank": 5
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.502,
+        "beta": 0.548,
+        "alpha": 0.0497,
+        "corr": 0.949,
+        "sharpe": 0.595
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "tp40",
       "variant_label": "止盈40% · 同V1其余",
       "equity": 10209.08,
@@ -454,6 +532,19 @@
       "rank": 6
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.472,
+        "beta": 0.353,
+        "alpha": 0.0052,
+        "corr": 0.977,
+        "sharpe": 0.573
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "etf_bullput",
       "variant_label": "仅ETF · 只做牛市Put价差",
       "equity": 10113.52,
@@ -520,6 +611,19 @@
       "rank": 7
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.588,
+        "beta": 0.611,
+        "alpha": -0.1259,
+        "corr": 0.95,
+        "sharpe": 0.444
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "natural",
       "variant_label": "对手价成交压力测试",
       "equity": 10072.8,
@@ -595,6 +699,19 @@
       "rank": 8
     },
     {
+      "stats": {
+        "n": 2,
+        "down_days": 1,
+        "down_avg": -0.546,
+        "beta": null,
+        "alpha": null,
+        "corr": null,
+        "sharpe": null
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "diversified",
       "variant_label": "分桶 · 到期周限额",
       "equity": 10067.08,
@@ -667,6 +784,19 @@
       "rank": 9
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.18,
+        "beta": 0.144,
+        "alpha": -0.0461,
+        "corr": 0.613,
+        "sharpe": 0.249
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "strict_trend",
       "variant_label": "仅上涨趋势",
       "equity": 10025.96,
@@ -733,6 +863,19 @@
       "rank": 10
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": 0.0,
+        "beta": 0.0,
+        "alpha": 0.0,
+        "corr": null,
+        "sharpe": null
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "regime",
       "variant_label": "SPY 均线 · 动态仓位",
       "equity": 10000.0,
@@ -775,6 +918,19 @@
       "rank": 11
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": 0.0,
+        "beta": 0.0,
+        "alpha": 0.0,
+        "corr": null,
+        "sharpe": null
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "cash",
       "variant_label": "现金对照 · 不计息",
       "equity": 10000.0,
@@ -817,6 +973,19 @@
       "rank": 12
     },
     {
+      "stats": {
+        "n": 4,
+        "down_days": 1,
+        "down_avg": -0.02,
+        "beta": -0.005,
+        "alpha": -0.0147,
+        "corr": -0.18,
+        "sharpe": -0.373
+      },
+      "guarded": false,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
       "variant_id": "risk_cap",
       "variant_label": "单笔2% · 合计10%",
       "equity": 9976.68,
@@ -889,6 +1058,19 @@
     "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。",
     "variants": [
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.0,
+          "beta": 0.0,
+          "alpha": 0.0,
+          "corr": null,
+          "sharpe": null
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "reserve",
         "variant_label": "现金 · 不计息",
         "equity": 10000.0,
@@ -931,6 +1113,19 @@
         "rank": 1
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.05,
+          "beta": -0.005,
+          "alpha": -0.0446,
+          "corr": -0.083,
+          "sharpe": -0.458
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "put",
         "variant_label": "偏多 · Put 价差",
         "equity": 9960.96,
@@ -998,6 +1193,19 @@
         "rank": 2
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.01,
+          "beta": -0.079,
+          "alpha": 0.0012,
+          "corr": -0.789,
+          "sharpe": -0.45
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "iron",
         "variant_label": "中性 · 铁鹰",
         "equity": 9945.68,
@@ -1056,6 +1264,19 @@
         "rank": 3
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.24,
+          "beta": -0.248,
+          "alpha": 0.1379,
+          "corr": -0.876,
+          "sharpe": -0.243
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "call",
         "variant_label": "偏空 · Call 价差",
         "equity": 9932.68,
@@ -1122,6 +1343,19 @@
         "rank": 4
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.281,
+          "beta": -0.201,
+          "alpha": 0.004,
+          "corr": -0.983,
+          "sharpe": -0.558
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "blend",
         "variant_label": "三策略均衡",
         "equity": 9885.24,
@@ -1188,6 +1422,19 @@
         "rank": 5
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.133,
+          "beta": -0.198,
+          "alpha": -0.0634,
+          "corr": -0.967,
+          "sharpe": -0.726
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "trend",
         "variant_label": "随标的趋势切换",
         "equity": 9885.24,
@@ -1253,6 +1500,19 @@
         "rank": 6
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": 0.013,
+          "beta": -0.248,
+          "alpha": -0.5664,
+          "corr": -0.798,
+          "sharpe": -1.445
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "trend_cost",
         "variant_label": "趋势 · 对手价",
         "equity": 9664.2,
@@ -1318,6 +1578,19 @@
         "rank": 7
       },
       {
+        "stats": {
+          "n": 4,
+          "down_days": 1,
+          "down_avg": -1.817,
+          "beta": 0.044,
+          "alpha": -1.5039,
+          "corr": 0.121,
+          "sharpe": -2.169
+        },
+        "guarded": false,
+        "cooldown_until": {},
+        "blocked_entries": {},
+        "paused_today": false,
         "variant_id": "blend_cost",
         "variant_label": "均衡 · 对手价",
         "equity": 9371.16,
@@ -1381,6 +1654,219 @@
         },
         "is_live_book": false,
         "rank": 8
+      }
+    ]
+  },
+  "guards": {
+    "window": "guards",
+    "generated_at_et": null,
+    "note": "等待同一轮完整对照数据，暂不排名。",
+    "variants": []
+  },
+  "diagnostics": {
+    "asof": "2026-12-18 16:07:46",
+    "stats": {
+      "n": 17,
+      "down_days": 7,
+      "down_avg": -0.875,
+      "beta": 0.791,
+      "alpha": -0.0028,
+      "corr": 0.931,
+      "sharpe": 0.05
+    },
+    "positions": [
+      {
+        "id": "SIM-12030937-GLD-316",
+        "symbol": "GLD",
+        "opened": "2026-12-03 09:37:41",
+        "status": "OPEN",
+        "pnl": -16.72,
+        "parts": null
+      },
+      {
+        "id": "SIM-12041537-MSFT-405",
+        "symbol": "MSFT",
+        "opened": "2026-12-04 15:37:47",
+        "status": "OPEN",
+        "pnl": 33.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-261218100747-AAPL-305",
+        "symbol": "AAPL",
+        "opened": "2026-12-18 10:07:47",
+        "status": "OPEN",
+        "pnl": 18.28,
+        "parts": {
+          "spot": 17.8,
+          "time": 0.35,
+          "vol": 8.85,
+          "cost": -8.72
+        }
+      },
+      {
+        "id": "SIM-261218103745-SPY-680",
+        "symbol": "SPY",
+        "opened": "2026-12-18 10:37:45",
+        "status": "OPEN",
+        "pnl": 5.28,
+        "parts": {
+          "spot": 9.39,
+          "time": 0.17,
+          "vol": 3.95,
+          "cost": -8.23
+        }
+      },
+      {
+        "id": "SIM-261218103745-IWM-249",
+        "symbol": "IWM",
+        "opened": "2026-12-18 10:37:45",
+        "status": "OPEN",
+        "pnl": 0.28,
+        "parts": {
+          "spot": 0.21,
+          "time": 0.13,
+          "vol": 5.66,
+          "cost": -5.72
+        }
+      },
+      {
+        "id": "SIM-261218150758-AMZN-245",
+        "symbol": "AMZN",
+        "opened": "2026-12-18 15:07:58",
+        "status": "OPEN",
+        "pnl": -16.72,
+        "parts": {
+          "spot": -6.55,
+          "time": 0.06,
+          "vol": -3.01,
+          "cost": -7.22
+        }
+      },
+      {
+        "id": "SIM-12011007-QQQ-605",
+        "symbol": "QQQ",
+        "opened": "2026-12-01 10:07:40",
+        "status": "CLOSED",
+        "pnl": 29.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-12141237-GOOGL-240",
+        "symbol": "GOOGL",
+        "opened": "2026-12-14 12:37:42",
+        "status": "CLOSED",
+        "pnl": 38.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-12011007-AMZN-230",
+        "symbol": "AMZN",
+        "opened": "2026-12-01 10:07:40",
+        "status": "CLOSED",
+        "pnl": 36.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-261215103740-SPY-640",
+        "symbol": "SPY",
+        "opened": "2026-12-15 10:37:40",
+        "status": "CLOSED",
+        "pnl": 27.28,
+        "parts": {
+          "spot": 26.91,
+          "time": 1.64,
+          "vol": 4.45,
+          "cost": -5.72
+        }
+      },
+      {
+        "id": "SIM-12031137-AAPL-320",
+        "symbol": "AAPL",
+        "opened": "2026-12-03 11:37:40",
+        "status": "CLOSED",
+        "pnl": -79.72,
+        "parts": null
+      },
+      {
+        "id": "SIM-12021008-IWM-255",
+        "symbol": "IWM",
+        "opened": "2026-12-02 10:07:59",
+        "status": "CLOSED",
+        "pnl": -82.72,
+        "parts": null
+      },
+      {
+        "id": "SIM-11271007-MSFT-435",
+        "symbol": "MSFT",
+        "opened": "2026-11-27 10:07:39",
+        "status": "CLOSED",
+        "pnl": -115.72,
+        "parts": null
+      },
+      {
+        "id": "SIM-11300937-SPY-687",
+        "symbol": "SPY",
+        "opened": "2026-11-30 09:37:37",
+        "status": "CLOSED",
+        "pnl": 33.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-11301037-AAPL-330",
+        "symbol": "AAPL",
+        "opened": "2026-11-30 10:37:40",
+        "status": "CLOSED",
+        "pnl": -20.72,
+        "parts": null
+      },
+      {
+        "id": "SIM-11250323-GLD-295",
+        "symbol": "GLD",
+        "opened": "2026-11-24 11:23:37",
+        "status": "CLOSED",
+        "pnl": 29.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-11271037-QQQ-580",
+        "symbol": "QQQ",
+        "opened": "2026-11-27 10:37:38",
+        "status": "CLOSED",
+        "pnl": 31.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-11250323-IWM-243",
+        "symbol": "IWM",
+        "opened": "2026-11-24 11:23:37",
+        "status": "CLOSED",
+        "pnl": 30.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-11250323-AAPL-325",
+        "symbol": "AAPL",
+        "opened": "2026-11-24 11:23:37",
+        "status": "CLOSED",
+        "pnl": 44.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-11250323-AMZN-225",
+        "symbol": "AMZN",
+        "opened": "2026-11-24 11:23:37",
+        "status": "CLOSED",
+        "pnl": 47.28,
+        "parts": null
+      },
+      {
+        "id": "SIM-11250323-QQQ-565",
+        "symbol": "QQQ",
+        "opened": "2026-11-24 11:23:37",
+        "status": "CLOSED",
+        "pnl": 39.28,
+        "parts": null
       }
     ]
   },

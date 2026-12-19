@@ -21,7 +21,7 @@ from app.models import (
 )
 from app.providers.market_data import fetch_ticker_snapshot
 from app.sim.market import MarketRound, session_end, valid_spot
-from app.sim import mixed
+from app.sim import mixed, entry_guards
 from app.sim.risk import risk_allows, utilization_limit
 from app.quant.bs_pricing import estimate_moomoo_us_option_fee
 from app.quant.strategies import build_candidates_for_ticker
@@ -486,6 +486,11 @@ def run_auto_sim_cycle(
     prelim_equity = cfg.initial_capital + state.realized_pnl_cum + sum(p.net_pnl_dollars for p in state.open_positions)
     max_allowed_collateral = prelim_equity * utilization_limit(cfg, spy) / 100
 
+    if cfg.guard_entries:
+        state.cooldown_until = entry_guards.cooldowns(valid, clock.date())
+        if entry_guards.day_gate(state, today_s, prelim_equity):
+            allow_new_entries = False
+
     if (allow_new_entries and len(state.open_positions) < cfg.max_open_positions
             and all(p.marks_reliable for p in still_open)):
         closed_now = {e.symbol for e in cycle_events if e.event_type == "CLOSE"}
@@ -533,6 +538,9 @@ def run_auto_sim_cycle(
                 continue
 
             state.entry_checks += 1
+            if cfg.guard_entries and cand.symbol in state.cooldown_until:
+                state.blocked_entries["cooldown"] = state.blocked_entries.get("cooldown", 0) + 1
+                continue
             key = (cand.symbol, cand.expiration)
             quotes, received = market.quotes.get(key, ({}, None))
             if not quotes or any((l.option_type, l.strike) not in quotes for l in cand.legs):
@@ -605,6 +613,13 @@ def run_auto_sim_cycle(
             if not new_pos.marks_reliable or _entry_credit_looks_corrupt(new_pos):
                 continue
 
+            if cfg.guard_entries:
+                issue = entry_guards.entry_issue(new_pos, cfg)
+                if issue is None and prelim_equity + new_pos.net_pnl_dollars <= round(state.day_base * .98, 2):
+                    issue = "day_limit"
+                if issue:
+                    state.blocked_entries[issue] = state.blocked_entries.get(issue, 0) + 1
+                    continue
             if research:
                 projected = prelim_equity + new_pos.net_pnl_dollars
                 if not risk_allows(cfg, state.open_positions, cand, risk, projected):

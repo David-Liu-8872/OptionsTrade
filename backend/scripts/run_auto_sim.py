@@ -35,7 +35,7 @@ def main() -> None:
     if args.skip_sim:
         state = load_or_init_sim_state()
         print("Skipped trading cycle (--skip-sim); loaded existing portfolio state.")
-        shadow_board = write_shadow_leaderboard()
+        shadow_board = write_shadow_leaderboard(state)
     else:
         print("=== [1/3] Checking US Market Hours & Running Paper-Trading Cycle ===")
         state = load_or_init_sim_state()
@@ -61,9 +61,9 @@ def main() -> None:
             _, closing, _ = is_us_options_market_open(market.clock)
             shadow_board = run_shadow_lab(
                 allow_new_entries=not args.mark_only and not closing,
-                market=market,
+                market=market, portfolio=state,
             )
-            for row in shadow_board.get("variants", []):
+            for row in (shadow_board["variants"] + shadow_board["mixed"]["variants"] + shadow_board["guards"]["variants"]):
                 tag = "V1" if row.get("is_live_book") else row["variant_id"]
                 print(
                     f"  #{row.get('rank', '-')} {tag}: "
@@ -81,7 +81,7 @@ def main() -> None:
             encoding="utf-8",
         )
         if shadow_board is None:
-            shadow_board = write_shadow_leaderboard()
+            shadow_board = write_shadow_leaderboard(state)
         (public_data_dir / "sim_shadow_lab.json").write_text(
             json.dumps(shadow_board, ensure_ascii=False, indent=2),
             encoding="utf-8",

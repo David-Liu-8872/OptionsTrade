@@ -243,6 +243,7 @@ SimStrategy = Literal["bull_put_spread", "cash_secured_put", "covered_call", "be
 
 
 class SimConfig(BaseModel):
+    guard_entries: bool = False
     experiment: Literal["legacy", "single", "blend", "trend", "cash"] = "legacy"
     initial_capital: float = 10000.0
     max_open_positions: int = 6
@@ -364,6 +365,11 @@ class SimActivityEvent(BaseModel):
 
 
 class SimPortfolioState(BaseModel):
+    risk_session: str | None = None
+    day_base: float = 0
+    paused_today: bool = False
+    cooldown_until: dict[str, str] = Field(default_factory=dict)
+    blocked_entries: dict[str, int] = Field(default_factory=dict)
     peak_equity: float | None = None
     snapshot_id: str | None = None
     entry_checks: int = 0

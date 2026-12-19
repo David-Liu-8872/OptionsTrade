@@ -237,7 +237,22 @@ export interface ShadowVariantKnobs {
   watchlist_size: number;
 }
 
+export interface DailyStats {
+  n: number;
+  beta: number | null;
+  alpha: number | null;
+  corr: number | null;
+  sharpe: number | null;
+  down_days: number;
+  down_avg: number | null;
+}
+
 export interface ShadowVariantRow {
+  stats?: DailyStats;
+  guarded?: boolean;
+  cooldown_until?: Record<string,string>;
+  blocked_entries?: Record<string,number>;
+  paused_today?: boolean;
   holdings?: {symbol: string; strategy: string; expiration: string}[];
   average_net?: number | null;
   worst_trade?: number | null;
@@ -272,6 +287,13 @@ export interface ShadowVariantRow {
 
 export interface ShadowLabBoard {
   mixed?: ShadowLabBoard;
+  guards?: ShadowLabBoard;
+  diagnostics?: {
+    asof: string;
+    stats: DailyStats;
+    positions: {id: string; symbol: string; opened: string; status: string; pnl: number;
+      parts: {spot:number;time:number;vol:number;cost:number} | null}[];
+  };
   window?: string;
   generated_at_et: string | null;
   note: string;

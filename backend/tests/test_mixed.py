@@ -95,3 +95,89 @@ def test_independent_rank_windows(tmp_path,monkeypatch):
     board = shadow_lab.write_shadow_leaderboard()
     assert all(r["rank"] for r in board["variants"])
     assert all(r["rank"] is None for r in board["mixed"]["variants"])
+
+
+def test_guarded_pair_starts_together_without_preloading(tmp_path,monkeypatch):
+    monkeypatch.setattr(shadow_lab,"SHADOW_DIR",tmp_path/"books")
+    monkeypatch.setattr(shadow_lab,"SHADOW_LAB_PATH",tmp_path/"board.json")
+    m = market()
+    monkeypatch.setattr("app.sim.auto_trader.build_candidates_for_ticker",lambda *args,**kwargs: [])
+    assert not shadow_lab.run_shadow_lab(market=m,allow_new_entries=False)["guards"]["variants"]
+    b = shadow_lab.run_shadow_lab(market=m)
+    rows = b["guards"]["variants"]
+    assert len(rows) == 8 and all(r["rank"] for r in rows)
+    assert {r["snapshot_id"] for r in rows} == {CLOCK.isoformat()}
+    assert all(r["open"] == 1 for r in rows if not r["guarded"])
+    assert all(r["open"] == 0 and r["blocked_entries"]["friction"] for r in rows if r["guarded"])
+    assert len(b["cycle_results"]) == 29
+
+
+def test_market_calendar_cooldown_and_loss_latch():
+    from datetime import date
+    from app.sim.entry_guards import cooldowns,day_gate
+    def closed(day,code="STOP_LOSS_2X"):
+        return SimpleNamespace(symbol="GLD",closed_at=day+" 12:00:00",exit_reason=code)
+    history = [closed("2026-12-24"),closed("2026-12-18","TAKE_PROFIT_50")]
+    assert cooldowns(history,date(2026,12,29)) == {"GLD":"2026-12-30"}
+    assert not cooldowns(history,date(2026,12,30))
+    history[1] = closed("2026-12-18")
+    assert cooldowns(history,date(2026,12,30)) == {"GLD":"2027-01-05"}
+    state = SimpleNamespace(risk_session=None,total_equity=10000.)
+    assert not day_gate(state,"2026-12-24",9800.01)
+    assert day_gate(state,"2026-12-24",9800)
+    assert day_gate(state,"2026-12-24",9990)
+    state.total_equity = 9990
+    assert not day_gate(state,"2026-12-28",9990)
+
+
+def test_friction_threshold_and_immediate_stop():
+    from app.sim.entry_guards import entry_issue
+    cfg = shadow_lab.GUARD_VARIANTS[1]
+    pos = SimpleNamespace(natural_credit=19,natural_debit=38,gross_credit_dollars=30,
+                          current_close_debit_dollars=31,net_pnl_dollars=-6)
+    assert entry_issue(pos,cfg) == "instant_stop"
+    pos.natural_debit = 37.99
+    assert entry_issue(pos,cfg) is None
+    pos.net_pnl_dollars = -6.01
+    assert entry_issue(pos,cfg) == "friction"
+
+
+def test_guarded_trade_and_exit_during_pause(tmp_path):
+    from app.sim.auto_trader import save_sim_state
+    cfg = next(c for c in shadow_lab.GUARD_VARIANTS if c.variant_id=="blend_cost_safe")
+    m = market()
+    chain = m.snapshots["SPY"]["chains"][0]
+    for leg in chain["puts"]+chain["calls"]:
+        leg["bid"] = leg["ask"] = round((leg["bid"]+leg["ask"])/2,2)
+    m.quotes["SPY",EXP] = (chain_lookup(chain),CLOCK.isoformat())
+    path = tmp_path/"test.json"
+    def run():
+        return run_auto_sim_cycle(market=m,state_path=path,send_alerts=False,config_override=cfg)[0]
+    s = run()
+    assert len(s.open_positions)==1
+    s.paused_today = True
+    save_sim_state(s,path)
+    m.clock = CLOCK.replace(minute=30)
+    m.quotes["SPY",EXP][0]["PUT",94] = (1.5,1.5,0)
+    s = run()
+    assert not s.open_positions and s.closed_positions[0].exit_reason=="STOP_LOSS_2X"
+    assert s.cooldown_until == {"SPY":"2026-12-17"}
+
+
+def test_diagnostics_exclude_stale_and_nonconsecutive_days(tmp_path):
+    from app.sim.diagnostics import daily_stats,attribution
+    def pt(day,v,quality="snapshot",hour=16):
+        d = f"2026-12-{day}"
+        return SimpleNamespace(date=d,timestamp=f"{d} {hour}:07:00",quality=quality,
+                               total_equity=v,spy_benchmark_equity=v)
+    pts = [pt(10,100),pt(11,105),pt(14,103),pt(15,106),pt(16,101,"stale"),
+           pt(17,110),pt(18,115,hour=12)]
+    stats = daily_stats(pts)
+    assert stats["n"]==3 and stats["beta"]==1 and stats["alpha"]==0
+    assert stats["corr"]==1 and stats["down_days"]==1
+    p = open_book(tmp_path,"iron")
+    parts = attribution(p)
+    assert sum(parts.values()) == pytest.approx(p.net_pnl_dollars)
+    assert parts["spot"]==parts["time"]==parts["vol"]==0
+    p.legs[0].entry_bid = None
+    assert attribution(p) is None

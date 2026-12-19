@@ -5,10 +5,12 @@ Never touches data/sim_portfolio.json; no Bark/webhook alerts.
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
 from app.models import SimConfig
+from app.sim.diagnostics import report, daily_stats
 from app.sim.mixed import PUT, CALL, IRON
 from app.sim.market import MarketRound
 from app.sim.auto_trader import (
@@ -114,6 +116,27 @@ MIXED_VARIANTS = [
 ]
 
 
+# Fresh controls are essential: the original mixed books already carry positions.
+GUARD_VARIANTS = [
+    original.model_copy(update={
+        "variant_id": original.variant_id + ("_safe" if enabled else "_base"),
+        "variant_label": original.variant_label + (" · 过滤" if enabled else " · 对照"),
+        "guard_entries": enabled,
+    })
+    for original in MIXED_VARIANTS if original.experiment in ("blend", "trend")
+    for enabled in (False, True)
+]
+
+
+def _diagnostic(fn, source):
+    # Optional analysis must not prevent the execution ledger from being published.
+    try:
+        return fn(source)
+    except (ValueError, TypeError, ArithmeticError, IndexError, KeyError) as exc:
+        logging.warning("Omitting %s (%s)", fn.__name__, type(exc).__name__)
+        return None
+
+
 def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, Any]:
     state = load_or_init_sim_state(state_path, default_config=cfg)
     closed_real = [
@@ -127,6 +150,11 @@ def _summary_row(state_path: Path, cfg: SimConfig | None = None) -> dict[str, An
     label = state.config.variant_label
     vid = state.config.variant_id
     return {
+        "stats": _diagnostic(daily_stats, state.equity_curve),
+        "guarded": state.config.guard_entries,
+        "cooldown_until": state.cooldown_until,
+        "blocked_entries": state.blocked_entries,
+        "paused_today": state.paused_today,
         "variant_id": vid,
         "variant_label": label,
         "equity": state.total_equity,
@@ -196,9 +224,12 @@ def _board(directory, variants, window) -> dict[str, Any]:
     return payload
 
 
-def write_shadow_leaderboard() -> dict[str, Any]:
+def write_shadow_leaderboard(portfolio=None) -> dict[str, Any]:
     payload = _board(SHADOW_DIR, SHADOW_VARIANTS, "v2")
     payload["mixed"] = _board(SHADOW_DIR / "mixed", MIXED_VARIANTS, "mixed")
+    payload["guards"] = _board(SHADOW_DIR / "guards", GUARD_VARIANTS, "guards")
+    if portfolio is not None:
+        payload["diagnostics"] = _diagnostic(report, portfolio)
     SHADOW_LAB_PATH.parent.mkdir(parents=True, exist_ok=True)
     SHADOW_LAB_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
@@ -211,6 +242,7 @@ def run_shadow_lab(
     *,
     allow_new_entries: bool = True,
     market: MarketRound,
+    portfolio=None,
 ) -> dict[str, Any]:
     """Run one cycle for every shadow variant; rewrite leaderboard JSON."""
     SHADOW_DIR.mkdir(parents=True, exist_ok=True)
@@ -218,6 +250,7 @@ def run_shadow_lab(
 
     books = [(SHADOW_DIR, cfg) for cfg in SHADOW_VARIANTS]
     books.extend((SHADOW_DIR / "mixed", cfg) for cfg in MIXED_VARIANTS)
+    books.extend((SHADOW_DIR / "guards", cfg) for cfg in GUARD_VARIANTS)
     for directory, cfg in books:
         path = directory / f"{cfg.variant_id}.json"
         if not path.exists() and not allow_new_entries:
@@ -241,7 +274,7 @@ def run_shadow_lab(
             }
         )
 
-    board = write_shadow_leaderboard()
+    board = write_shadow_leaderboard(portfolio)
     board["cycle_results"] = results
     SHADOW_LAB_PATH.write_text(
         json.dumps(board, ensure_ascii=False, indent=2),
