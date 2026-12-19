@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { ShadowLabBoard, SimPortfolioState } from '../types/options';
+import { AllocationStudy } from './AllocationStudy';
 import { CostReplay } from './CostReplay';
 import { EChartBox } from './EChartBox';
 
@@ -517,6 +518,8 @@ export function AutoSimLabView({
           </table>
         </div>
       </details>}
+
+      <AllocationStudy />
 
       {/* Shadow Lab Leaderboard */}
       <div className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/5 via-slate-900/70 to-slate-900/70 overflow-hidden">
