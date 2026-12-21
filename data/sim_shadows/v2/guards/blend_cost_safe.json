@@ -8,17 +8,17 @@
     "friction": 771
   },
   "peak_equity": 10000.0,
-  "snapshot_id": "2026-12-21T15:37:45.197976-05:00",
+  "snapshot_id": "2026-12-21T16:07:46.874020-05:00",
   "entry_checks": 869,
   "entries_accepted": 1,
   "missing_symbols": [],
-  "last_close_date": null,
+  "last_close_date": "2026-12-21",
   "started_at": "2026-12-21 09:37:44",
-  "last_updated_at": "2026-12-21 15:37:45",
+  "last_updated_at": "2026-12-21 16:07:46",
   "days_running": 1,
-  "total_runs": 13,
+  "total_runs": 14,
   "spy_entry_spot": 731.5,
-  "spy_current_spot": 731.05,
+  "spy_current_spot": 731.53,
   "config": {
     "guard_entries": true,
     "max_friction_pct": 20.0,
@@ -68,7 +68,7 @@
   "total_equity": 9998.28,
   "total_return_dollars": -1.72,
   "total_return_pct": -0.02,
-  "spy_return_pct": -0.06,
+  "spy_return_pct": 0.0,
   "cash_available": 9798.28,
   "collateral_locked": 200.0,
   "utilization_pct": 2.0,
@@ -127,7 +127,7 @@
         }
       ],
       "spot_at_entry": 79.89,
-      "current_spot": 79.97,
+      "current_spot": 79.98,
       "breakeven_price": 77.77,
       "upper_breakeven_price": null,
       "safety_score_at_entry": null,
@@ -146,8 +146,8 @@
       "entry_source": "yfinance_live",
       "entry_received_at": "2026-12-21T10:37:43.987581-05:00",
       "quote_source": "yfinance_live",
-      "received_at": "2026-12-21T15:37:44.359116-05:00",
-      "last_valid_at": "2026-12-21 15:37:45",
+      "received_at": "2026-12-21T16:07:45.957208-05:00",
+      "last_valid_at": "2026-12-21 16:07:46",
       "mark_issue": null,
       "pending_exit": null,
       "natural_debit": 23.0,
@@ -351,9 +351,30 @@
       "spy_benchmark_equity": 9993.85,
       "drawdown_pct": 0.02,
       "open_positions_count": 1
+    },
+    {
+      "quality": "snapshot",
+      "session_close_et": "2026-12-21T16:00:00-05:00",
+      "timestamp": "2026-12-21 16:07:46",
+      "date": "2026-12-21",
+      "total_equity": 9998.28,
+      "cash_available": 9798.28,
+      "collateral_locked": 200.0,
+      "realized_pnl_cum": 0.0,
+      "unrealized_pnl": -1.72,
+      "spy_benchmark_equity": 10000.41,
+      "drawdown_pct": 0.02,
+      "open_positions_count": 1
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-21 16:07:46",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘后估值：在途 1 笔，浮动盈亏 $-1.72，总净值 $9,998.28",
+      "pnl_dollars": null
+    },
     {
       "timestamp": "2026-12-21 15:37:45",
       "event_type": "MARK",
