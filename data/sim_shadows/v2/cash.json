@@ -5,19 +5,17 @@
   "cooldown_until": {},
   "blocked_entries": {},
   "peak_equity": 10000.0,
-  "snapshot_id": "2026-12-28T15:37:43.309964-05:00",
+  "snapshot_id": "2026-12-28T16:07:44.144327-05:00",
   "entry_checks": 0,
   "entries_accepted": 0,
-  "missing_symbols": [
-    "QQQ"
-  ],
-  "last_close_date": "2026-12-24",
+  "missing_symbols": [],
+  "last_close_date": "2026-12-28",
   "started_at": "2026-12-14 15:32:00",
-  "last_updated_at": "2026-12-28 15:37:43",
+  "last_updated_at": "2026-12-28 16:07:44",
   "days_running": 15,
-  "total_runs": 121,
+  "total_runs": 122,
   "spy_entry_spot": 700.62,
-  "spy_current_spot": 739.03,
+  "spy_current_spot": 738.64,
   "config": {
     "guard_entries": false,
     "max_friction_pct": 20.0,
@@ -66,7 +64,7 @@
   "total_equity": 10000.0,
   "total_return_dollars": 0.0,
   "total_return_pct": 0.0,
-  "spy_return_pct": 5.48,
+  "spy_return_pct": 5.43,
   "cash_available": 10000.0,
   "collateral_locked": 0,
   "utilization_pct": 0.0,
@@ -400,9 +398,30 @@
       "spy_benchmark_equity": 10548.23,
       "drawdown_pct": 0.0,
       "open_positions_count": 0
+    },
+    {
+      "quality": "snapshot",
+      "session_close_et": "2026-12-28T16:00:00-05:00",
+      "timestamp": "2026-12-28 16:07:44",
+      "date": "2026-12-28",
+      "total_equity": 10000.0,
+      "cash_available": 10000.0,
+      "collateral_locked": 0.0,
+      "realized_pnl_cum": 0.0,
+      "unrealized_pnl": 0.0,
+      "spy_benchmark_equity": 10542.66,
+      "drawdown_pct": 0.0,
+      "open_positions_count": 0
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-28 16:07:44",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘后估值：在途 0 笔，浮动盈亏 $+0.00，总净值 $10,000.00",
+      "pnl_dollars": null
+    },
     {
       "timestamp": "2026-12-28 15:37:43",
       "event_type": "MARK",
@@ -1234,13 +1253,6 @@
       "event_type": "MARK",
       "symbol": "PORTFOLIO",
       "summary": "盘后估值：在途 0 笔，浮动盈亏 $+0.00，总净值 $10,000.00",
-      "pnl_dollars": null
-    },
-    {
-      "timestamp": "2026-12-14 15:49:14",
-      "event_type": "MARK",
-      "symbol": "PORTFOLIO",
-      "summary": "盘中报价快照：在途 0 笔，浮动盈亏 $+0.00，总净值 $10,000.00",
       "pnl_dollars": null
     }
   ]
