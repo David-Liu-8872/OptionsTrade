@@ -1,6 +1,6 @@
 {
   "window": "v2",
-  "generated_at_et": "2026-12-30 12:07:59",
+  "generated_at_et": "2026-12-30 12:37:46",
   "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。",
   "variants": [
     {
@@ -20,18 +20,18 @@
       "paused_today": false,
       "variant_id": "tp60",
       "variant_label": "止盈60%",
-      "equity": 10296.48,
+      "equity": 10297.48,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 16,
       "entries_accepted": 16,
       "utilization_pct": 29.1,
       "risk_pct": 26.54,
-      "spy_return_pct": 4.37,
-      "return_pct": 2.96,
+      "spy_return_pct": 4.41,
+      "return_pct": 2.97,
       "realized_pnl": 334.8,
-      "unrealized_pnl": -38.32,
+      "unrealized_pnl": -37.32,
       "wins": 9,
       "losses": 1,
       "win_rate_pct": 90.0,
@@ -78,8 +78,8 @@
         "TAKE_PROFIT_60": 8
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 60.0,
         "dte_exit_threshold": 21,
@@ -110,18 +110,18 @@
       "paused_today": false,
       "variant_id": "control",
       "variant_label": "同期 V1 对照",
-      "equity": 10263.6,
+      "equity": 10250.6,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 20,
       "entries_accepted": 20,
-      "utilization_pct": 29.2,
+      "utilization_pct": 29.3,
       "risk_pct": 26.58,
-      "spy_return_pct": 4.37,
-      "return_pct": 2.64,
+      "spy_return_pct": 4.41,
+      "return_pct": 2.51,
       "realized_pnl": 396.92,
-      "unrealized_pnl": -133.32,
+      "unrealized_pnl": -146.32,
       "wins": 13,
       "losses": 1,
       "win_rate_pct": 92.9,
@@ -168,8 +168,8 @@
         "TAKE_PROFIT_50": 11
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -200,18 +200,18 @@
       "paused_today": false,
       "variant_id": "wide_stop",
       "variant_label": "止损2.5x · 止盈50%",
-      "equity": 10263.6,
+      "equity": 10250.6,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 20,
       "entries_accepted": 20,
-      "utilization_pct": 29.2,
+      "utilization_pct": 29.3,
       "risk_pct": 26.58,
-      "spy_return_pct": 4.37,
-      "return_pct": 2.64,
+      "spy_return_pct": 4.41,
+      "return_pct": 2.51,
       "realized_pnl": 396.92,
-      "unrealized_pnl": -133.32,
+      "unrealized_pnl": -146.32,
       "wins": 13,
       "losses": 1,
       "win_rate_pct": 92.9,
@@ -258,8 +258,8 @@
         "TAKE_PROFIT_50": 11
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -290,18 +290,18 @@
       "paused_today": false,
       "variant_id": "dte14",
       "variant_label": "14DTE 离场",
-      "equity": 10258.04,
+      "equity": 10250.04,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 18,
       "entries_accepted": 18,
-      "utilization_pct": 29.2,
+      "utilization_pct": 29.3,
       "risk_pct": 26.6,
-      "spy_return_pct": 4.37,
-      "return_pct": 2.58,
+      "spy_return_pct": 4.41,
+      "return_pct": 2.5,
       "realized_pnl": 417.36,
-      "unrealized_pnl": -159.32,
+      "unrealized_pnl": -167.32,
       "wins": 12,
       "losses": 0,
       "win_rate_pct": 100.0,
@@ -347,8 +347,8 @@
         "TAKE_PROFIT_50": 12
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 14,
@@ -379,18 +379,18 @@
       "paused_today": false,
       "variant_id": "tp40",
       "variant_label": "止盈40% · 同V1其余",
-      "equity": 10215.16,
+      "equity": 10202.16,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 22,
       "entries_accepted": 22,
       "utilization_pct": 29.4,
       "risk_pct": 26.49,
-      "spy_return_pct": 4.37,
-      "return_pct": 2.15,
+      "spy_return_pct": 4.41,
+      "return_pct": 2.02,
       "realized_pnl": 369.48,
-      "unrealized_pnl": -154.32,
+      "unrealized_pnl": -167.32,
       "wins": 15,
       "losses": 1,
       "win_rate_pct": 93.8,
@@ -437,8 +437,8 @@
         "TAKE_PROFIT_40": 13
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 40.0,
         "dte_exit_threshold": 21,
@@ -469,18 +469,18 @@
       "paused_today": false,
       "variant_id": "etf_bullput",
       "variant_label": "仅ETF · 只做牛市Put价差",
-      "equity": 10111.36,
+      "equity": 10104.36,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 12,
       "entries_accepted": 12,
       "utilization_pct": 18.8,
       "risk_pct": 16.74,
-      "spy_return_pct": 4.37,
-      "return_pct": 1.11,
+      "spy_return_pct": 4.41,
+      "return_pct": 1.04,
       "realized_pnl": 146.24,
-      "unrealized_pnl": -34.88,
+      "unrealized_pnl": -41.88,
       "wins": 7,
       "losses": 1,
       "win_rate_pct": 87.5,
@@ -518,8 +518,8 @@
         "STOP_LOSS_2X": 1
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -550,18 +550,18 @@
       "paused_today": false,
       "variant_id": "diversified",
       "variant_label": "分桶 · 到期周限额",
-      "equity": 10096.92,
+      "equity": 10091.92,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
-      "entry_checks": 1044,
+      "entry_checks": 1048,
       "entries_accepted": 14,
       "utilization_pct": 19.8,
       "risk_pct": 17.77,
-      "spy_return_pct": 4.37,
-      "return_pct": 0.97,
+      "spy_return_pct": 4.41,
+      "return_pct": 0.92,
       "realized_pnl": 150.8,
-      "unrealized_pnl": -53.88,
+      "unrealized_pnl": -58.88,
       "wins": 8,
       "losses": 2,
       "win_rate_pct": 80.0,
@@ -599,8 +599,8 @@
         "STOP_LOSS_2X": 1
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -613,6 +613,62 @@
       },
       "is_live_book": false,
       "rank": 7
+    },
+    {
+      "stats": {
+        "n": 10,
+        "down_days": 4,
+        "down_avg": 0.0,
+        "beta": 0.0,
+        "alpha": 0.0,
+        "corr": null,
+        "sharpe": null
+      },
+      "guarded": false,
+      "max_friction_pct": null,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
+      "variant_id": "cash",
+      "variant_label": "现金对照 · 不计息",
+      "equity": 10000.0,
+      "started_at": "2026-12-14 15:32:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
+      "stale": 0,
+      "entry_checks": 0,
+      "entries_accepted": 0,
+      "utilization_pct": 0.0,
+      "risk_pct": 0.0,
+      "spy_return_pct": 4.41,
+      "return_pct": 0.0,
+      "realized_pnl": 0.0,
+      "unrealized_pnl": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "open": 0,
+      "holdings": [],
+      "average_net": null,
+      "worst_trade": null,
+      "closed_real": 0,
+      "voids": 0,
+      "exit_counts": {},
+      "days_running": 17,
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
+      "knobs": {
+        "take_profit_pct": 50.0,
+        "dte_exit_threshold": 21,
+        "stop_loss_mult": 2.0,
+        "min_safety_score": 72,
+        "risk_level": "conservative",
+        "only_uptrend": false,
+        "strategy_filter": "all",
+        "watchlist_size": 12
+      },
+      "is_live_book": false,
+      "rank": 8
     },
     {
       "stats": {
@@ -631,18 +687,18 @@
       "paused_today": false,
       "variant_id": "natural",
       "variant_label": "对手价成交压力测试",
-      "equity": 10010.76,
+      "equity": 9996.76,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 17,
       "entries_accepted": 17,
       "utilization_pct": 30.0,
       "risk_pct": 26.83,
-      "spy_return_pct": 4.37,
-      "return_pct": 0.11,
+      "spy_return_pct": 4.41,
+      "return_pct": -0.03,
       "realized_pnl": 262.08,
-      "unrealized_pnl": -251.32,
+      "unrealized_pnl": -265.32,
       "wins": 10,
       "losses": 1,
       "win_rate_pct": 90.9,
@@ -689,64 +745,8 @@
         "TAKE_PROFIT_50": 8
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
-      "knobs": {
-        "take_profit_pct": 50.0,
-        "dte_exit_threshold": 21,
-        "stop_loss_mult": 2.0,
-        "min_safety_score": 72,
-        "risk_level": "conservative",
-        "only_uptrend": false,
-        "strategy_filter": "all",
-        "watchlist_size": 12
-      },
-      "is_live_book": false,
-      "rank": 8
-    },
-    {
-      "stats": {
-        "n": 10,
-        "down_days": 4,
-        "down_avg": 0.0,
-        "beta": 0.0,
-        "alpha": 0.0,
-        "corr": null,
-        "sharpe": null
-      },
-      "guarded": false,
-      "max_friction_pct": null,
-      "cooldown_until": {},
-      "blocked_entries": {},
-      "paused_today": false,
-      "variant_id": "cash",
-      "variant_label": "现金对照 · 不计息",
-      "equity": 10000.0,
-      "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
-      "stale": 0,
-      "entry_checks": 0,
-      "entries_accepted": 0,
-      "utilization_pct": 0.0,
-      "risk_pct": 0.0,
-      "spy_return_pct": 4.37,
-      "return_pct": 0.0,
-      "realized_pnl": 0.0,
-      "unrealized_pnl": 0.0,
-      "wins": 0,
-      "losses": 0,
-      "win_rate_pct": 0.0,
-      "max_drawdown_pct": 0.0,
-      "open": 0,
-      "holdings": [],
-      "average_net": null,
-      "worst_trade": null,
-      "closed_real": 0,
-      "voids": 0,
-      "exit_counts": {},
-      "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -759,92 +759,6 @@
       },
       "is_live_book": false,
       "rank": 9
-    },
-    {
-      "stats": {
-        "n": 8,
-        "down_days": 2,
-        "down_avg": -0.139,
-        "beta": 0.018,
-        "alpha": 0.039,
-        "corr": 0.121,
-        "sharpe": 0.266
-      },
-      "guarded": false,
-      "max_friction_pct": null,
-      "cooldown_until": {},
-      "blocked_entries": {},
-      "paused_today": false,
-      "variant_id": "risk_cap",
-      "variant_label": "单笔2% · 合计10%",
-      "equity": 9938.36,
-      "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
-      "stale": 0,
-      "entry_checks": 55,
-      "entries_accepted": 12,
-      "utilization_pct": 10.1,
-      "risk_pct": 8.89,
-      "spy_return_pct": 4.37,
-      "return_pct": -0.62,
-      "realized_pnl": 15.96,
-      "unrealized_pnl": -77.6,
-      "wins": 6,
-      "losses": 1,
-      "win_rate_pct": 85.7,
-      "max_drawdown_pct": 0.9,
-      "open": 5,
-      "holdings": [
-        {
-          "symbol": "QQQ",
-          "strategy": "bull_put_spread",
-          "expiration": "2027-01-29"
-        },
-        {
-          "symbol": "SPY",
-          "strategy": "bull_put_spread",
-          "expiration": "2027-01-29"
-        },
-        {
-          "symbol": "IWM",
-          "strategy": "bull_put_spread",
-          "expiration": "2027-01-22"
-        },
-        {
-          "symbol": "KO",
-          "strategy": "bull_put_spread",
-          "expiration": "2027-01-29"
-        },
-        {
-          "symbol": "GLD",
-          "strategy": "bull_put_spread",
-          "expiration": "2027-01-22"
-        }
-      ],
-      "average_net": 2.28,
-      "worst_trade": -32.72,
-      "closed_real": 7,
-      "voids": 0,
-      "exit_counts": {
-        "DTE_21_EXIT": 3,
-        "TAKE_PROFIT_50": 3,
-        "STOP_LOSS_2X": 1
-      },
-      "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
-      "knobs": {
-        "take_profit_pct": 50.0,
-        "dte_exit_threshold": 21,
-        "stop_loss_mult": 2.0,
-        "min_safety_score": 72,
-        "risk_level": "conservative",
-        "only_uptrend": false,
-        "strategy_filter": "all",
-        "watchlist_size": 12
-      },
-      "is_live_book": false,
-      "rank": 10
     },
     {
       "stats": {
@@ -863,22 +777,22 @@
       "paused_today": false,
       "variant_id": "regime",
       "variant_label": "SPY 均线 · 动态仓位",
-      "equity": 9929.24,
+      "equity": 9926.24,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 0,
       "entry_checks": 8,
       "entries_accepted": 8,
       "utilization_pct": 20.1,
       "risk_pct": 17.75,
-      "spy_return_pct": 4.37,
-      "return_pct": -0.71,
+      "spy_return_pct": 4.41,
+      "return_pct": -0.74,
       "realized_pnl": 17.12,
-      "unrealized_pnl": -87.88,
+      "unrealized_pnl": -90.88,
       "wins": 3,
       "losses": 1,
       "win_rate_pct": 75.0,
-      "max_drawdown_pct": 1.16,
+      "max_drawdown_pct": 1.19,
       "open": 4,
       "holdings": [
         {
@@ -911,8 +825,8 @@
         "TAKE_PROFIT_50": 1
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -924,7 +838,7 @@
         "watchlist_size": 12
       },
       "is_live_book": false,
-      "rank": 11
+      "rank": 10
     },
     {
       "stats": {
@@ -943,18 +857,18 @@
       "paused_today": false,
       "variant_id": "balanced_delta",
       "variant_label": "平衡Delta · 止盈50%",
-      "equity": 10409.04,
+      "equity": 10421.04,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 1,
       "entry_checks": 18,
       "entries_accepted": 18,
-      "utilization_pct": 27.9,
+      "utilization_pct": 27.8,
       "risk_pct": 24.31,
-      "spy_return_pct": 4.37,
-      "return_pct": 4.09,
+      "spy_return_pct": 4.41,
+      "return_pct": 4.21,
       "realized_pnl": 483.36,
-      "unrealized_pnl": -74.32,
+      "unrealized_pnl": -62.32,
       "wins": 12,
       "losses": 0,
       "win_rate_pct": 100.0,
@@ -1001,8 +915,8 @@
         "TAKE_PROFIT_50": 10
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -1033,18 +947,18 @@
       "paused_today": false,
       "variant_id": "strict_trend",
       "variant_label": "仅上涨趋势",
-      "equity": 10072.2,
+      "equity": 10079.2,
       "started_at": "2026-12-14 15:32:00",
-      "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
       "stale": 1,
       "entry_checks": 15,
       "entries_accepted": 15,
       "utilization_pct": 23.8,
       "risk_pct": 21.42,
-      "spy_return_pct": 4.37,
-      "return_pct": 0.72,
+      "spy_return_pct": 4.41,
+      "return_pct": 0.79,
       "realized_pnl": 152.8,
-      "unrealized_pnl": -80.6,
+      "unrealized_pnl": -73.6,
       "wins": 9,
       "losses": 1,
       "win_rate_pct": 90.0,
@@ -1087,8 +1001,8 @@
         "STOP_LOSS_2X": 1
       },
       "days_running": 17,
-      "total_runs": 143,
-      "last_updated_at": "2026-12-30 12:07:59",
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
       "knobs": {
         "take_profit_pct": 50.0,
         "dte_exit_threshold": 21,
@@ -1101,11 +1015,97 @@
       },
       "is_live_book": false,
       "rank": null
+    },
+    {
+      "stats": {
+        "n": 8,
+        "down_days": 2,
+        "down_avg": -0.139,
+        "beta": 0.018,
+        "alpha": 0.039,
+        "corr": 0.121,
+        "sharpe": 0.266
+      },
+      "guarded": false,
+      "max_friction_pct": null,
+      "cooldown_until": {},
+      "blocked_entries": {},
+      "paused_today": false,
+      "variant_id": "risk_cap",
+      "variant_label": "单笔2% · 合计10%",
+      "equity": 9938.36,
+      "started_at": "2026-12-14 15:32:00",
+      "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
+      "stale": 1,
+      "entry_checks": 55,
+      "entries_accepted": 12,
+      "utilization_pct": 10.1,
+      "risk_pct": 8.89,
+      "spy_return_pct": 4.41,
+      "return_pct": -0.62,
+      "realized_pnl": 15.96,
+      "unrealized_pnl": -77.6,
+      "wins": 6,
+      "losses": 1,
+      "win_rate_pct": 85.7,
+      "max_drawdown_pct": 0.9,
+      "open": 5,
+      "holdings": [
+        {
+          "symbol": "QQQ",
+          "strategy": "bull_put_spread",
+          "expiration": "2027-01-29"
+        },
+        {
+          "symbol": "SPY",
+          "strategy": "bull_put_spread",
+          "expiration": "2027-01-29"
+        },
+        {
+          "symbol": "IWM",
+          "strategy": "bull_put_spread",
+          "expiration": "2027-01-22"
+        },
+        {
+          "symbol": "KO",
+          "strategy": "bull_put_spread",
+          "expiration": "2027-01-29"
+        },
+        {
+          "symbol": "GLD",
+          "strategy": "bull_put_spread",
+          "expiration": "2027-01-22"
+        }
+      ],
+      "average_net": 2.28,
+      "worst_trade": -32.72,
+      "closed_real": 7,
+      "voids": 0,
+      "exit_counts": {
+        "DTE_21_EXIT": 3,
+        "TAKE_PROFIT_50": 3,
+        "STOP_LOSS_2X": 1
+      },
+      "days_running": 17,
+      "total_runs": 144,
+      "last_updated_at": "2026-12-30 12:37:46",
+      "knobs": {
+        "take_profit_pct": 50.0,
+        "dte_exit_threshold": 21,
+        "stop_loss_mult": 2.0,
+        "min_safety_score": 72,
+        "risk_level": "conservative",
+        "only_uptrend": false,
+        "strategy_filter": "all",
+        "watchlist_size": 12
+      },
+      "is_live_book": false,
+      "rank": null
     }
   ],
   "mixed": {
     "window": "mixed",
-    "generated_at_et": "2026-12-30 12:07:59",
+    "generated_at_et": "2026-12-30 12:37:46",
     "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。",
     "variants": [
       {
@@ -1125,18 +1125,18 @@
         "paused_today": false,
         "variant_id": "call",
         "variant_label": "偏空 · Call 价差",
-        "equity": 10004.52,
+        "equity": 10005.52,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 486,
+        "entry_checks": 490,
         "entries_accepted": 9,
         "utilization_pct": 6.0,
         "risk_pct": 5.36,
-        "spy_return_pct": 4.42,
-        "return_pct": 0.05,
+        "spy_return_pct": 4.45,
+        "return_pct": 0.06,
         "realized_pnl": -1.32,
-        "unrealized_pnl": 5.84,
+        "unrealized_pnl": 6.84,
         "wins": 4,
         "losses": 2,
         "win_rate_pct": 66.7,
@@ -1169,8 +1169,8 @@
           "STOP_LOSS_2X": 1
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1203,13 +1203,13 @@
         "variant_label": "现金 · 不计息",
         "equity": 10000.0,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
         "entry_checks": 0,
         "entries_accepted": 0,
         "utilization_pct": 0.0,
         "risk_pct": 0.0,
-        "spy_return_pct": 4.42,
+        "spy_return_pct": 4.45,
         "return_pct": 0.0,
         "realized_pnl": 0.0,
         "unrealized_pnl": 0.0,
@@ -1225,8 +1225,8 @@
         "voids": 0,
         "exit_counts": {},
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1257,18 +1257,18 @@
         "paused_today": false,
         "variant_id": "trend",
         "variant_label": "随标的趋势切换",
-        "equity": 9959.8,
+        "equity": 9960.8,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 289,
+        "entry_checks": 293,
         "entries_accepted": 8,
         "utilization_pct": 8.0,
         "risk_pct": 6.65,
-        "spy_return_pct": 4.42,
-        "return_pct": -0.4,
+        "spy_return_pct": 4.45,
+        "return_pct": -0.39,
         "realized_pnl": -64.88,
-        "unrealized_pnl": 24.68,
+        "unrealized_pnl": 25.68,
         "wins": 1,
         "losses": 3,
         "win_rate_pct": 25.0,
@@ -1305,8 +1305,8 @@
           "STOP_LOSS_2X": 2
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1337,18 +1337,18 @@
         "paused_today": false,
         "variant_id": "iron",
         "variant_label": "中性 · 铁鹰",
-        "equity": 9929.36,
+        "equity": 9925.36,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 682,
+        "entry_checks": 686,
         "entries_accepted": 6,
         "utilization_pct": 8.1,
         "risk_pct": 6.28,
-        "spy_return_pct": 4.42,
-        "return_pct": -0.71,
+        "spy_return_pct": 4.45,
+        "return_pct": -0.75,
         "realized_pnl": -20.88,
-        "unrealized_pnl": -49.76,
+        "unrealized_pnl": -53.76,
         "wins": 1,
         "losses": 1,
         "win_rate_pct": 50.0,
@@ -1384,8 +1384,8 @@
           "DTE_21_EXIT": 2
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1416,18 +1416,18 @@
         "paused_today": false,
         "variant_id": "trend_cost",
         "variant_label": "趋势 · 对手价",
-        "equity": 9277.68,
+        "equity": 9274.68,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 260,
+        "entry_checks": 266,
         "entries_accepted": 28,
         "utilization_pct": 6.5,
         "risk_pct": 5.04,
-        "spy_return_pct": 4.42,
-        "return_pct": -7.22,
+        "spy_return_pct": 4.45,
+        "return_pct": -7.25,
         "realized_pnl": -707.72,
-        "unrealized_pnl": -14.6,
+        "unrealized_pnl": -17.6,
         "wins": 1,
         "losses": 24,
         "win_rate_pct": 4.0,
@@ -1459,8 +1459,8 @@
           "DTE_21_EXIT": 2
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1491,18 +1491,18 @@
         "paused_today": false,
         "variant_id": "put",
         "variant_label": "偏多 · Put 价差",
-        "equity": 9950.08,
+        "equity": 9949.08,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 1,
         "entry_checks": 267,
         "entries_accepted": 11,
         "utilization_pct": 8.0,
         "risk_pct": 7.11,
-        "spy_return_pct": 4.42,
-        "return_pct": -0.5,
+        "spy_return_pct": 4.45,
+        "return_pct": -0.51,
         "realized_pnl": -8.04,
-        "unrealized_pnl": -41.88,
+        "unrealized_pnl": -42.88,
         "wins": 3,
         "losses": 4,
         "win_rate_pct": 42.9,
@@ -1540,8 +1540,8 @@
           "STOP_LOSS_2X": 1
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1574,13 +1574,13 @@
         "variant_label": "三策略均衡",
         "equity": 9935.08,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 1,
         "entry_checks": 818,
         "entries_accepted": 9,
         "utilization_pct": 8.1,
         "risk_pct": 6.8,
-        "spy_return_pct": 4.42,
+        "spy_return_pct": 4.45,
         "return_pct": -0.65,
         "realized_pnl": -59.32,
         "unrealized_pnl": -5.6,
@@ -1620,8 +1620,8 @@
           "STOP_LOSS_2X": 2
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1652,18 +1652,18 @@
         "paused_today": false,
         "variant_id": "blend_cost",
         "variant_label": "均衡 · 对手价",
-        "equity": 9350.28,
+        "equity": 9347.28,
         "started_at": "2026-12-14 15:49:14",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 1,
         "entry_checks": 895,
         "entries_accepted": 24,
         "utilization_pct": 8.6,
         "risk_pct": 6.9,
-        "spy_return_pct": 4.42,
-        "return_pct": -6.5,
+        "spy_return_pct": 4.45,
+        "return_pct": -6.53,
         "realized_pnl": -628.12,
-        "unrealized_pnl": -21.6,
+        "unrealized_pnl": -24.6,
         "wins": 2,
         "losses": 18,
         "win_rate_pct": 10.0,
@@ -1700,8 +1700,8 @@
           "STOP_LOSS_2X": 18
         },
         "days_running": 17,
-        "total_runs": 142,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 143,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1719,7 +1719,7 @@
   },
   "guards": {
     "window": "guards",
-    "generated_at_et": "2026-12-30 12:07:59",
+    "generated_at_et": "2026-12-30 12:37:46",
     "note": "同日起步 · 共用行情 · 缺价或不同步不排名。现金组不计息，对手价组按买卖盘估算。",
     "variants": [
       {
@@ -1741,13 +1741,13 @@
         "variant_label": "随标的趋势切换 · 对照",
         "equity": 10034.24,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 377,
+        "entry_checks": 383,
         "entries_accepted": 6,
         "utilization_pct": 6.0,
         "risk_pct": 4.88,
-        "spy_return_pct": -0.03,
+        "spy_return_pct": -0.0,
         "return_pct": 0.34,
         "realized_pnl": 19.84,
         "unrealized_pnl": 14.4,
@@ -1782,8 +1782,8 @@
           "DTE_21_EXIT": 2
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1796,83 +1796,6 @@
         },
         "is_live_book": false,
         "rank": 1
-      },
-      {
-        "stats": {
-          "n": 4,
-          "down_days": 2,
-          "down_avg": 0.17,
-          "beta": -0.265,
-          "alpha": 0.0921,
-          "corr": -0.968,
-          "sharpe": 0.157
-        },
-        "guarded": true,
-        "max_friction_pct": 20.0,
-        "cooldown_until": {},
-        "blocked_entries": {
-          "instant_stop": 187,
-          "friction": 191
-        },
-        "paused_today": false,
-        "variant_id": "blend_safe",
-        "variant_label": "三策略均衡 · 20%",
-        "equity": 10019.12,
-        "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
-        "stale": 0,
-        "entry_checks": 1497,
-        "entries_accepted": 4,
-        "utilization_pct": 6.0,
-        "risk_pct": 5.14,
-        "spy_return_pct": -0.03,
-        "return_pct": 0.19,
-        "realized_pnl": 18.28,
-        "unrealized_pnl": 0.84,
-        "wins": 1,
-        "losses": 0,
-        "win_rate_pct": 100.0,
-        "max_drawdown_pct": 0.44,
-        "open": 3,
-        "holdings": [
-          {
-            "symbol": "SPY",
-            "strategy": "bear_call_spread",
-            "expiration": "2027-01-22"
-          },
-          {
-            "symbol": "TLT",
-            "strategy": "bull_put_spread",
-            "expiration": "2027-01-29"
-          },
-          {
-            "symbol": "KO",
-            "strategy": "bull_put_spread",
-            "expiration": "2027-01-29"
-          }
-        ],
-        "average_net": 18.28,
-        "worst_trade": 18.28,
-        "closed_real": 1,
-        "voids": 0,
-        "exit_counts": {
-          "TAKE_PROFIT_50": 1
-        },
-        "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
-        "knobs": {
-          "take_profit_pct": 50.0,
-          "dte_exit_threshold": 21,
-          "stop_loss_mult": 2.0,
-          "min_safety_score": 0,
-          "risk_level": "conservative",
-          "only_uptrend": false,
-          "strategy_filter": "all",
-          "watchlist_size": 12
-        },
-        "is_live_book": false,
-        "rank": 2
       },
       {
         "stats": {
@@ -1889,23 +1812,23 @@
         "cooldown_until": {},
         "blocked_entries": {
           "instant_stop": 134,
-          "friction": 245
+          "friction": 248
         },
         "paused_today": false,
         "variant_id": "trend_safe",
         "variant_label": "随标的趋势切换 · 20%",
-        "equity": 10003.12,
+        "equity": 9998.12,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 548,
+        "entry_checks": 553,
         "entries_accepted": 3,
         "utilization_pct": 4.0,
         "risk_pct": 3.18,
-        "spy_return_pct": -0.03,
-        "return_pct": 0.03,
+        "spy_return_pct": -0.0,
+        "return_pct": -0.02,
         "realized_pnl": 0.28,
-        "unrealized_pnl": 2.84,
+        "unrealized_pnl": -2.16,
         "wins": 1,
         "losses": 0,
         "win_rate_pct": 100.0,
@@ -1931,8 +1854,8 @@
           "DTE_21_EXIT": 1
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -1944,7 +1867,7 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 3
+        "rank": 2
       },
       {
         "stats": {
@@ -1961,23 +1884,23 @@
         "cooldown_until": {},
         "blocked_entries": {
           "instant_stop": 487,
-          "friction": 3268
+          "friction": 3290
         },
         "paused_today": false,
         "variant_id": "blend_cost_safe",
         "variant_label": "均衡 · 对手价 · 20%",
-        "equity": 9989.84,
+        "equity": 9990.84,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 3873,
+        "entry_checks": 3895,
         "entries_accepted": 3,
         "utilization_pct": 4.0,
         "risk_pct": 3.39,
-        "spy_return_pct": -0.03,
-        "return_pct": -0.1,
+        "spy_return_pct": -0.0,
+        "return_pct": -0.09,
         "realized_pnl": -9.72,
-        "unrealized_pnl": -0.44,
+        "unrealized_pnl": 0.56,
         "wins": 0,
         "losses": 1,
         "win_rate_pct": 0.0,
@@ -2003,8 +1926,8 @@
           "DTE_21_EXIT": 1
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2016,7 +1939,7 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 4
+        "rank": 3
       },
       {
         "stats": {
@@ -2033,20 +1956,20 @@
         "cooldown_until": {},
         "blocked_entries": {
           "instant_stop": 100,
-          "friction": 1033
+          "friction": 1046
         },
         "paused_today": false,
         "variant_id": "trend_cost_safe",
         "variant_label": "趋势 · 对手价 · 20%",
         "equity": 9990.28,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 1204,
+        "entry_checks": 1217,
         "entries_accepted": 1,
         "utilization_pct": 0.0,
         "risk_pct": 0.0,
-        "spy_return_pct": -0.03,
+        "spy_return_pct": -0.0,
         "return_pct": -0.1,
         "realized_pnl": -9.72,
         "unrealized_pnl": 0.0,
@@ -2064,8 +1987,8 @@
           "DTE_21_EXIT": 1
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2077,7 +2000,7 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 5
+        "rank": 4
       },
       {
         "stats": {
@@ -2098,13 +2021,13 @@
         "variant_label": "三策略均衡 · 对照",
         "equity": 9986.24,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 731,
+        "entry_checks": 737,
         "entries_accepted": 6,
         "utilization_pct": 8.0,
         "risk_pct": 6.98,
-        "spy_return_pct": -0.03,
+        "spy_return_pct": -0.0,
         "return_pct": -0.14,
         "realized_pnl": -2.16,
         "unrealized_pnl": -11.6,
@@ -2143,8 +2066,8 @@
           "DTE_21_EXIT": 2
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2156,7 +2079,7 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 6
+        "rank": 5
       },
       {
         "stats": {
@@ -2176,20 +2099,20 @@
         "blocked_entries": {
           "instant_stop": 308,
           "friction": 407,
-          "cooldown": 175
+          "cooldown": 181
         },
         "paused_today": false,
         "variant_id": "blend_cost_cap30",
         "variant_label": "均衡 · 对手价 · 30%",
         "equity": 9942.68,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 1774,
+        "entry_checks": 1783,
         "entries_accepted": 5,
         "utilization_pct": 6.0,
         "risk_pct": 5.24,
-        "spy_return_pct": -0.03,
+        "spy_return_pct": -0.0,
         "return_pct": -0.57,
         "realized_pnl": -64.16,
         "unrealized_pnl": 6.84,
@@ -2224,8 +2147,8 @@
           "DTE_21_EXIT": 1
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2237,7 +2160,7 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 7
+        "rank": 6
       },
       {
         "stats": {
@@ -2257,21 +2180,21 @@
         },
         "blocked_entries": {
           "instant_stop": 71,
-          "friction": 351,
-          "cooldown": 260
+          "friction": 355,
+          "cooldown": 268
         },
         "paused_today": false,
         "variant_id": "trend_cost_cap30",
         "variant_label": "趋势 · 对手价 · 30%",
         "equity": 9753.24,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 755,
+        "entry_checks": 767,
         "entries_accepted": 5,
         "utilization_pct": 2.1,
         "risk_pct": 1.62,
-        "spy_return_pct": -0.03,
+        "spy_return_pct": -0.0,
         "return_pct": -2.47,
         "realized_pnl": -244.32,
         "unrealized_pnl": -2.44,
@@ -2296,8 +2219,8 @@
           "STOP_LOSS_2X": 3
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2309,7 +2232,7 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 8
+        "rank": 7
       },
       {
         "stats": {
@@ -2328,18 +2251,18 @@
         "paused_today": false,
         "variant_id": "trend_cost_base",
         "variant_label": "趋势 · 对手价 · 对照",
-        "equity": 9379.28,
+        "equity": 9377.28,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 0,
-        "entry_checks": 245,
+        "entry_checks": 251,
         "entries_accepted": 21,
         "utilization_pct": 6.4,
         "risk_pct": 5.03,
-        "spy_return_pct": -0.03,
-        "return_pct": -6.21,
+        "spy_return_pct": -0.0,
+        "return_pct": -6.23,
         "realized_pnl": -614.12,
-        "unrealized_pnl": -6.6,
+        "unrealized_pnl": -8.6,
         "wins": 0,
         "losses": 18,
         "win_rate_pct": 0.0,
@@ -2371,8 +2294,8 @@
           "DTE_21_EXIT": 1
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2384,7 +2307,84 @@
           "watchlist_size": 12
         },
         "is_live_book": false,
-        "rank": 9
+        "rank": 8
+      },
+      {
+        "stats": {
+          "n": 4,
+          "down_days": 2,
+          "down_avg": 0.17,
+          "beta": -0.265,
+          "alpha": 0.0921,
+          "corr": -0.968,
+          "sharpe": 0.157
+        },
+        "guarded": true,
+        "max_friction_pct": 20.0,
+        "cooldown_until": {},
+        "blocked_entries": {
+          "instant_stop": 187,
+          "friction": 191
+        },
+        "paused_today": false,
+        "variant_id": "blend_safe",
+        "variant_label": "三策略均衡 · 20%",
+        "equity": 10019.12,
+        "started_at": "2026-12-21 09:37:44",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
+        "stale": 1,
+        "entry_checks": 1497,
+        "entries_accepted": 4,
+        "utilization_pct": 6.0,
+        "risk_pct": 5.14,
+        "spy_return_pct": -0.0,
+        "return_pct": 0.19,
+        "realized_pnl": 18.28,
+        "unrealized_pnl": 0.84,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "max_drawdown_pct": 0.44,
+        "open": 3,
+        "holdings": [
+          {
+            "symbol": "SPY",
+            "strategy": "bear_call_spread",
+            "expiration": "2027-01-22"
+          },
+          {
+            "symbol": "TLT",
+            "strategy": "bull_put_spread",
+            "expiration": "2027-01-29"
+          },
+          {
+            "symbol": "KO",
+            "strategy": "bull_put_spread",
+            "expiration": "2027-01-29"
+          }
+        ],
+        "average_net": 18.28,
+        "worst_trade": 18.28,
+        "closed_real": 1,
+        "voids": 0,
+        "exit_counts": {
+          "TAKE_PROFIT_50": 1
+        },
+        "days_running": 10,
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
+        "knobs": {
+          "take_profit_pct": 50.0,
+          "dte_exit_threshold": 21,
+          "stop_loss_mult": 2.0,
+          "min_safety_score": 0,
+          "risk_level": "conservative",
+          "only_uptrend": false,
+          "strategy_filter": "all",
+          "watchlist_size": 12
+        },
+        "is_live_book": false,
+        "rank": null
       },
       {
         "stats": {
@@ -2403,18 +2403,18 @@
         "paused_today": false,
         "variant_id": "blend_cost_base",
         "variant_label": "均衡 · 对手价 · 对照",
-        "equity": 9531.76,
+        "equity": 9530.76,
         "started_at": "2026-12-21 09:37:44",
-        "snapshot_id": "2026-12-30T12:07:59.785811-05:00",
+        "snapshot_id": "2026-12-30T12:37:46.988335-05:00",
         "stale": 1,
         "entry_checks": 480,
         "entries_accepted": 11,
         "utilization_pct": 6.3,
         "risk_pct": 5.24,
-        "spy_return_pct": -0.03,
-        "return_pct": -4.68,
+        "spy_return_pct": -0.0,
+        "return_pct": -4.69,
         "realized_pnl": -447.36,
-        "unrealized_pnl": -20.88,
+        "unrealized_pnl": -21.88,
         "wins": 0,
         "losses": 8,
         "win_rate_pct": 0.0,
@@ -2446,8 +2446,8 @@
           "DTE_21_EXIT": 1
         },
         "days_running": 10,
-        "total_runs": 85,
-        "last_updated_at": "2026-12-30 12:07:59",
+        "total_runs": 86,
+        "last_updated_at": "2026-12-30 12:37:46",
         "knobs": {
           "take_profit_pct": 50.0,
           "dte_exit_threshold": 21,
@@ -2464,7 +2464,7 @@
     ]
   },
   "diagnostics": {
-    "asof": "2026-12-30 12:07:59",
+    "asof": "2026-12-30 12:37:46",
     "stats": {
       "n": 23,
       "down_days": 10,
@@ -2482,10 +2482,10 @@
         "status": "OPEN",
         "pnl": -2.72,
         "parts": {
-          "spot": -17.16,
-          "time": 8.05,
-          "vol": 12.12,
-          "cost": -5.73
+          "spot": -16.62,
+          "time": 8.1,
+          "vol": 11.52,
+          "cost": -5.72
         }
       },
       {
@@ -2493,12 +2493,12 @@
         "symbol": "MSFT",
         "opened": "2026-12-23 13:37:45",
         "status": "OPEN",
-        "pnl": -1.72,
+        "pnl": 6.28,
         "parts": {
-          "spot": 12.57,
-          "time": 12.94,
-          "vol": -13.01,
-          "cost": -14.22
+          "spot": 14.67,
+          "time": 12.99,
+          "vol": -9.16,
+          "cost": -12.22
         }
       },
       {
@@ -2508,10 +2508,10 @@
         "status": "OPEN",
         "pnl": -9.72,
         "parts": {
-          "spot": -9.24,
-          "time": 9.87,
-          "vol": -4.13,
-          "cost": -6.22
+          "spot": -9.2,
+          "time": 9.91,
+          "vol": -2.21,
+          "cost": -8.22
         }
       },
       {
@@ -2519,12 +2519,12 @@
         "symbol": "AMZN",
         "opened": "2026-12-28 10:07:46",
         "status": "OPEN",
-        "pnl": -10.72,
+        "pnl": -8.72,
         "parts": {
-          "spot": -1.39,
-          "time": 3.35,
-          "vol": -3.46,
-          "cost": -9.22
+          "spot": 0.32,
+          "time": 3.36,
+          "vol": -3.67,
+          "cost": -8.73
         }
       },
       {
@@ -2534,10 +2534,10 @@
         "status": "OPEN",
         "pnl": -10.72,
         "parts": {
-          "spot": -9.13,
-          "time": 1.77,
-          "vol": 3.36,
-          "cost": -6.72
+          "spot": -7.76,
+          "time": 1.81,
+          "vol": 3.45,
+          "cost": -8.22
         }
       },
       {
@@ -2545,12 +2545,12 @@
         "symbol": "SPY",
         "opened": "2026-12-28 10:07:46",
         "status": "OPEN",
-        "pnl": -12.72,
+        "pnl": -13.72,
         "parts": {
-          "spot": -12.42,
-          "time": 1.18,
-          "vol": 4.74,
-          "cost": -6.22
+          "spot": -11.8,
+          "time": 1.2,
+          "vol": 3.6,
+          "cost": -6.72
         }
       },
       {
@@ -2766,24 +2766,24 @@
       "variant_id": "control",
       "executed": true,
       "message": "OK",
-      "equity": 10263.6,
-      "return_pct": 2.64,
+      "equity": 10250.6,
+      "return_pct": 2.51,
       "open": 6
     },
     {
       "variant_id": "diversified",
       "executed": true,
       "message": "OK",
-      "equity": 10096.92,
-      "return_pct": 0.97,
+      "equity": 10091.92,
+      "return_pct": 0.92,
       "open": 4
     },
     {
       "variant_id": "regime",
       "executed": true,
       "message": "OK",
-      "equity": 9929.24,
-      "return_pct": -0.71,
+      "equity": 9926.24,
+      "return_pct": -0.74,
       "open": 4
     },
     {
@@ -2798,8 +2798,8 @@
       "variant_id": "natural",
       "executed": true,
       "message": "OK",
-      "equity": 10010.76,
-      "return_pct": 0.11,
+      "equity": 9996.76,
+      "return_pct": -0.03,
       "open": 6
     },
     {
@@ -2814,80 +2814,80 @@
       "variant_id": "dte14",
       "executed": true,
       "message": "OK",
-      "equity": 10258.04,
-      "return_pct": 2.58,
+      "equity": 10250.04,
+      "return_pct": 2.5,
       "open": 6
     },
     {
       "variant_id": "tp40",
       "executed": true,
       "message": "OK",
-      "equity": 10215.16,
-      "return_pct": 2.15,
+      "equity": 10202.16,
+      "return_pct": 2.02,
       "open": 6
     },
     {
       "variant_id": "tp60",
       "executed": true,
       "message": "OK",
-      "equity": 10296.48,
-      "return_pct": 2.96,
+      "equity": 10297.48,
+      "return_pct": 2.97,
       "open": 6
     },
     {
       "variant_id": "balanced_delta",
       "executed": true,
       "message": "OK",
-      "equity": 10409.04,
-      "return_pct": 4.09,
+      "equity": 10421.04,
+      "return_pct": 4.21,
       "open": 6
     },
     {
       "variant_id": "etf_bullput",
       "executed": true,
       "message": "OK",
-      "equity": 10111.36,
-      "return_pct": 1.11,
+      "equity": 10104.36,
+      "return_pct": 1.04,
       "open": 4
     },
     {
       "variant_id": "strict_trend",
       "executed": true,
       "message": "OK",
-      "equity": 10072.2,
-      "return_pct": 0.72,
+      "equity": 10079.2,
+      "return_pct": 0.79,
       "open": 5
     },
     {
       "variant_id": "wide_stop",
       "executed": true,
       "message": "OK",
-      "equity": 10263.6,
-      "return_pct": 2.64,
+      "equity": 10250.6,
+      "return_pct": 2.51,
       "open": 6
     },
     {
       "variant_id": "put",
       "executed": true,
       "message": "OK",
-      "equity": 9950.08,
-      "return_pct": -0.5,
+      "equity": 9949.08,
+      "return_pct": -0.51,
       "open": 4
     },
     {
       "variant_id": "call",
       "executed": true,
       "message": "OK",
-      "equity": 10004.52,
-      "return_pct": 0.05,
+      "equity": 10005.52,
+      "return_pct": 0.06,
       "open": 3
     },
     {
       "variant_id": "iron",
       "executed": true,
       "message": "OK",
-      "equity": 9929.36,
-      "return_pct": -0.71,
+      "equity": 9925.36,
+      "return_pct": -0.75,
       "open": 4
     },
     {
@@ -2902,24 +2902,24 @@
       "variant_id": "trend",
       "executed": true,
       "message": "OK",
-      "equity": 9959.8,
-      "return_pct": -0.4,
+      "equity": 9960.8,
+      "return_pct": -0.39,
       "open": 4
     },
     {
       "variant_id": "blend_cost",
       "executed": true,
       "message": "OK",
-      "equity": 9350.28,
-      "return_pct": -6.5,
+      "equity": 9347.28,
+      "return_pct": -6.53,
       "open": 4
     },
     {
       "variant_id": "trend_cost",
       "executed": true,
       "message": "OK",
-      "equity": 9277.68,
-      "return_pct": -7.22,
+      "equity": 9274.68,
+      "return_pct": -7.25,
       "open": 3
     },
     {
@@ -2958,32 +2958,32 @@
       "variant_id": "trend_safe",
       "executed": true,
       "message": "OK",
-      "equity": 10003.12,
-      "return_pct": 0.03,
+      "equity": 9998.12,
+      "return_pct": -0.02,
       "open": 2
     },
     {
       "variant_id": "blend_cost_base",
       "executed": true,
       "message": "OK",
-      "equity": 9531.76,
-      "return_pct": -4.68,
+      "equity": 9530.76,
+      "return_pct": -4.69,
       "open": 3
     },
     {
       "variant_id": "blend_cost_safe",
       "executed": true,
       "message": "OK",
-      "equity": 9989.84,
-      "return_pct": -0.1,
+      "equity": 9990.84,
+      "return_pct": -0.09,
       "open": 2
     },
     {
       "variant_id": "trend_cost_base",
       "executed": true,
       "message": "OK",
-      "equity": 9379.28,
-      "return_pct": -6.21,
+      "equity": 9377.28,
+      "return_pct": -6.23,
       "open": 3
     },
     {
