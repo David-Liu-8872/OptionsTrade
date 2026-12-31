@@ -4,21 +4,21 @@
   "paused_today": false,
   "cooldown_until": {},
   "blocked_entries": {
-    "instant_stop": 108,
-    "friction": 1186
+    "instant_stop": 110,
+    "friction": 1194
   },
   "peak_equity": 10002.28,
-  "snapshot_id": "2026-12-31T12:37:45.654575-05:00",
-  "entry_checks": 1382,
+  "snapshot_id": "2026-12-31T13:07:39.044046-05:00",
+  "entry_checks": 1392,
   "entries_accepted": 1,
   "missing_symbols": [],
   "last_close_date": "2026-12-30",
   "started_at": "2026-12-21 09:37:44",
-  "last_updated_at": "2026-12-31 12:37:45",
+  "last_updated_at": "2026-12-31 13:07:39",
   "days_running": 11,
-  "total_runs": 101,
+  "total_runs": 102,
   "spy_entry_spot": 731.5,
-  "spy_current_spot": 719.84,
+  "spy_current_spot": 720.0,
   "config": {
     "guard_entries": true,
     "max_friction_pct": 20.0,
@@ -68,7 +68,7 @@
   "total_equity": 9990.28,
   "total_return_dollars": -9.72,
   "total_return_pct": -0.1,
-  "spy_return_pct": -1.59,
+  "spy_return_pct": -1.57,
   "cash_available": 9990.28,
   "collateral_locked": 0,
   "utilization_pct": 0.0,
@@ -365,9 +365,30 @@
       "spy_benchmark_equity": 9840.6,
       "drawdown_pct": 0.12,
       "open_positions_count": 0
+    },
+    {
+      "quality": "snapshot",
+      "session_close_et": null,
+      "timestamp": "2026-12-31 13:07:39",
+      "date": "2026-12-31",
+      "total_equity": 9990.28,
+      "cash_available": 9990.28,
+      "collateral_locked": 0.0,
+      "realized_pnl_cum": -9.72,
+      "unrealized_pnl": 0.0,
+      "spy_benchmark_equity": 9842.79,
+      "drawdown_pct": 0.12,
+      "open_positions_count": 0
     }
   ],
   "activity_log": [
+    {
+      "timestamp": "2026-12-31 13:07:39",
+      "event_type": "MARK",
+      "symbol": "PORTFOLIO",
+      "summary": "盘中报价快照：在途 0 笔，浮动盈亏 $+0.00，总净值 $9,990.28",
+      "pnl_dollars": null
+    },
     {
       "timestamp": "2026-12-31 12:37:45",
       "event_type": "MARK",
